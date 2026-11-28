@@ -24,14 +24,16 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       'lpdp-tbs-advanced-p2',
       'olimpiade-matematika-paket-2',
       'skd-cpns-akbar-paket-2',
+      'skd-cpns-medium-110',
+      'skd-cpns-hard-110',
     ];
 
-    it('all 8 multi-exam packages exist with total 450 questions and 2250 options', async () => {
+    it('all 10 multi-exam packages exist with total 670 questions and 3350 options', async () => {
       const packageCount = await prisma.package.count();
-      expect(packageCount).toBeGreaterThanOrEqual(8);
+      expect(packageCount).toBeGreaterThanOrEqual(10);
 
       const questionCount = await prisma.question.count();
-      expect(questionCount).toBeGreaterThanOrEqual(450);
+      expect(questionCount).toBeGreaterThanOrEqual(670);
 
       const optionCount = await prisma.option.count();
       expect(optionCount).toBe(questionCount * 5);
@@ -139,68 +141,79 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
     });
   });
 
-  describe('5. SKD CPNS Akbar Paket 2 Specifications', () => {
-    it('verifies 110 questions, TWK/TIU 0/5 scoring, TKP 1-5 scoring, and passing grade profile', async () => {
-      const pkg = await prisma.package.findUnique({
-        where: { slug: 'skd-cpns-akbar-paket-2' },
-        include: {
-          tryouts: {
-            include: {
-              passingGradeProfile: true,
-              questions: {
-                orderBy: { orderNumber: 'asc' },
-                include: { options: true },
+  describe('5. SKD CPNS Packages Specifications (Paket 1, Paket 2, Medium, Hard)', () => {
+    it.each([
+      'skd-cpns-mastery-110',
+      'skd-cpns-akbar-paket-2',
+      'skd-cpns-medium-110',
+      'skd-cpns-hard-110',
+    ])(
+      'verifies "%s" has 110 unique questions, TWK/TIU 0/5 scoring, TKP 1-5 scoring, and passing grade profile',
+      async (slug) => {
+        const pkg = await prisma.package.findUnique({
+          where: { slug },
+          include: {
+            tryouts: {
+              include: {
+                passingGradeProfile: true,
+                questions: {
+                  orderBy: { orderNumber: 'asc' },
+                  include: { options: true },
+                },
               },
             },
           },
-        },
-      });
+        });
 
-      expect(pkg).not.toBeNull();
-      expect(pkg?.examType).toBe('SKD_CPNS');
+        expect(pkg).not.toBeNull();
+        expect(pkg?.examType).toBe('SKD_CPNS');
 
-      const tryout = pkg?.tryouts[0];
-      expect(tryout).toBeDefined();
-      expect(tryout?.totalQuestions).toBe(110);
-      expect(tryout?.questions.length).toBe(110);
+        const tryout = pkg?.tryouts[0];
+        expect(tryout).toBeDefined();
+        expect(tryout?.totalQuestions).toBe(110);
+        expect(tryout?.questions.length).toBe(110);
 
-      // Verify Passing Grade Profile
-      expect(tryout?.passingGradeProfile).not.toBeNull();
-      expect(tryout?.passingGradeProfile?.minTWK).toBe(65);
-      expect(tryout?.passingGradeProfile?.minTIU).toBe(80);
-      expect(tryout?.passingGradeProfile?.minTKP).toBe(166);
+        const uniqueTexts = new Set(tryout!.questions.map((q) => q.text.trim()));
+        expect(uniqueTexts.size).toBe(110);
 
-      // Check subtest splits and scoring rubrics:
-      // TWK: questions 1 to 30 (score 5 for correct, 0 for wrong)
-      const twkQuestions = tryout!.questions.slice(0, 30);
-      for (const q of twkQuestions) {
-        expect(q.category).toBe('TWK');
-        const scores = q.options.map((o) => o.score);
-        const correctCount = scores.filter((s) => s === 5).length;
-        const zeroCount = scores.filter((s) => s === 0).length;
-        expect(correctCount).toBe(1);
-        expect(zeroCount).toBe(4);
-      }
+        // Verify Passing Grade Profile
+        expect(tryout?.passingGradeProfile).not.toBeNull();
+        expect(tryout?.passingGradeProfile?.minTWK).toBe(65);
+        expect(tryout?.passingGradeProfile?.minTIU).toBe(80);
+        expect(tryout?.passingGradeProfile?.minTKP).toBe(166);
 
-      // TIU: questions 31 to 65 (score 5 for correct, 0 for wrong)
-      const tiuQuestions = tryout!.questions.slice(30, 65);
-      for (const q of tiuQuestions) {
-        expect(q.category).toBe('TIU');
-        const scores = q.options.map((o) => o.score);
-        const correctCount = scores.filter((s) => s === 5).length;
-        const zeroCount = scores.filter((s) => s === 0).length;
-        expect(correctCount).toBe(1);
-        expect(zeroCount).toBe(4);
-      }
+        // Check subtest splits and scoring rubrics:
+        // TWK: questions 1 to 30 (score 5 for correct, 0 for wrong)
+        const twkQuestions = tryout!.questions.slice(0, 30);
+        for (const q of twkQuestions) {
+          expect(q.category).toBe('TWK');
+          const scores = q.options.map((o) => o.score);
+          const correctCount = scores.filter((s) => s === 5).length;
+          const zeroCount = scores.filter((s) => s === 0).length;
+          expect(correctCount).toBe(1);
+          expect(zeroCount).toBe(4);
+        }
 
-      // TKP: questions 66 to 110 (all options scored on 1-5 scale)
-      const tkpQuestions = tryout!.questions.slice(65, 110);
-      for (const q of tkpQuestions) {
-        expect(q.category).toBe('TKP');
-        const scores = q.options.map((o) => o.score).sort((a, b) => a - b);
-        expect(scores).toEqual([1, 2, 3, 4, 5]);
-      }
-    });
+        // TIU: questions 31 to 65 (score 5 for correct, 0 for wrong)
+        const tiuQuestions = tryout!.questions.slice(30, 65);
+        for (const q of tiuQuestions) {
+          expect(q.category).toBe('TIU');
+          const scores = q.options.map((o) => o.score);
+          const correctCount = scores.filter((s) => s === 5).length;
+          const zeroCount = scores.filter((s) => s === 0).length;
+          expect(correctCount).toBe(1);
+          expect(zeroCount).toBe(4);
+        }
+
+        // TKP: questions 66 to 110 (all options scored on 1-5 scale)
+        const tkpQuestions = tryout!.questions.slice(65, 110);
+        for (const q of tkpQuestions) {
+          expect(q.category).toBe('TKP');
+          const scores = q.options.map((o) => o.score).sort((a, b) => a - b);
+          expect(scores).toEqual([1, 2, 3, 4, 5]);
+        }
+      },
+    );
   });
 
   describe('6. UTBK-SNBT 2026/2027 Mastery Package Specifications', () => {

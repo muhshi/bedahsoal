@@ -1,4 +1,7 @@
 import { PrismaClient } from '@prisma/client';
+import { twkQuestionsPaket1 } from './seeds/data-skd1-twk';
+import { tiuQuestionsPaket1 } from './seeds/data-skd1-tiu';
+import { tkpQuestionsPaket1 } from './seeds/data-skd1-tkp';
 
 let prisma = new PrismaClient();
 
@@ -90,87 +93,32 @@ export async function seedMultiExamPackages(prismaClient?: PrismaClient) {
   });
 
   // Seed 110 Questions for SKD (30 TWK, 35 TIU, 45 TKP)
-  console.log('📝 Menyiapkan 110 butir soal SKD CPNS...');
-  const skdQuestions: Array<{
-    orderNumber: number;
-    category: 'TWK' | 'TIU' | 'TKP';
-    subTopic: string;
-    text: string;
-    explanation: string;
-    options: Array<{ key: string; text: string; score: number }>;
-  }> = [];
+  console.log('📝 Memvalidasi dan menyiapkan 110 butir soal SKD CPNS Paket 1...');
+  const skdQuestions = [...twkQuestionsPaket1, ...tiuQuestionsPaket1, ...tkpQuestionsPaket1];
 
-  // TWK 1 - 30
-  const twkTopics = ['Nasionalisme', 'Bela Negara', 'Integritas', 'Pilar Negara (Pancasila)', 'Pilar Negara (UUD 1945)', 'Bahasa Indonesia'];
-  for (let i = 1; i <= 30; i++) {
-    const subTopic = twkTopics[(i - 1) % twkTopics.length];
-    skdQuestions.push({
-      orderNumber: i,
-      category: 'TWK',
-      subTopic,
-      text: `[Soal TWK No. ${i} - ${subTopic}] Sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada Negara Kesatuan Republik Indonesia berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara merupakan perwujudan dari prinsip apa?`,
-      explanation: `**Pembahasan TWK No. ${i}:** Berdasarkan UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, upaya warga negara yang berlandaskan kecintaan pada NKRI adalah hakikat dari **Bela Negara** (Opsi B). Nilai-nilai dasar bela negara mencakup cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban, dan memiliki kemampuan awal bela negara.`,
-      options: [
-        { key: 'A', text: 'Chauvinisme yang mengunggulkan bangsa sendiri secara sempit', score: 0 },
-        { key: 'B', text: 'Bela Negara sesuai amanat Pasal 27 Ayat (3) UUD 1945', score: 5 },
-        { key: 'C', text: 'Etos kerja individual demi stabilitas ekonomi pribadi', score: 0 },
-        { key: 'D', text: 'Ketaatan pasif warga negara terhadap kebijakan pemerintah', score: 0 },
-        { key: 'E', text: 'Partisipasi politik elektoral formal saat pemilu saja', score: 0 },
-      ],
-    });
+  if (skdQuestions.length !== 110) {
+    throw new Error(`Jumlah soal SKD Paket 1 harus 110, ditemukan: ${skdQuestions.length}`);
+  }
+  const uniqueStems = new Set(skdQuestions.map((q) => q.text.trim()));
+  if (uniqueStems.size !== 110) {
+    throw new Error(`Ditemukan duplikasi teks soal pada SKD Paket 1 (${uniqueStems.size}/110 unik)`);
   }
 
-  // TIU 31 - 65
-  const tiuTopics = ['Analogi Kata', 'Silogisme Logika', 'Analitis', 'Deret Angka', 'Berhitung Cepat', 'Perbandingan Kuantitatif', 'Soal Cerita'];
-  for (let i = 31; i <= 65; i++) {
-    const subTopic = tiuTopics[(i - 31) % tiuTopics.length];
-    const n = i - 30;
-    skdQuestions.push({
-      orderNumber: i,
-      category: 'TIU',
-      subTopic,
-      text: `[Soal TIU No. ${n} - ${subTopic}] Diberikan barisan angka: $3, 7, 15, 31, 63, x$. Berapakah nilai dari $x$ serta nilai $x + 10$?`,
-      explanation: `**Pembahasan TIU No. ${n}:** Pola pembentukan barisan:
-- $3 \\times 2 + 1 = 7$
-- $7 \\times 2 + 1 = 15$
-- $15 \\times 2 + 1 = 31$
-- $31 \\times 2 + 1 = 63$
-- $x = 63 \\times 2 + 1 = 127$.
-Sehingga $x + 10 = 127 + 10 = 137$. Kunci jawaban yang tepat adalah **C (127 dan 137)**.`,
-      options: [
-        { key: 'A', text: '$x = 120$ dan $x + 10 = 130$', score: 0 },
-        { key: 'B', text: '$x = 125$ dan $x + 10 = 135$', score: 0 },
-        { key: 'C', text: '$x = 127$ dan $x + 10 = 137$', score: 5 },
-        { key: 'D', text: '$x = 128$ dan $x + 10 = 138$', score: 0 },
-        { key: 'E', text: '$x = 130$ dan $x + 10 = 140$', score: 0 },
-      ],
-    });
-  }
-
-  // TKP 66 - 110 (Nilai 1 - 5)
-  const tkpTopics = ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi & Komunikasi', 'Profesionalisme', 'Anti Radikalisme'];
-  for (let i = 66; i <= 110; i++) {
-    const subTopic = tkpTopics[(i - 66) % tkpTopics.length];
-    const n = i - 65;
-    skdQuestions.push({
-      orderNumber: i,
-      category: 'TKP',
-      subTopic,
-      text: `[Soal TKP No. ${n} - ${subTopic}] Anda sedang menyelesaikan laporan akhir tahun yang mendesak dengan tenggat waktu hari ini. Tiba-tiba seorang warga lansia datang dengan kebingungan memerlukan pelayanan darurat di loket instansi Anda sementara petugas loket sedang berhalangan. Sikap Anda adalah...`,
-      explanation: `**Pembahasan TKP No. ${n}:**
-- **Opsi E (Skor 5):** Menunjukkan empati tinggi, profesionalisme, orientasi pelayanan publik prima tanpa mengabaikan tanggung jawab utama.
-- **Opsi D (Skor 4):** Menolong namun mengalihkan tugas secara bijak.
-- **Opsi C (Skor 3):** Meminta rekan lain mengambil alih pelayanan lansia.
-- **Opsi B (Skor 2):** Menyuruh lansia menunggu sampai petugas loket kembali.
-- **Opsi A (Skor 1):** Mengabaikan karena fokus pada laporan pribadi.`,
-      options: [
-        { key: 'A', text: 'Mengabaikannya karena laporan dinas Anda memiliki tenggat waktu ketat hari ini', score: 1 },
-        { key: 'B', text: 'Memintanya menunggu di ruang tunggu sampai petugas loket yang bertugas hadir kembali', score: 2 },
-        { key: 'C', text: 'Mencari rekan kerja yang sedang tidak sibuk untuk melayani warga tersebut', score: 3 },
-        { key: 'D', text: 'Menyapa dengan ramah, mendengarkan keperluannya sebentar, lalu mengantarkannya ke petugas pengganti', score: 4 },
-        { key: 'E', text: 'Menyambutnya dengan hangat, segera melayani kebutuhan mendesaknya secara tuntas, lalu melanjutkan laporan lembur jika perlu', score: 5 },
-      ],
-    });
+  for (let i = 1; i <= 110; i++) {
+    const q = skdQuestions.find((item) => item.orderNumber === i);
+    if (!q) throw new Error(`Soal SKD Paket 1 nomor ${i} tidak ditemukan`);
+    const keys = q.options.map((o) => o.key).sort().join('');
+    if (keys !== 'ABCDE') {
+      throw new Error(`Opsi soal nomor ${i} tidak lengkap A-E: ${keys}`);
+    }
+    const scores = q.options.map((o) => o.score).sort((a, b) => a - b);
+    if (q.category === 'TKP') {
+      if (JSON.stringify(scores) !== JSON.stringify([1, 2, 3, 4, 5])) {
+        throw new Error(`Skor TKP nomor ${i} tidak valid: ${JSON.stringify(scores)}`);
+      }
+    } else if (JSON.stringify(scores) !== JSON.stringify([0, 0, 0, 0, 5])) {
+      throw new Error(`Skor ${q.category} nomor ${i} tidak valid: ${JSON.stringify(scores)}`);
+    }
   }
 
   // Batch insert SKD Questions

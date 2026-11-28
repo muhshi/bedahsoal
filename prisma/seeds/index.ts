@@ -3,12 +3,14 @@ import { seedUtbkSnbt } from './seed-utbk-snbt';
 import { seedLpdpAdvanced } from './seed-lpdp-advanced';
 import { seedOlimpiadeP2 } from './seed-olimpiade-p2';
 import { seedSkdPaket2 } from './seed-skd-paket2';
+import { seedSkdLevels } from './seed-skd-levels';
 import { seedMultiExamPackages } from '../seed-packages';
 
 export { seedUtbkSnbt } from './seed-utbk-snbt';
 export { seedLpdpAdvanced } from './seed-lpdp-advanced';
 export { seedOlimpiadeP2 } from './seed-olimpiade-p2';
 export { seedSkdPaket2 } from './seed-skd-paket2';
+export { seedSkdLevels } from './seed-skd-levels';
 
 export async function seedAllMultiExams(prisma: PrismaClient) {
   console.log('\n======================================================');
@@ -32,8 +34,12 @@ export async function seedAllMultiExams(prisma: PrismaClient) {
   await seedOlimpiadeP2(prisma);
 
   // 5. SKD CPNS Akbar Paket 2 (110 questions)
-  console.log('\n▶ [5/5] Running seedSkdPaket2...');
+  console.log('\n▶ [5/6] Running seedSkdPaket2...');
   await seedSkdPaket2(prisma);
+
+  // 6. SKD CPNS Level Medium & Level Hard (220 questions)
+  console.log('\n▶ [6/6] Running seedSkdLevels...');
+  await seedSkdLevels(prisma);
 
   console.log('\n======================================================');
   console.log('🎉 ALL MULTI-EXAM SEEDS SUCCESSFULLY EXECUTED!');
