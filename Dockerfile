@@ -7,8 +7,10 @@ WORKDIR /app
 FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-COPY prisma ./prisma/
-RUN npm ci --legacy-peer-deps && npx prisma generate
+COPY prisma/schema.prisma ./prisma/schema.prisma
+RUN npm ci --legacy-peer-deps --ignore-scripts && \
+    npm rebuild @prisma/engines prisma @prisma/client && \
+    npx prisma generate
 
 # Stage 3: Builder
 FROM base AS builder
