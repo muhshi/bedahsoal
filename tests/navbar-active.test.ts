@@ -6,7 +6,8 @@ describe('resolveActiveNav', () => {
     expect(resolveActiveNav('/dashboard', '')).toBe('dashboard');
   });
 
-  it('identifies catalog when on /#katalog', () => {
+  it('identifies catalog when on /katalog or /#katalog', () => {
+    expect(resolveActiveNav('/katalog', '')).toBe('catalog');
     expect(resolveActiveNav('/', '#katalog')).toBe('catalog');
   });
 

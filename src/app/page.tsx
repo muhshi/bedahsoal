@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { Fragment, Suspense } from "react";
-import { db } from "@/lib/db";
-import { auth } from "@/auth";
 import { StartExamButton } from "@/components/exam/StartExamButton";
 import { UserNav } from "@/components/auth/UserNav";
-import { CategorizedCatalog, PackageData } from "@/components/catalog/CategorizedCatalog";
+import { HomeTrackHub } from "@/components/catalog/HomeTrackHub";
 import { InteractiveDocketCard } from "@/components/home/InteractiveDocketCard";
+import { fetchActiveCatalogData } from "@/lib/packages";
 
 const TICKER_ITEMS = [
-  "SKD CPNS — 110 butir",
+  "SKD CPNS 2026 — 110 butir (KepmenPANRB 674)",
   "LPDP TBS — 40 butir",
   "UTBK-SNBT — 45 butir",
   "OSN Matematika — 25 butir",
@@ -18,45 +17,9 @@ const TICKER_ITEMS = [
 ];
 
 async function PackageList() {
-  let packages: Array<PackageData> = [];
-  let userPackageIds: string[] = [];
+  const { packages, userPackageIds } = await fetchActiveCatalogData();
 
-  try {
-    const [fetchedPackages, session] = await Promise.all([
-      db.package.findMany({
-        where: { isActive: true },
-        include: {
-          tryouts: {
-            select: {
-              id: true,
-              title: true,
-              durationMinutes: true,
-              totalQuestions: true,
-            },
-          },
-        },
-        orderBy: [
-          { examType: "asc" },
-          { createdAt: "desc" },
-        ],
-      }),
-      auth().catch(() => null),
-    ]);
-
-    packages = fetchedPackages;
-
-    if (session?.user?.id) {
-      const userPackages = await db.userPackage.findMany({
-        where: { userId: session.user.id },
-        select: { packageId: true },
-      });
-      userPackageIds = userPackages.map((up) => up.packageId);
-    }
-  } catch (err) {
-    console.error("Failed to fetch packages from DB:", err);
-  }
-
-  return <CategorizedCatalog packages={packages} userPackageIds={userPackageIds} />;
+  return <HomeTrackHub packages={packages} userPackageIds={userPackageIds} />;
 }
 
 function PackageListSkeleton() {
@@ -118,17 +81,17 @@ export default function HomePage() {
               {/* Action Buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <StartExamButton
-                  tryoutId="tryout-skd-110"
+                  tryoutId="tryout-skd-2026-prediksi-1"
                   label="Mulai simulasi gratis"
                   className="inline-flex items-center justify-center gap-2.5 h-12 px-6 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-xs font-semibold tracking-[0.1em] uppercase hover:bg-[#c4402a] hover:border-[#c4402a] shadow-paper hover:shadow-[8px_8px_0px_#191713] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all cursor-pointer"
                   icon={<span className="text-sm font-bold" aria-hidden="true">&rarr;</span>}
                 />
-                <a
-                  href="#katalog"
+                <Link
+                  href="/katalog"
                   className="inline-flex items-center justify-center gap-2 h-12 px-6 border border-[#191713] bg-transparent text-[#191713] font-mono text-xs font-semibold tracking-[0.1em] uppercase hover:bg-[#191713] hover:text-[#f3efe3] shadow-paper hover:shadow-[8px_8px_0px_#191713] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all cursor-pointer"
                 >
                   Lihat katalog paket
-                </a>
+                </Link>
               </div>
 
               {/* Micro Specification Badges */}
@@ -313,7 +276,7 @@ export default function HomePage() {
           </p>
           <div className="pt-2">
             <StartExamButton
-              tryoutId="tryout-skd-110"
+              tryoutId="tryout-skd-2026-prediksi-1"
               label="Buka CBT Player Sekarang"
               className="inline-flex items-center justify-center gap-2.5 h-12 px-8 border border-[#f3efe3] bg-[#f3efe3] text-[#191713] font-mono text-xs font-bold tracking-[0.1em] uppercase hover:bg-[#c4402a] hover:border-[#c4402a] hover:text-[#f3efe3] shadow-[4px_4px_0px_rgba(243,239,227,0.2)] transition-all cursor-pointer"
             />
@@ -340,9 +303,9 @@ export default function HomePage() {
             </Link>
 
             <div className="flex flex-wrap items-center gap-6 font-mono text-[10.5px] uppercase tracking-[0.1em]">
-              <a href="#katalog" className="text-[#4b463d] hover:text-[#191713] transition-colors">
+              <Link href="/katalog" className="text-[#4b463d] hover:text-[#191713] transition-colors">
                 Katalog Paket
-              </a>
+              </Link>
               <a href="#keunggulan" className="text-[#4b463d] hover:text-[#191713] transition-colors">
                 Prinsip Ujian
               </a>

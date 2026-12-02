@@ -16,6 +16,7 @@ export interface UserNavProps {
 
 export function resolveActiveNav(pathname: string, hash: string): 'home' | 'catalog' | 'dashboard' | 'principles' {
   if (pathname.startsWith('/dashboard')) return 'dashboard';
+  if (pathname.startsWith('/katalog')) return 'catalog';
   if (pathname === '/' || pathname === '') {
     if (hash === '#katalog' || hash === 'katalog') return 'catalog';
     if (hash === '#keunggulan' || hash === 'keunggulan') return 'principles';
@@ -199,7 +200,7 @@ export function UserNav({
                 <span>Rapor &amp; Riwayat Ujian</span>
               </Link>
               <Link
-                href="/#katalog"
+                href="/katalog"
                 onClick={() => setIsDropdownOpen(false)}
                 className="flex items-center gap-2.5 px-4 py-2 text-xs font-mono tracking-wide text-[#191713] hover:bg-[#eae3d2] transition-colors"
               >
@@ -274,7 +275,7 @@ export function UserNav({
             Beranda
           </Link>
           <Link
-            href="/#katalog"
+            href="/katalog"
             onClick={() => setCurrentTab('catalog')}
             className={`px-3 py-2 border-b-2 transition-colors ${
               currentTab === 'catalog'
@@ -325,7 +326,7 @@ export function UserNav({
           )}
 
           <StartExamButton
-            tryoutId="tryout-tiu-60"
+            tryoutId="tryout-skd-2026-prediksi-1"
             label="Mulai"
             className="hidden sm:inline-flex items-center justify-center gap-1.5 h-9 px-3.5 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-[10.5px] font-semibold tracking-[0.1em] uppercase hover:bg-[#c4402a] hover:border-[#c4402a] transition-all shadow-[2px_2px_0px_#d2c8b2] hover:translate-x-[-1px] hover:translate-y-[-1px]"
             icon={<span aria-hidden="true">&rarr;</span>}
@@ -362,7 +363,7 @@ export function UserNav({
             Beranda
           </Link>
           <Link
-            href="/#katalog"
+            href="/katalog"
             onClick={() => {
               setIsMobileMenuOpen(false);
               setCurrentTab('catalog');

@@ -19,6 +19,12 @@ import {
   groupPackagesByCategory,
   filterPackagesBySearch,
 } from '@/components/catalog/CategorizedCatalog';
+import {
+  resolvePackageEdition,
+  filterPackagesByEdition,
+  pickFeaturedHomePackages,
+  summarizeCatalogTracks,
+} from '@/lib/catalog';
 
 describe('Categorized Catalog Grouping & Tab Logic', () => {
   const mockPackages: PackageData[] = [
@@ -218,6 +224,20 @@ describe('Categorized Catalog Grouping & Tab Logic', () => {
     expect(html).toContain('dari');
     expect(html).toContain('paket');
   });
+
+  it('supports edition badges, sub-filters, and compact ledger table mode', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CategorizedCatalog, {
+        packages: mockPackages,
+        userPackageIds: [],
+        initialView: 'ledger',
+      })
+    );
+
+    expect(html).toContain('Format 2026');
+    expect(html).toContain('Indeks Ringkas');
+    expect(html).toContain('<table');
+  });
 });
 
 describe('filterPackagesBySearch', () => {
@@ -289,5 +309,82 @@ describe('filterPackagesBySearch', () => {
     };
     const result = filterPackagesBySearch([pkgWithNullDesc], 'skd');
     expect(result).toHaveLength(1);
+  });
+});
+
+describe('Catalog Edition & Hub Helpers', () => {
+  const sample: PackageData[] = [
+    {
+      id: 'new-1',
+      title: 'SKD CPNS 2026 Format Terbaru — Paket 1',
+      slug: 'skd-cpns-2026-prediksi-1',
+      description: 'Format KepmenPANRB 674/2026',
+      examType: 'SKD_CPNS',
+      price: 29000,
+      promoPrice: 0,
+      isFree: true,
+      tryouts: [{ id: 't-new-1', title: 'SKD 2026 P1', durationMinutes: 100, totalQuestions: 110 }],
+    },
+    {
+      id: 'drill-1',
+      title: 'Simulasi Mandiri TIU 60 Soal',
+      slug: 'simulasi-tiu-60-mastery',
+      description: 'Drill TIU',
+      examType: 'SKD_CPNS',
+      price: 0,
+      promoPrice: null,
+      isFree: true,
+      tryouts: [{ id: 't-drill-1', title: 'TIU 60', durationMinutes: 60, totalQuestions: 60 }],
+    },
+    {
+      id: 'classic-1',
+      title: 'Simulasi SKD CPNS 110 Butir - Level Medium',
+      slug: 'skd-cpns-medium-110',
+      description: 'Klasik',
+      examType: 'SKD_CPNS',
+      price: 29000,
+      promoPrice: 0,
+      isFree: true,
+      tryouts: [{ id: 't-classic-1', title: 'SKD Medium', durationMinutes: 100, totalQuestions: 110 }],
+    },
+    {
+      id: 'utbk-1',
+      title: 'UTBK-SNBT 2026/2027 Mastery',
+      slug: 'utbk-snbt-2026-mastery',
+      description: 'TPS & Literasi',
+      examType: 'UTBK_SNBT',
+      price: 35000,
+      promoPrice: null,
+      isFree: false,
+      tryouts: [{ id: 't-utbk-1', title: 'UTBK 45', durationMinutes: 60, totalQuestions: 45 }],
+    },
+  ];
+
+  it('classifies packages into 2026, DRILL, and CLASSIC editions', () => {
+    expect(resolvePackageEdition(sample[0])).toBe('2026');
+    expect(resolvePackageEdition(sample[1])).toBe('DRILL');
+    expect(resolvePackageEdition(sample[2])).toBe('CLASSIC');
+    expect(resolvePackageEdition(sample[3])).toBe('2026');
+  });
+
+  it('filters packages by edition cleanly', () => {
+    expect(filterPackagesByEdition(sample, 'ALL')).toHaveLength(4);
+    expect(filterPackagesByEdition(sample, '2026').map((p) => p.id)).toEqual(['new-1', 'utbk-1']);
+    expect(filterPackagesByEdition(sample, 'DRILL').map((p) => p.id)).toEqual(['drill-1']);
+    expect(filterPackagesByEdition(sample, 'CLASSIC').map((p) => p.id)).toEqual(['classic-1']);
+  });
+
+  it('picks up to 3 featured packages prioritizing SKD 2026 newest editions', () => {
+    const featured = pickFeaturedHomePackages(sample);
+    expect(featured.length).toBeLessThanOrEqual(3);
+    expect(featured[0].id).toBe('new-1');
+  });
+
+  it('summarizes track package counts and question totals', () => {
+    const summary = summarizeCatalogTracks(sample);
+    const skd = summary.find((s) => s.meta.key === 'SKD_CPNS');
+    expect(skd?.packageCount).toBe(3);
+    expect(skd?.totalQuestions).toBe(280);
+    expect(skd?.hasFree).toBe(true);
   });
 });

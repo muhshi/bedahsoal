@@ -165,7 +165,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
 
           <div>
             <Link
-              href="/#katalog"
+              href="/katalog"
               className="inline-flex items-center justify-center gap-2 h-10 px-5 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-xs font-semibold tracking-wider uppercase hover:bg-[#c4402a] hover:border-[#c4402a] transition-all shadow-[2px_2px_0px_#d2c8b2] hover:translate-x-[-1px] hover:translate-y-[-1px] cursor-pointer"
             >
               <span>Ujian Baru</span>
@@ -424,7 +424,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                   Pilih tab “Semua” untuk melihat seluruh riwayat atau mulai paket tryout baru.
                 </p>
                 <Link
-                  href="/#katalog"
+                  href="/katalog"
                   className="inline-flex items-center gap-2 h-9 px-4 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-xs uppercase tracking-wider hover:bg-[#c4402a] transition"
                 >
                   <span>Buka Katalog Ujian</span>
@@ -496,7 +496,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                     Belum ada data materi. Selesaikan 1 sesi tryout untuk mengaktifkan radar diagnostik kelemahan.
                   </p>
                   <Link
-                    href="/#katalog"
+                    href="/katalog"
                     className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#c4402a] hover:underline uppercase"
                   >
                     <span>Mulai Ujian Sekarang</span>
@@ -570,7 +570,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
               </p>
               <div className="pt-2">
                 <Link
-                  href="/#katalog"
+                  href="/katalog"
                   className="inline-flex items-center justify-center gap-2 h-10 px-5 border border-[#f3efe3] bg-[#f3efe3] text-[#191713] font-mono text-xs font-semibold tracking-wider uppercase hover:bg-[#c4402a] hover:text-[#f3efe3] hover:border-[#c4402a] transition-all cursor-pointer w-full"
                 >
                   <span>Buka Meja Ujian</span>
