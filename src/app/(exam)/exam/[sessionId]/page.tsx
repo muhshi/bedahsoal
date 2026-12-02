@@ -8,6 +8,7 @@ import { QuestionPalette } from '@/components/exam/QuestionPalette';
 import { ExamSessionInitDTO, ExamReviewDTO } from '@/types/exam';
 import { ExamReviewViewer } from '@/components/exam/ExamReviewViewer';
 import { ExamStartConfirmation } from '@/components/exam/ExamStartConfirmation';
+import { LoginModal } from '@/components/auth/LoginModal';
 import { StampBadge } from '@/components/ui/StampBadge';
 import { mergeAnswersByTimestamp } from '@/lib/answer-merge';
 import { mapKeyToOptionLetter } from '@/lib/exam-hotkeys';
@@ -64,6 +65,8 @@ function ExamPlayer({ params }: ExamPageProps) {
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [requiresLogin, setRequiresLogin] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState(false);
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator === 'undefined' ? true : navigator.onLine
@@ -136,6 +139,15 @@ function ExamPlayer({ params }: ExamPageProps) {
 
         const res = await fetch(`/api/sessions/${sessionId}`);
         const data = await res.json();
+
+        if (res.status === 401) {
+          if (isMounted) {
+            setRequiresLogin(true);
+            setLoadError(data.error || 'Silakan masuk ke akun Anda terlebih dahulu.');
+            setIsLoading(false);
+          }
+          return;
+        }
 
         // If session has already been completed, show result and review options
         if (data.isCompleted) {
@@ -405,22 +417,33 @@ function ExamPlayer({ params }: ExamPageProps) {
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
           </div>
           <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-red-stamp">
-            Berkas bermasalah
+            {requiresLogin ? 'Autentikasi Diperlukan' : 'Berkas bermasalah'}
           </p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-ink">
-            Gagal Memuat Ujian
+            {requiresLogin ? 'Masuk Terlebih Dahulu' : 'Gagal Memuat Ujian'}
           </h2>
           <p className="mt-2 font-mono text-[11px] leading-relaxed text-ink-2">
             {loadError}
           </p>
           <div className="mt-6 flex flex-col gap-3">
-            <Link
-              href="/#katalog"
-              className="inline-flex min-h-11 items-center justify-center gap-2 border border-ink bg-ink px-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-paper hover:bg-red-stamp"
-            >
-              Kembali ke Katalog
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            {requiresLogin ? (
+              <button
+                type="button"
+                onClick={() => setIsLoginOpen(true)}
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-ink bg-ink px-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-paper hover:bg-red-stamp cursor-pointer"
+              >
+                Masuk ke Akun
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <Link
+                href="/katalog"
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-ink bg-ink px-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-paper hover:bg-red-stamp"
+              >
+                Kembali ke Katalog
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
             <Link
               href="/"
               className="font-mono text-[10px] uppercase tracking-wider text-ink-3 hover:text-ink"
@@ -429,6 +452,12 @@ function ExamPlayer({ params }: ExamPageProps) {
             </Link>
           </div>
         </div>
+        <LoginModal
+          isOpen={isLoginOpen}
+          onClose={() => setIsLoginOpen(false)}
+          redirectTo={`/exam/${sessionId}`}
+          subtitle="Masuk menggunakan akun Anda untuk mengakses lembar ujian dan pembahasan sesi ini."
+        />
       </div>
     );
   }

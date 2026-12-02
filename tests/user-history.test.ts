@@ -1,5 +1,10 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { GET as getHistoryHandler } from '@/app/api/user/history/route';
+import { auth } from '@/auth';
+
+vi.mock('@/auth', () => ({
+  auth: vi.fn(),
+}));
 
 vi.mock('@/lib/db', () => ({
   db: {
@@ -7,7 +12,7 @@ vi.mock('@/lib/db', () => ({
       findMany: vi.fn().mockResolvedValue([
         {
           id: 'test-session-1',
-          userId: 'user-demo-1',
+          userId: 'user-1',
           tryoutId: 'tryout-tiu-60',
           mode: 'SIMULASI',
           status: 'COMPLETED',
@@ -32,6 +37,19 @@ vi.mock('@/lib/db', () => ({
 }));
 
 describe('User History API: GET /api/user/history', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(auth).mockResolvedValue({
+      user: { id: 'user-1', name: 'Peserta Uji', email: 'peserta@example.com' },
+    } as any);
+  });
+
+  it('should return 401 when user is not authenticated', async () => {
+    vi.mocked(auth).mockResolvedValueOnce(null as any);
+    const res = await getHistoryHandler();
+    expect(res.status).toBe(401);
+  });
+
   it('should return 200 with user session history and stats', async () => {
     const res = await getHistoryHandler();
     expect(res.status).toBe(200);

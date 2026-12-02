@@ -19,6 +19,23 @@ vi.mock('@/lib/db', () => ({
 describe('Review API: GET /api/sessions/[sessionId]/review', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'user-1' } } as any);
+  });
+
+  it('should return 401 when unauthenticated', async () => {
+    vi.mocked(auth).mockResolvedValueOnce(null as any);
+    vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
+      id: 'done-session',
+      userId: 'user-1',
+      status: 'COMPLETED',
+    } as any);
+
+    const req = new NextRequest('http://localhost:3000/api/sessions/done-session/review');
+    const res = await getReviewHandler(req, {
+      params: Promise.resolve({ sessionId: 'done-session' }),
+    });
+
+    expect(res.status).toBe(401);
   });
 
   it('should return 404 when session not found', async () => {
@@ -35,6 +52,7 @@ describe('Review API: GET /api/sessions/[sessionId]/review', () => {
   it('should return 403 when session is still IN_PROGRESS (Zero Leakage Guard)', async () => {
     vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
       id: 'active-session',
+      userId: 'user-1',
       status: 'IN_PROGRESS',
     } as any);
 
@@ -68,6 +86,7 @@ describe('Review API: GET /api/sessions/[sessionId]/review', () => {
   it('should return full ExamReviewDTO with options, explanations, and scores when COMPLETED', async () => {
     vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
       id: 'done-session',
+      userId: 'user-1',
       tryoutId: 'tryout-1',
       status: 'COMPLETED',
       mode: 'SIMULASI',

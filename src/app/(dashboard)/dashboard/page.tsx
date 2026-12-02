@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
 import { DashboardClient } from '@/components/dashboard/DashboardClient';
+import { DashboardAuthGate } from '@/components/dashboard/DashboardAuthGate';
 import { computeTopicDiagnostics, AnswerDiagnosticInput } from '@/lib/diagnostics';
 
 export const metadata: Metadata = {
@@ -17,7 +18,11 @@ async function DashboardContent() {
   } catch {
     authSession = null;
   }
-  const userId = authSession?.user?.id || 'user-demo-1';
+  const userId = authSession?.user?.id;
+
+  if (!userId) {
+    return <DashboardAuthGate />;
+  }
 
   let sessions: any[] = [];
   let userAnswers: any[] = [];
@@ -104,12 +109,7 @@ async function DashboardContent() {
 
   const diagnostics = computeTopicDiagnostics(diagnosticInputs);
 
-  const user = authSession?.user || {
-    id: 'user-demo-1',
-    name: 'Peserta Mandiri',
-    email: 'demo@bedahsoal.id',
-    image: null,
-  };
+  const user = authSession!.user!;
 
   const serializedSessions = sessions.map((s) => ({
     ...s,

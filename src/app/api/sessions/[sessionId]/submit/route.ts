@@ -95,6 +95,13 @@ export async function POST(
       authenticatedUserId = undefined;
     }
 
+    if (!authenticatedUserId) {
+      return NextResponse.json(
+        { error: 'Silakan masuk ke akun Anda terlebih dahulu.' },
+        { status: 401 }
+      );
+    }
+
     if (!canAccessSession(session.userId, authenticatedUserId)) {
       return NextResponse.json({ error: 'Akses ditolak' }, { status: 403 });
     }

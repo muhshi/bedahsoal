@@ -3,6 +3,11 @@ import { NextRequest } from 'next/server';
 import { GET } from '../src/app/api/sessions/[sessionId]/route';
 import { POST } from '../src/app/api/sessions/[sessionId]/submit/route';
 import { db } from '../src/lib/db';
+import { auth } from '../src/auth';
+
+vi.mock('../src/auth', () => ({
+  auth: vi.fn(),
+}));
 
 const { mockTx } = vi.hoisted(() => ({
   mockTx: {
@@ -27,9 +32,26 @@ vi.mock('../src/lib/db', () => ({
 describe('Sessions API Routes', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'user-1' } } as any);
   });
 
   describe('GET /api/sessions/[sessionId] (Zero Answer Leakage)', () => {
+    it('returns 401 if user is not authenticated', async () => {
+      vi.mocked(auth).mockResolvedValueOnce(null as any);
+      vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
+        id: 's1',
+        userId: 'user-1',
+        status: 'IN_PROGRESS',
+      } as any);
+
+      const req = new NextRequest('http://localhost:3000/api/sessions/s1');
+      const response = await GET(req, {
+        params: Promise.resolve({ sessionId: 's1' }),
+      });
+
+      expect(response.status).toBe(401);
+    });
+
     it('returns 404 if exam session does not exist', async () => {
       vi.mocked(db.examSession.findUnique).mockResolvedValueOnce(null);
 
@@ -46,6 +68,7 @@ describe('Sessions API Routes', () => {
     it('returns 403 if session is already COMPLETED', async () => {
       vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
         id: 's1',
+        userId: 'user-1',
         status: 'COMPLETED',
       } as any);
 
@@ -62,6 +85,7 @@ describe('Sessions API Routes', () => {
     it('returns ExamSessionInitDTO with Zero Answer Leakage (no scores, no explanations)', async () => {
       const mockSession = {
         id: 'session-123',
+        userId: 'user-1',
         tryoutId: 'tryout-456',
         mode: 'SIMULASI',
         status: 'IN_PROGRESS',
@@ -158,6 +182,7 @@ describe('Sessions API Routes', () => {
     it('submits exam session and calculates BKN SKD score', async () => {
       const mockSession = {
         id: 'sess-skd-1',
+        userId: 'user-1',
         tryoutId: 'tryout-skd',
         status: 'IN_PROGRESS',
         startedAt: new Date('2026-11-22T08:00:00Z'),
@@ -230,6 +255,7 @@ describe('Sessions API Routes', () => {
     it('submits Math Olympiad with negative marking and numeric input', async () => {
       const mockOlympiadSession = {
         id: 'sess-olympiad-1',
+        userId: 'user-1',
         tryoutId: 'tryout-olympiad',
         status: 'IN_PROGRESS',
         startedAt: new Date('2026-11-22T08:00:00Z'),
@@ -292,6 +318,7 @@ describe('Sessions API Routes', () => {
     it('rejects a submission well after the deadline', async () => {
       vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
         id: 'sess-expired',
+        userId: 'user-1',
         status: 'IN_PROGRESS',
         deadline: new Date(Date.now() - 60 * 60 * 1000),
         answers: [],
@@ -319,6 +346,7 @@ describe('Sessions API Routes', () => {
 
       vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
         id: 'sess-merge',
+        userId: 'user-1',
         status: 'IN_PROGRESS',
         deadline: new Date(Date.now() + 60 * 60 * 1000),
         answers: [

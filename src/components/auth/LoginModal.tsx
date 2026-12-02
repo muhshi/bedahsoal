@@ -1,26 +1,40 @@
 'use client';
 
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { signIn } from 'next-auth/react';
 import { Loader2 } from 'lucide-react';
 
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
+  redirectTo?: string;
+  subtitle?: string;
 }
 
-export function LoginModal({ isOpen, onClose }: LoginModalProps) {
+export function LoginModal({
+  isOpen,
+  onClose,
+  redirectTo = '/dashboard',
+  subtitle = 'Rapor nilai, riwayat pengerjaan, dan analisis kelemahan kisi-kisi tersimpan otomatis pada akun Anda.',
+}: LoginModalProps) {
   const [guestName, setGuestName] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
+  const targetUrl = redirectTo || '/dashboard';
+
   const handleGoogleLogin = async () => {
     try {
       setLoading(true);
       setError(null);
-      await signIn('google', { callbackUrl: '/dashboard' });
+      if (targetUrl === '/dashboard') {
+        await signIn('google', { callbackUrl: '/dashboard' });
+      } else {
+        await signIn('google', { callbackUrl: targetUrl });
+      }
     } catch (err: any) {
       console.error('Google sign in error:', err);
       setError('Gagal menghubungkan Google Auth. Silakan coba masuk sebagai tamu.');
@@ -36,7 +50,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
       await signIn('guest-login', {
         name: guestName.trim() || 'Peserta BedahSoal',
         redirect: true,
-        callbackUrl: '/dashboard',
+        callbackUrl: targetUrl,
       });
       onClose();
     } catch (err: any) {
@@ -46,7 +60,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
     }
   };
 
-  return (
+  const modalContent = (
     <div
       role="dialog"
       aria-modal="true"
@@ -81,7 +95,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
           Masuk untuk menyimpan rapor.
         </h2>
         <p className="font-sans text-xs sm:text-[13px] text-[#4b463d] leading-relaxed mt-2">
-          Rapor nilai, riwayat pengerjaan, dan analisis kelemahan kisi-kisi tersimpan otomatis pada akun Anda.
+          {subtitle}
         </p>
 
         {/* Error Alert Banner */}
@@ -176,6 +190,12 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
       </div>
     </div>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(modalContent, document.body);
+  }
+
+  return modalContent;
 }
 
 export default LoginModal;

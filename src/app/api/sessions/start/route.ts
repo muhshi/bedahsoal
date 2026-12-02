@@ -45,30 +45,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Resolve authenticated user or fallback to guest / demo user
+    // 2. Require authenticated user before starting an exam session
     let userId: string | undefined;
     try {
       const authSession = await auth();
       userId = authSession?.user?.id;
     } catch {
-      // In testing environments or unmounted headers context
       userId = undefined;
     }
 
     if (!userId) {
-      const user = await db.user.upsert({
-        where: { id: 'user-demo-1' },
-        update: {
-          name: userName || 'Peserta Mandiri',
-        },
-        create: {
-          id: 'user-demo-1',
-          email: 'demo@bedahsoal.id',
-          name: userName || 'Peserta Mandiri',
-          role: 'USER',
-        },
-      });
-      userId = user.id;
+      return NextResponse.json(
+        { error: 'Silakan masuk ke akun Anda terlebih dahulu untuk memulai sesi ujian.' },
+        { status: 401 }
+      );
     }
 
     // 3. Enforce package entitlement for paid tryouts

@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
+import { SessionContext } from 'next-auth/react';
 import { ChevronRight, Loader2 } from 'lucide-react';
+import { LoginModal } from '@/components/auth/LoginModal';
 
 interface StartExamButtonProps {
   tryoutId: string;
@@ -16,12 +18,21 @@ export function StartExamButton({
   className = '',
   icon,
 }: StartExamButtonProps) {
+  const sessionContext = useContext(SessionContext);
+  const status = sessionContext?.status;
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   const handleStartExam = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (isPending) return;
+
+    if (status === 'unauthenticated') {
+      setError(null);
+      setIsLoginOpen(true);
+      return;
+    }
 
     try {
       setIsPending(true);
@@ -34,6 +45,12 @@ export function StartExamButton({
       });
 
       const data = await res.json();
+      if (res.status === 401) {
+        setIsPending(false);
+        setIsLoginOpen(true);
+        return;
+      }
+
       if (!res.ok || !data.examUrl) {
         throw new Error(data.error || 'Sesi ujian tidak dapat dibuat.');
       }
@@ -71,6 +88,12 @@ export function StartExamButton({
           {error}
         </span>
       )}
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+        redirectTo="/katalog"
+        subtitle="Masuk ke akun Anda terlebih dahulu agar riwayat pengerjaan, skor, dan pembahasan tersimpan rapi di rapor pribadi Anda."
+      />
     </span>
   );
 }

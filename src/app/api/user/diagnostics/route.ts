@@ -6,7 +6,14 @@ import { computeTopicDiagnostics, AnswerDiagnosticInput } from '@/lib/diagnostic
 export async function GET() {
   try {
     const session = await auth().catch(() => null);
-    const userId = session?.user?.id || 'user-demo-1';
+    const userId = session?.user?.id;
+
+    if (!userId) {
+      return NextResponse.json(
+        { success: false, error: 'Silakan masuk ke akun Anda terlebih dahulu.' },
+        { status: 401 }
+      );
+    }
 
     // Retrieve answers from completed exam sessions
     const answers = await db.examAnswer.findMany({

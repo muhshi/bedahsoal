@@ -10,7 +10,14 @@ export async function GET() {
     } catch {
       authSession = null;
     }
-    const userId = authSession?.user?.id || 'user-demo-1';
+    const userId = authSession?.user?.id;
+
+    if (!userId) {
+      return NextResponse.json(
+        { error: 'Silakan masuk ke akun Anda terlebih dahulu untuk melihat riwayat ujian.' },
+        { status: 401 }
+      );
+    }
 
     const sessions = await db.examSession.findMany({
       where: { userId },
@@ -50,11 +57,7 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
-      user: authSession?.user || {
-        id: 'user-demo-1',
-        name: 'Peserta Mandiri',
-        email: 'demo@bedahsoal.id',
-      },
+      user: authSession!.user,
       stats,
       sessions,
     });
