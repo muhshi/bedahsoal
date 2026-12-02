@@ -421,6 +421,20 @@ export function ExamReviewViewer({ review, onRetakeExam }: ExamReviewViewerProps
                   <MathRenderer content={activeQuestion.text} />
                 </div>
 
+                {activeQuestion.imageUrl && (
+                  <div className="my-4 flex justify-center">
+                    <div className="max-w-full border border-[#d2c8b2] bg-white p-2.5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={activeQuestion.imageUrl}
+                        alt={`Ilustrasi Soal ${activeQuestion.orderNumber}`}
+                        className="h-auto max-h-80 w-auto max-w-full object-contain sm:max-h-96"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {/* Options List */}
                 <div className="space-y-3 pt-2">
                   <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7a7365] font-semibold">
@@ -478,6 +492,17 @@ export function ExamReviewViewer({ review, onRetakeExam }: ExamReviewViewerProps
                               </span>
                               <div className="text-sm pt-0.5 leading-relaxed text-[#191713]">
                                 <MathRenderer content={opt.text} />
+                                {opt.imageUrl && (
+                                  <div className="mt-2">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={opt.imageUrl}
+                                      alt={`Pilihan ${opt.key}`}
+                                      className="max-h-36 border border-[#d2c8b2] bg-white object-contain p-1"
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                )}
                               </div>
                             </div>
                             {badgeTag && <div className="shrink-0">{badgeTag}</div>}
@@ -532,6 +557,17 @@ export function ExamReviewViewer({ review, onRetakeExam }: ExamReviewViewerProps
                             </span>
                             <div className="text-sm pt-0.5 leading-relaxed text-[#191713]">
                               <MathRenderer content={opt.text} />
+                              {opt.imageUrl && (
+                                <div className="mt-2">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={opt.imageUrl}
+                                    alt={`Pilihan ${opt.key}`}
+                                    className="max-h-36 border border-[#d2c8b2] bg-white object-contain p-1"
+                                    loading="lazy"
+                                  />
+                                </div>
+                              )}
                             </div>
                           </div>
                           {badgeTag && <div className="shrink-0">{badgeTag}</div>}

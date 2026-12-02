@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><defs>
+    <pattern id="skd26-p2-q61-b-stripe" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#fbf8f0" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#191713" stroke-width="2.2" />
+    </pattern>
+  </defs><rect width="96" height="96" fill="#ffffff" stroke="#191713" stroke-width="2" /><g transform="rotate(45 48 48)"><rect x="20.3" y="20.3" width="55.5" height="55.5" fill="#fbf8f0" stroke="#191713" stroke-width="2.6" /><polygon points="48.0,32.3 63.7,48.0 48.0,63.7 32.3,48.0" fill="#191713" stroke="#191713" stroke-width="2.2" stroke-linejoin="round" /></g></svg>

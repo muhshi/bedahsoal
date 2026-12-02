@@ -26,14 +26,17 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       'skd-cpns-akbar-paket-2',
       'skd-cpns-medium-110',
       'skd-cpns-hard-110',
+      'skd-cpns-2026-prediksi-1',
+      'skd-cpns-2026-prediksi-2',
+      'skd-cpns-2026-hots-3',
     ];
 
-    it('all 10 multi-exam packages exist with total 670 questions and 3350 options', async () => {
+    it('all 13 multi-exam packages exist with total 1000 questions and 5000 options', async () => {
       const packageCount = await prisma.package.count();
-      expect(packageCount).toBeGreaterThanOrEqual(10);
+      expect(packageCount).toBeGreaterThanOrEqual(13);
 
       const questionCount = await prisma.question.count();
-      expect(questionCount).toBeGreaterThanOrEqual(670);
+      expect(questionCount).toBeGreaterThanOrEqual(1000);
 
       const optionCount = await prisma.option.count();
       expect(optionCount).toBe(questionCount * 5);
@@ -347,5 +350,57 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       // Olympiad questions must almost all have math notation
       expect(mathFormulaCount).toBeGreaterThanOrEqual(20);
     });
+  });
+
+  describe('9. SKD CPNS 2026 Format Terbaru (KepmenPANRB 674/2026) Packages', () => {
+    it.each([
+      'skd-cpns-2026-prediksi-1',
+      'skd-cpns-2026-prediksi-2',
+      'skd-cpns-2026-hots-3',
+    ])(
+      'verifies "%s" follows 2026 format: Empat Konsensus Kebangsaan, Penalaran Induktif, Kecukupan Data, and SVG Figural Matrix/Series/Analogy',
+      async (slug) => {
+        const pkg = await prisma.package.findUnique({
+          where: { slug },
+          include: {
+            tryouts: {
+              include: {
+                passingGradeProfile: true,
+                questions: {
+                  orderBy: { orderNumber: 'asc' },
+                  include: { options: { orderBy: { key: 'asc' } } },
+                },
+              },
+            },
+          },
+        });
+
+        expect(pkg).not.toBeNull();
+        expect(pkg?.examType).toBe('SKD_CPNS');
+        const tryout = pkg!.tryouts[0];
+        expect(tryout.totalQuestions).toBe(110);
+        expect(tryout.questions).toHaveLength(110);
+        expect(tryout.passingGradeProfile?.minTWK).toBe(65);
+        expect(tryout.passingGradeProfile?.minTIU).toBe(80);
+        expect(tryout.passingGradeProfile?.minTKP).toBe(166);
+
+        const subTopics = new Set(tryout.questions.map((q) => q.subTopic));
+        expect(subTopics.has('Empat Konsensus Kebangsaan')).toBe(true);
+        expect(subTopics.has('Penalaran Induktif')).toBe(true);
+        expect(subTopics.has('Penalaran Matriks')).toBe(true);
+        expect(subTopics.has('Kecukupan Data')).toBe(true);
+        expect(subTopics.has('Analogi Kata')).toBe(false);
+        expect(subTopics.has('Analogi Kalimat')).toBe(false);
+
+        const figuralQuestions = tryout.questions.slice(55, 65);
+        expect(figuralQuestions).toHaveLength(10);
+        for (const q of figuralQuestions) {
+          expect(q.imageUrl).toMatch(/^\/images\/skd-2026\/.+\.svg$/);
+          for (const opt of q.options) {
+            expect(opt.imageUrl).toMatch(/^\/images\/skd-2026\/.+\.svg$/);
+          }
+        }
+      }
+    );
   });
 });

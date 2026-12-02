@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><defs>
+    <pattern id="skd26-p2-q59-d-stripe" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#fbf8f0" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#191713" stroke-width="2.2" />
+    </pattern>
+  </defs><rect width="96" height="96" fill="#ffffff" stroke="#191713" stroke-width="2" /><path d="M 36.2496 18.624 H 59.7504 V 36.2496 H 77.376 V 59.7504 H 59.7504 V 77.376 H 36.2496 V 59.7504 H 18.624 V 36.2496 H 36.2496 Z" fill="url(#skd26-p2-q59-d-stripe)" stroke="#191713" stroke-width="2.6" stroke-linejoin="round" /></svg>
