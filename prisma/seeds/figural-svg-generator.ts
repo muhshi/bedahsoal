@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export interface FiguralQuestionSpec {
-  pack: 1 | 2 | 3;
+  pack: 1 | 2 | 3 | 4;
   orderNumber: number; // 56..65
   subTopic: 'Penalaran Matriks' | 'Serial Gambar' | 'Analogi Gambar';
   text: string;
@@ -279,7 +279,7 @@ function renderOptionSvg(glyph: CellGlyph, idPrefix: string): string {
 }
 
 interface PuzzleDefinition {
-  pack: 1 | 2 | 3;
+  pack: 1 | 2 | 3 | 4;
   orderNumber: number;
   subTopic: 'Penalaran Matriks' | 'Serial Gambar' | 'Analogi Gambar';
   prompt: string;
@@ -1088,15 +1088,336 @@ const PUZZLES: PuzzleDefinition[] = [
     correctKey: 'A',
     explanation: 'Kunci Jawaban: A. Tiga transformasi simultan: (1) Kuadran berpindah +1 langkah searah jarum jam (kanan-bawah [2] → kiri-bawah [3]); (2) Jumlah titik sudut bertambah +2 (2 → 4); (3) Panah berputar -90° berlawanan arah jarum jam (90° → 0° mengarah ke atas).',
   },
+
+  // ============================================================================
+  // PAKET 4 — FIGURAL RESMI KEMENPANRB 674/2026 (Soal 56 - 65)
+  // ============================================================================
+  {
+    pack: 4,
+    orderNumber: 56,
+    subTopic: 'Penalaran Matriks',
+    prompt: 'Perhatikan matriks gambar 3×3 bergaya standar KemenPANRB berikut. Tentukan gambar yang tepat mengisi sel kosong bertanda tanya (?):',
+    renderStem: (id) =>
+      renderMatrixStemSvg(
+        [
+          { shape: 'circle', fill: 'outline', bars: 1 },
+          { shape: 'circle', fill: 'striped', bars: 2 },
+          { shape: 'circle', fill: 'solid', bars: 3 },
+          { shape: 'triangle', fill: 'outline', bars: 1 },
+          { shape: 'triangle', fill: 'striped', bars: 2 },
+          { shape: 'triangle', fill: 'solid', bars: 3 },
+          { shape: 'square', fill: 'outline', bars: 1 },
+          { shape: 'square', fill: 'striped', bars: 2 },
+          null,
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Persegi hitam solid dengan 3 garis vertikal', glyph: { shape: 'square', fill: 'solid', bars: 3 } },
+      { key: 'B', label: 'Persegi kosong dengan 3 garis vertikal', glyph: { shape: 'square', fill: 'outline', bars: 3 } },
+      { key: 'C', label: 'Persegi arsir dengan 2 garis vertikal', glyph: { shape: 'square', fill: 'striped', bars: 2 } },
+      { key: 'D', label: 'Lingkaran hitam solid dengan 3 garis vertikal', glyph: { shape: 'circle', fill: 'solid', bars: 3 } },
+      { key: 'E', label: 'Segitiga hitam solid dengan 3 garis vertikal', glyph: { shape: 'triangle', fill: 'solid', bars: 3 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Pola baris dan kolom sangat konsisten: (1) Bentuk mengikuti baris (Baris 1: Lingkaran, Baris 2: Segitiga, Baris 3: Persegi); (2) Isian dan jumlah garis mengikuti kolom (Kolom 1: Kosong & 1 garis, Kolom 2: Arsir & 2 garis, Kolom 3: Hitam solid & 3 garis). Jadi sel (?) adalah Persegi hitam solid dengan 3 garis vertikal.',
+  },
+  {
+    pack: 4,
+    orderNumber: 57,
+    subTopic: 'Penalaran Matriks',
+    prompt: 'Amati operasi rotasi berantai dan pergeseran kuadran pada matriks 3×3 berikut. Gambar manakah yang tepat menggantikan tanda tanya (?)?',
+    renderStem: (id) =>
+      renderMatrixStemSvg(
+        [
+          { shape: 'square', quadrant: 0, arrowDeg: 0, dots: 1 },
+          { shape: 'square', quadrant: 1, arrowDeg: 90, dots: 2 },
+          { shape: 'square', quadrant: 2, arrowDeg: 180, dots: 3 },
+          { shape: 'square', quadrant: 3, arrowDeg: 270, dots: 1 },
+          { shape: 'square', quadrant: 0, arrowDeg: 0, dots: 2 },
+          { shape: 'square', quadrant: 1, arrowDeg: 90, dots: 3 },
+          { shape: 'square', quadrant: 2, arrowDeg: 180, dots: 1 },
+          { shape: 'square', quadrant: 3, arrowDeg: 270, dots: 2 },
+          null,
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Kuadran kiri-atas merah, panah ke atas (0°), 3 titik sudut', glyph: { shape: 'square', quadrant: 0, arrowDeg: 0, dots: 3 } },
+      { key: 'B', label: 'Kuadran kanan-atas merah, panah ke kanan (90°), 3 titik sudut', glyph: { shape: 'square', quadrant: 1, arrowDeg: 90, dots: 3 } },
+      { key: 'C', label: 'Kuadran kiri-atas merah, panah ke bawah (180°), 3 titik sudut', glyph: { shape: 'square', quadrant: 0, arrowDeg: 180, dots: 3 } },
+      { key: 'D', label: 'Kuadran kiri-atas merah, panah ke atas (0°), 1 titik sudut', glyph: { shape: 'square', quadrant: 0, arrowDeg: 0, dots: 1 } },
+      { key: 'E', label: 'Kuadran kanan-bawah merah, panah ke atas (0°), 2 titik sudut', glyph: { shape: 'square', quadrant: 2, arrowDeg: 0, dots: 2 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Baca matriks per langkah dari kiri ke kanan, lalu berlanjut ke baris berikutnya: kuadran bergeser +1 searah jarum jam (0→1→2→3→0→1→2→3→0 [kiri-atas]) dan panah berputar +90° bersamaan (0°→90°→180°→270°→0°→90°→180°→270°→0°). Sementara jumlah titik per kolom selalu 1, 2, 3.',
+  },
+  {
+    pack: 4,
+    orderNumber: 58,
+    subTopic: 'Penalaran Matriks',
+    prompt: 'Analisislah penyusunan Latin Square tiga unsur (bentuk luar, bentuk dalam, isian) pada matriks 3×3 berikut untuk menentukan isi sel (?):',
+    renderStem: (id) =>
+      renderMatrixStemSvg(
+        [
+          { shape: 'hexagon', fill: 'outline', innerShape: 'circle', innerFill: 'solid' },
+          { shape: 'pentagon', fill: 'outline', innerShape: 'triangle', innerFill: 'striped' },
+          { shape: 'diamond', fill: 'outline', innerShape: 'square', innerFill: 'outline' },
+          { shape: 'pentagon', fill: 'outline', innerShape: 'square', innerFill: 'striped' },
+          { shape: 'diamond', fill: 'outline', innerShape: 'circle', innerFill: 'outline' },
+          { shape: 'hexagon', fill: 'outline', innerShape: 'triangle', innerFill: 'solid' },
+          { shape: 'diamond', fill: 'outline', innerShape: 'triangle', innerFill: 'outline' },
+          { shape: 'hexagon', fill: 'outline', innerShape: 'square', innerFill: 'solid' },
+          null,
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Segilima luar kosong, lingkaran dalam arsir', glyph: { shape: 'pentagon', fill: 'outline', innerShape: 'circle', innerFill: 'striped' } },
+      { key: 'B', label: 'Segilima luar kosong, lingkaran dalam hitam solid', glyph: { shape: 'pentagon', fill: 'outline', innerShape: 'circle', innerFill: 'solid' } },
+      { key: 'C', label: 'Segilima luar kosong, segitiga dalam arsir', glyph: { shape: 'pentagon', fill: 'outline', innerShape: 'triangle', innerFill: 'striped' } },
+      { key: 'D', label: 'Segienam luar kosong, lingkaran dalam arsir', glyph: { shape: 'hexagon', fill: 'outline', innerShape: 'circle', innerFill: 'striped' } },
+      { key: 'E', label: 'Belah ketupat luar kosong, lingkaran dalam arsir', glyph: { shape: 'diamond', fill: 'outline', innerShape: 'circle', innerFill: 'striped' } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Setiap baris memuat tepat satu Segienam, Segilima, dan Belah Ketupat di bagian luar (baris 3 kurang Segilima); satu Lingkaran, Segitiga, dan Persegi di bagian dalam (baris 3 kurang Lingkaran); serta satu isian Kosong, Solid, dan Arsir di bagian dalam (baris 3 kurang Arsir).',
+  },
+  {
+    pack: 4,
+    orderNumber: 59,
+    subTopic: 'Penalaran Matriks',
+    prompt: 'Temukan aturan selisih jumlah garis dan titik antara kolom pada matriks 3×3 berikut untuk mengisi kotak (?):',
+    renderStem: (id) =>
+      renderMatrixStemSvg(
+        [
+          { shape: 'star', fill: 'outline', bars: 4, dots: 1 },
+          { shape: 'star', fill: 'outline', bars: 1, dots: 2 },
+          { shape: 'star', fill: 'outline', bars: 3, dots: 3 },
+          { shape: 'cross', fill: 'outline', bars: 4, dots: 2 },
+          { shape: 'cross', fill: 'outline', bars: 2, dots: 2 },
+          { shape: 'cross', fill: 'outline', bars: 2, dots: 4 },
+          { shape: 'pentagon', fill: 'outline', bars: 3, dots: 1 },
+          { shape: 'pentagon', fill: 'outline', bars: 1, dots: 3 },
+          null,
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Segilima kosong dengan 2 garis vertikal dan 4 titik sudut', glyph: { shape: 'pentagon', fill: 'outline', bars: 2, dots: 4 } },
+      { key: 'B', label: 'Segilima kosong dengan 4 garis vertikal dan 4 titik sudut', glyph: { shape: 'pentagon', fill: 'outline', bars: 4, dots: 4 } },
+      { key: 'C', label: 'Segilima kosong dengan 2 garis vertikal dan 2 titik sudut', glyph: { shape: 'pentagon', fill: 'outline', bars: 2, dots: 2 } },
+      { key: 'D', label: 'Tanda silang kosong dengan 2 garis vertikal dan 4 titik sudut', glyph: { shape: 'cross', fill: 'outline', bars: 2, dots: 4 } },
+      { key: 'E', label: 'Segilima hitam solid dengan 2 garis vertikal dan 4 titik sudut', glyph: { shape: 'pentagon', fill: 'solid', bars: 2, dots: 4 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Aturan antar-kolom pada tiap baris: (1) Garis Kolom 3 = Garis Kolom 1 − Garis Kolom 2 (baris 3: 3 − 1 = 2 garis); (2) Titik Kolom 3 = Titik Kolom 1 + Titik Kolom 2 (baris 3: 1 + 3 = 4 titik); (3) Bingkai baris 3 tetap Segilima kosong.',
+  },
+  {
+    pack: 4,
+    orderNumber: 60,
+    subTopic: 'Serial Gambar',
+    prompt: 'Amati urutan ke-1 hingga ke-4 berikut. Gambar manakah yang melanjutkan pola rotasi dan perubahan bangun pada kotak ke-5 (?)?',
+    renderStem: (id) =>
+      renderSerialStemSvg(
+        [
+          { shape: 'cross', fill: 'outline', rotate: 0, dots: 1 },
+          { shape: 'cross', fill: 'striped', rotate: 45, dots: 2 },
+          { shape: 'cross', fill: 'solid', rotate: 0, dots: 3 },
+          { shape: 'cross', fill: 'outline', rotate: 45, dots: 4 },
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Tanda silang arsir tanpa rotasi (0°) dengan 1 titik sudut', glyph: { shape: 'cross', fill: 'striped', rotate: 0, dots: 1 } },
+      { key: 'B', label: 'Tanda silang arsir diputar 45° dengan 1 titik sudut', glyph: { shape: 'cross', fill: 'striped', rotate: 45, dots: 1 } },
+      { key: 'C', label: 'Tanda silang hitam solid tanpa rotasi (0°) dengan 1 titik sudut', glyph: { shape: 'cross', fill: 'solid', rotate: 0, dots: 1 } },
+      { key: 'D', label: 'Tanda silang arsir tanpa rotasi (0°) dengan 4 titik sudut', glyph: { shape: 'cross', fill: 'striped', rotate: 0, dots: 4 } },
+      { key: 'E', label: 'Bintang arsir tanpa rotasi (0°) dengan 1 titik sudut', glyph: { shape: 'star', fill: 'striped', rotate: 0, dots: 1 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Tiga pola simultan: (1) Isian bersiklus 3 langkah: Kosong → Arsir → Solid → Kosong → Arsir; (2) Rotasi berselang-seling 0° ↔ 45° sehingga langkah ke-5 kembali 0°; (3) Titik sudut bersiklus 1 → 2 → 3 → 4 → kembali ke 1.',
+  },
+  {
+    pack: 4,
+    orderNumber: 61,
+    subTopic: 'Serial Gambar',
+    prompt: 'Perhatikan perubahan sudut panah dan jumlah garis pada 4 panel seri berikut. Tentukan isi panel ke-5 (?)!',
+    renderStem: (id) =>
+      renderSerialStemSvg(
+        [
+          { shape: 'diamond', fill: 'outline', arrowDeg: 0, bars: 4 },
+          { shape: 'diamond', fill: 'outline', arrowDeg: 315, bars: 3 },
+          { shape: 'diamond', fill: 'outline', arrowDeg: 270, bars: 2 },
+          { shape: 'diamond', fill: 'outline', arrowDeg: 225, bars: 1 },
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Belah ketupat, panah ke bawah (180°), 4 garis vertikal', glyph: { shape: 'diamond', fill: 'outline', arrowDeg: 180, bars: 4 } },
+      { key: 'B', label: 'Belah ketupat, panah ke bawah (180°), 2 garis vertikal', glyph: { shape: 'diamond', fill: 'outline', arrowDeg: 180, bars: 2 } },
+      { key: 'C', label: 'Belah ketupat, panah ke 135°, 4 garis vertikal', glyph: { shape: 'diamond', fill: 'outline', arrowDeg: 135, bars: 4 } },
+      { key: 'D', label: 'Belah ketupat, panah ke atas (0°), 4 garis vertikal', glyph: { shape: 'diamond', fill: 'outline', arrowDeg: 0, bars: 4 } },
+      { key: 'E', label: 'Persegi, panah ke bawah (180°), 4 garis vertikal', glyph: { shape: 'square', fill: 'outline', arrowDeg: 180, bars: 4 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Panah berputar berlawanan arah jarum jam sebesar -45° setiap panel (0° → 315° → 270° → 225° → 180° tepat ke bawah). Jumlah garis turun 1 dengan siklus 4→3→2→1→4.',
+  },
+  {
+    pack: 4,
+    orderNumber: 62,
+    subTopic: 'Serial Gambar',
+    prompt: 'Tentukan panel ke-5 (?) yang melanjutkan pola kombinasi bentuk luar, bangun dalam, dan kuadran secara konsisten:',
+    renderStem: (id) =>
+      renderSerialStemSvg(
+        [
+          { shape: 'triangle', fill: 'outline', innerShape: 'circle', innerFill: 'solid', dots: 1 },
+          { shape: 'square', fill: 'outline', innerShape: 'triangle', innerFill: 'striped', dots: 2 },
+          { shape: 'pentagon', fill: 'outline', innerShape: 'square', innerFill: 'outline', dots: 3 },
+          { shape: 'hexagon', fill: 'outline', innerShape: 'circle', innerFill: 'solid', dots: 4 },
+        ],
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Bintang 4 titik (8 ruas sisi), segitiga dalam arsir, 1 titik sudut', glyph: { shape: 'star', fill: 'outline', innerShape: 'triangle', innerFill: 'striped', dots: 1 } },
+      { key: 'B', label: 'Bintang 4 titik, persegi dalam arsir, 1 titik sudut', glyph: { shape: 'star', fill: 'outline', innerShape: 'square', innerFill: 'striped', dots: 1 } },
+      { key: 'C', label: 'Bintang 4 titik, segitiga dalam hitam solid, 1 titik sudut', glyph: { shape: 'star', fill: 'outline', innerShape: 'triangle', innerFill: 'solid', dots: 1 } },
+      { key: 'D', label: 'Segilima luar, segitiga dalam arsir, 1 titik sudut', glyph: { shape: 'pentagon', fill: 'outline', innerShape: 'triangle', innerFill: 'striped', dots: 1 } },
+      { key: 'E', label: 'Bintang 4 titik, segitiga dalam arsir, 3 titik sudut', glyph: { shape: 'star', fill: 'outline', innerShape: 'triangle', innerFill: 'striped', dots: 3 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Bangun luar meningkat jumlah sisinya (3→4→5→6→bintang 8 sisi). Bangun dalam bersiklus 3: Lingkaran → Segitiga → Persegi → Lingkaran → Segitiga. Isian bangun dalam bersiklus 3: Solid → Arsir → Kosong → Solid → Arsir. Jumlah titik sudut bersiklus 1→2→3→4→1.',
+  },
+  {
+    pack: 4,
+    orderNumber: 63,
+    subTopic: 'Analogi Gambar',
+    prompt: 'Perhatikan hubungan transformasi antara gambar pertama dan kedua pada sisi kiri, lalu terapkan aturan yang sama untuk menentukan (?):',
+    renderStem: (id) =>
+      renderAnalogyStemSvg(
+        { shape: 'pentagon', fill: 'outline', innerShape: 'diamond', innerFill: 'solid', dots: 2 },
+        { shape: 'diamond', fill: 'solid', innerShape: 'pentagon', innerFill: 'outline', dots: 4 },
+        { shape: 'hexagon', fill: 'outline', innerShape: 'triangle', innerFill: 'solid', dots: 1 },
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Segitiga luar hitam solid, segienam dalam kosong, 3 titik sudut', glyph: { shape: 'triangle', fill: 'solid', innerShape: 'hexagon', innerFill: 'outline', dots: 3 } },
+      { key: 'B', label: 'Segitiga luar kosong, segienam dalam hitam solid, 3 titik sudut', glyph: { shape: 'triangle', fill: 'outline', innerShape: 'hexagon', innerFill: 'solid', dots: 3 } },
+      { key: 'C', label: 'Segitiga luar hitam solid, segienam dalam kosong, 2 titik sudut', glyph: { shape: 'triangle', fill: 'solid', innerShape: 'hexagon', innerFill: 'outline', dots: 2 } },
+      { key: 'D', label: 'Segienam luar hitam solid, segitiga dalam kosong, 3 titik sudut', glyph: { shape: 'hexagon', fill: 'solid', innerShape: 'triangle', innerFill: 'outline', dots: 3 } },
+      { key: 'E', label: 'Segitiga luar arsir, segienam dalam kosong, 3 titik sudut', glyph: { shape: 'triangle', fill: 'striped', innerShape: 'hexagon', innerFill: 'outline', dots: 3 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Pasangan kiri menukar posisi bentuk luar dan dalam (luar menjadi solid, dalam menjadi kosong) serta menambah +2 titik sudut (2→4, maka 1→3). Diterapkan ke Segienam luar kosong + Segitiga dalam solid + 1 titik → menjadi Segitiga luar solid + Segienam dalam kosong + 3 titik.',
+  },
+  {
+    pack: 4,
+    orderNumber: 64,
+    subTopic: 'Analogi Gambar',
+    prompt: 'Pilihlah gambar yang tepat untuk melengkapi pasangan analogi visual berikut:',
+    renderStem: (id) =>
+      renderAnalogyStemSvg(
+        { shape: 'square', quadrant: 3, arrowDeg: 45, bars: 1 },
+        { shape: 'square', quadrant: 1, arrowDeg: 225, bars: 3 },
+        { shape: 'square', quadrant: 0, arrowDeg: 135, bars: 2 },
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Kuadran kanan-bawah merah, panah ke 315° (kiri-atas), 4 garis', glyph: { shape: 'square', quadrant: 2, arrowDeg: 315, bars: 4 } },
+      { key: 'B', label: 'Kuadran kiri-bawah merah, panah ke 315° (kiri-atas), 4 garis', glyph: { shape: 'square', quadrant: 3, arrowDeg: 315, bars: 4 } },
+      { key: 'C', label: 'Kuadran kanan-bawah merah, panah ke 225° (kiri-bawah), 4 garis', glyph: { shape: 'square', quadrant: 2, arrowDeg: 225, bars: 4 } },
+      { key: 'D', label: 'Kuadran kanan-bawah merah, panah ke 315° (kiri-atas), 3 garis', glyph: { shape: 'square', quadrant: 2, arrowDeg: 315, bars: 3 } },
+      { key: 'E', label: 'Kuadran kanan-atas merah, panah ke 315° (kiri-atas), 4 garis', glyph: { shape: 'square', quadrant: 1, arrowDeg: 315, bars: 4 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Kuadran berpindah secara diagonal/180° (dari kiri-atas [0] ke kanan-bawah [2]), panah berputar 180° (135° → 315°), dan jumlah garis bertambah +2 (2 → 4).',
+  },
+  {
+    pack: 4,
+    orderNumber: 65,
+    subTopic: 'Analogi Gambar',
+    prompt: 'Tentukan gambar hasil transformasi (?) berdasarkan aturan pasangan di sebelah kiri:',
+    renderStem: (id) =>
+      renderAnalogyStemSvg(
+        { shape: 'star', fill: 'striped', rotate: 0, arrowDeg: 90, dots: 4 },
+        { shape: 'star', fill: 'outline', rotate: 45, arrowDeg: 0, dots: 2 },
+        { shape: 'square', fill: 'striped', rotate: 0, arrowDeg: 180, dots: 3 },
+        id
+      ),
+    options: [
+      { key: 'A', label: 'Persegi kosong diputar 45°, panah ke kanan (90°), 1 titik sudut', glyph: { shape: 'square', fill: 'outline', rotate: 45, arrowDeg: 90, dots: 1 } },
+      { key: 'B', label: 'Persegi kosong diputar 45°, panah ke kiri (270°), 1 titik sudut', glyph: { shape: 'square', fill: 'outline', rotate: 45, arrowDeg: 270, dots: 1 } },
+      { key: 'C', label: 'Persegi arsir diputar 45°, panah ke kanan (90°), 1 titik sudut', glyph: { shape: 'square', fill: 'striped', rotate: 45, arrowDeg: 90, dots: 1 } },
+      { key: 'D', label: 'Persegi kosong tanpa rotasi (0°), panah ke kanan (90°), 1 titik sudut', glyph: { shape: 'square', fill: 'outline', rotate: 0, arrowDeg: 90, dots: 1 } },
+      { key: 'E', label: 'Persegi kosong diputar 45°, panah ke kanan (90°), 2 titik sudut', glyph: { shape: 'square', fill: 'outline', rotate: 45, arrowDeg: 90, dots: 2 } },
+    ],
+    correctKey: 'A',
+    explanation: 'Kunci Jawaban: A. Pasangan kiri melakukan: (1) Hapus arsiran menjadi kosong (outline); (2) Putar bangun +45°; (3) Putar panah -90° berlawanan arah jarum jam (180° → 90°); (4) Kurangi 2 titik sudut (3 → 1).',
+  },
 ];
 
-const KEYS: Array<'A' | 'B' | 'C' | 'D' | 'E'> = ['A', 'B', 'C', 'D', 'E'];
+export function renderNumberMatrixSvg(cells: Array<number | string | null>): string {
+  const cellSize = 88;
+  const gap = 8;
+  const pad = 14;
+  const width = pad * 2 + cellSize * 3 + gap * 2;
+  const height = width;
 
-export function generateFiguralAssetsAndSpecs(): Record<1 | 2 | 3, FiguralQuestionSpec[]> {
+  let body = `<rect width="${width}" height="${height}" fill="${PAPER}" stroke="${INK}" stroke-width="2.5" />`;
+  for (let i = 0; i < 9; i++) {
+    const row = Math.floor(i / 3);
+    const col = i % 3;
+    const x = pad + col * (cellSize + gap);
+    const y = pad + row * (cellSize + gap);
+    const val = cells[i];
+    const isMissing = val === null || val === '?';
+
+    body += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="#ffffff" stroke="${isMissing ? ACCENT : LINE}" stroke-width="${isMissing ? 2.5 : 1.8}" ${isMissing ? 'stroke-dasharray="5 4"' : ''} />`;
+    body += `<text x="${x + cellSize / 2}" y="${y + cellSize / 2 + 10}" text-anchor="middle" font-family="Georgia, serif" font-size="${isMissing ? 34 : 28}" font-weight="bold" fill="${isMissing ? ACCENT : INK}">${isMissing ? '?' : String(val)}</text>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${body}</svg>`;
+}
+
+export function generateNumberMatrixAssets(): Record<'q47' | 'q48', string> {
   const outDir = path.join(process.cwd(), 'public/images/skd-2026');
   fs.mkdirSync(outDir, { recursive: true });
 
-  const grouped: Record<1 | 2 | 3, FiguralQuestionSpec[]> = { 1: [], 2: [], 3: [] };
+  // Q47: (Col 1 * Col 2) - (Col 1 + Col 2) = Col 3
+  // Row 1: (5 * 4) - (5 + 4) = 20 - 9 = 11
+  // Row 2: (6 * 5) - (6 + 5) = 30 - 11 = 19
+  // Row 3: (7 * 6) - (7 + 6) = 42 - 13 = 29
+  const q47File = 'p4-q47-stem.svg';
+  fs.writeFileSync(
+    path.join(outDir, q47File),
+    renderNumberMatrixSvg([5, 4, 11, 6, 5, 19, 7, 6, null]),
+    'utf-8'
+  );
+
+  // Q48: (Top * Middle) + Bottom? Or (Row1 + Row2) * 2 = Row3?
+  // Let's use clean column rule: (Col 1)^2 - Col 2 = Col 3
+  // Row 1: 4^2 - 3 = 13
+  // Row 2: 5^2 - 7 = 18
+  // Row 3: 6^2 - 9 = 27
+  const q48File = 'p4-q48-stem.svg';
+  fs.writeFileSync(
+    path.join(outDir, q48File),
+    renderNumberMatrixSvg([4, 3, 13, 5, 7, 18, 6, 9, null]),
+    'utf-8'
+  );
+
+  return {
+    q47: `/images/skd-2026/${q47File}`,
+    q48: `/images/skd-2026/${q48File}`,
+  };
+}
+
+const KEYS: Array<'A' | 'B' | 'C' | 'D' | 'E'> = ['A', 'B', 'C', 'D', 'E'];
+
+export function generateFiguralAssetsAndSpecs(): Record<1 | 2 | 3 | 4, FiguralQuestionSpec[]> {
+  const outDir = path.join(process.cwd(), 'public/images/skd-2026');
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const grouped: Record<1 | 2 | 3 | 4, FiguralQuestionSpec[]> = { 1: [], 2: [], 3: [], 4: [] };
 
   for (let idx = 0; idx < PUZZLES.length; idx++) {
     const p = PUZZLES[idx];
@@ -1145,7 +1466,8 @@ export function generateFiguralAssetsAndSpecs(): Record<1 | 2 | 3, FiguralQuesti
 
 if (require.main === module) {
   const result = generateFiguralAssetsAndSpecs();
+  const numMatrices = generateNumberMatrixAssets();
   console.log(
-    `Generated SVG assets: Pack 1 (${result[1].length}), Pack 2 (${result[2].length}), Pack 3 (${result[3].length}) figural puzzles.`
+    `Generated SVG assets: Pack 1 (${result[1].length}), Pack 2 (${result[2].length}), Pack 3 (${result[3].length}), Pack 4 (${result[4].length}) figural + number matrices (${Object.keys(numMatrices).length}).`
   );
 }

@@ -29,14 +29,15 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       'skd-cpns-2026-prediksi-1',
       'skd-cpns-2026-prediksi-2',
       'skd-cpns-2026-hots-3',
+      'skd-cpns-2026-kemenpan-4',
     ];
 
-    it('all 13 multi-exam packages exist with total 1000 questions and 5000 options', async () => {
+    it('all 14 multi-exam packages exist with total 1110 questions and 5550 options', async () => {
       const packageCount = await prisma.package.count();
-      expect(packageCount).toBeGreaterThanOrEqual(13);
+      expect(packageCount).toBeGreaterThanOrEqual(14);
 
       const questionCount = await prisma.question.count();
-      expect(questionCount).toBeGreaterThanOrEqual(1000);
+      expect(questionCount).toBeGreaterThanOrEqual(1110);
 
       const optionCount = await prisma.option.count();
       expect(optionCount).toBe(questionCount * 5);
@@ -357,6 +358,7 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       'skd-cpns-2026-prediksi-1',
       'skd-cpns-2026-prediksi-2',
       'skd-cpns-2026-hots-3',
+      'skd-cpns-2026-kemenpan-4',
     ])(
       'verifies "%s" follows 2026 format: Empat Konsensus Kebangsaan, Penalaran Induktif, Kecukupan Data, and SVG Figural Matrix/Series/Analogy',
       async (slug) => {
@@ -402,5 +404,36 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
         }
       }
     );
+
+    it('verifies "skd-cpns-2026-kemenpan-4" includes Deret Matriks Angka SVGs and 3-variable Perbandingan Kuantitatif (P, Q, R)', async () => {
+      const pkg = await prisma.package.findUnique({
+        where: { slug: 'skd-cpns-2026-kemenpan-4' },
+        include: {
+          tryouts: {
+            include: {
+              questions: {
+                orderBy: { orderNumber: 'asc' },
+              },
+            },
+          },
+        },
+      });
+
+      expect(pkg).not.toBeNull();
+      const questions = pkg!.tryouts[0].questions;
+      const numberMatrixQuestions = questions.filter((q) => q.subTopic === 'Deret Matriks Angka');
+      expect(numberMatrixQuestions).toHaveLength(2);
+      expect(numberMatrixQuestions[0].imageUrl).toBe('/images/skd-2026/p4-q47-stem.svg');
+      expect(numberMatrixQuestions[1].imageUrl).toBe('/images/skd-2026/p4-q48-stem.svg');
+
+      const threeVarComparisonQuestions = questions.filter(
+        (q) =>
+          q.subTopic === 'Perbandingan Kuantitatif' &&
+          q.text.includes('P') &&
+          q.text.includes('Q') &&
+          q.text.includes('R')
+      );
+      expect(threeVarComparisonQuestions.length).toBeGreaterThanOrEqual(2);
+    });
   });
 });

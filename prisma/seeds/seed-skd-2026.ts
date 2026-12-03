@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
-import { generateFiguralAssetsAndSpecs } from './figural-svg-generator';
+import { generateFiguralAssetsAndSpecs, generateNumberMatrixAssets } from './figural-svg-generator';
 import { SeedQuestion2026, twk2026Paket1 } from './data-skd2026-p1-twk';
 import { buildTiu2026Paket1 } from './data-skd2026-p1-tiu';
 import { tkp2026Paket1 } from './data-skd2026-p1-tkp';
@@ -11,6 +11,9 @@ import { tkp2026Paket2 } from './data-skd2026-p2-tkp';
 import { twk2026Paket3 } from './data-skd2026-p3-twk';
 import { buildTiu2026Paket3 } from './data-skd2026-p3-tiu';
 import { tkp2026Paket3 } from './data-skd2026-p3-tkp';
+import { twk2026Paket4 } from './data-skd2026-p4-twk';
+import { buildTiu2026Paket4 } from './data-skd2026-p4-tiu';
+import { tkp2026Paket4 } from './data-skd2026-p4-tkp';
 
 interface Skd2026PackageSpec {
   packageSlug: string;
@@ -204,9 +207,10 @@ async function seedSingleSkd2026Package(
 }
 
 export async function seedSkd2026(prisma: PrismaClient) {
-  console.log('🚀 Memulai Seeding 3 Paket SKD CPNS 2026 (Format KepmenPANRB 674/2026)...');
+  console.log('🚀 Memulai Seeding 4 Paket SKD CPNS 2026 (Format KepmenPANRB 674/2026)...');
 
   const figuralByPack = generateFiguralAssetsAndSpecs();
+  const numberMatrixUrls = generateNumberMatrixAssets();
 
   const pgCpns = await prisma.passingGradeProfile.upsert({
     where: { id: 'pg-cpns-umum' },
@@ -223,11 +227,18 @@ export async function seedSkd2026(prisma: PrismaClient) {
   const p1Questions = [...twk2026Paket1, ...buildTiu2026Paket1(figuralByPack[1]), ...tkp2026Paket1];
   const p2Questions = [...twk2026Paket2, ...buildTiu2026Paket2(figuralByPack[2]), ...tkp2026Paket2];
   const p3Questions = [...twk2026Paket3, ...buildTiu2026Paket3(figuralByPack[3]), ...tkp2026Paket3];
+  const p4Questions = [
+    ...twk2026Paket4,
+    ...buildTiu2026Paket4(figuralByPack[4], numberMatrixUrls),
+    ...tkp2026Paket4,
+  ];
 
-  // Global cross-package uniqueness check across all 330 questions
-  const globalTexts = new Set([...p1Questions, ...p2Questions, ...p3Questions].map((q) => q.text.trim()));
-  if (globalTexts.size !== 330) {
-    throw new Error(`Ditemukan teks soal yang berulang antar 3 paket baru (${globalTexts.size}/330 unik)`);
+  // Global cross-package uniqueness check across all 440 questions
+  const globalTexts = new Set(
+    [...p1Questions, ...p2Questions, ...p3Questions, ...p4Questions].map((q) => q.text.trim())
+  );
+  if (globalTexts.size !== 440) {
+    throw new Error(`Ditemukan teks soal yang berulang antar 4 paket baru (${globalTexts.size}/440 unik)`);
   }
 
   const r1 = await seedSingleSkd2026Package(prisma, pgCpns.id, {
@@ -263,14 +274,25 @@ export async function seedSkd2026(prisma: PrismaClient) {
     questions: p3Questions,
   });
 
-  return { packages: [r1, r2, r3] };
+  const r4 = await seedSingleSkd2026Package(prisma, pgCpns.id, {
+    packageSlug: 'skd-cpns-2026-kemenpan-4',
+    packageTitle: 'SKD CPNS 2026 Format Terbaru — Paket 4 (Simulasi Resmi KemenPANRB)',
+    packageDescription:
+      'Paket 4 model simulasi resmi KepmenPANRB No. 674/2026: TWK kebijakan & Bahasa Indonesia, TIU lengkap dengan Penalaran Induktif, Deret Matriks Angka 3x3 bergambar, Perbandingan Kuantitatif 3 variabel (P, Q, R), Kecukupan Data, dan 10 Figural visual, serta TKP 1-5.',
+    price: 29000,
+    tryoutId: 'tryout-skd-2026-kemenpan-4',
+    tryoutTitle: 'Simulasi SKD CPNS 2026 Format Terbaru - Paket 4 (KemenPANRB)',
+    questions: p4Questions,
+  });
+
+  return { packages: [r1, r2, r3, r4] };
 }
 
 if (require.main === module) {
   const prisma = new PrismaClient();
   seedSkd2026(prisma)
     .then(() => {
-      console.log('🎉 Seeding 3 Paket SKD CPNS 2026 selesai!');
+      console.log('🎉 Seeding 4 Paket SKD CPNS 2026 selesai!');
     })
     .catch((err) => {
       console.error('❌ Gagal seeding SKD 2026:', err);
