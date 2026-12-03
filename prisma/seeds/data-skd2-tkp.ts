@@ -12,17 +12,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Pelayanan Publik & Kepedulian Kelompok Rentan (BerAKHLAK: Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Proaktif, tanggap melayani kelompok rentan dengan mendatangi langsung, membantu mengambil nomor antrean prioritas, dan memberikan pelayanan tuntas tanpa menunda.
-- **Skor 4 (C):** Meminta petugas keamanan/satpam membantu dengan cepat mendampingi kakek tersebut ke loket khusus prioritas.
-- **Skor 3 (B):** Mengarahkan dari balik loket dan memberitahukan warga lain agar membantu kakek tersebut.
-- **Skor 2 (A):** Menunggu hingga kakek tersebut sampai di depan loket Anda baru menanyakan keperluannya.
-- **Skor 1 (D):** Membiarkan saja karena merasa tugas memandu di pintu masuk adalah urusan satpam dan bukan bagian dari uraian tugas loket Anda.`,
+- **Skor 5 (E):** Meminta izin pemohon di depan sejenak, segera menghampiri sang kakek, dan mengambilkan nomor antrean prioritasnya agar langsung terlayani dengan nyaman.
+- **Skor 4 (C):** Segera berkoordinasi cepat dengan petugas keamanan untuk mendampingi kakek tersebut menuju loket pelayanan prioritas.
+- **Skor 3 (B):** Mengimbau petugas pengatur antrean dari balik loket agar membantu kakek mengambilkan nomor khusus disabilitas.
+- **Skor 2 (A):** Menunggu kakek tersebut tiba di depan meja loket baru segera memprioritaskan pemeriksaan berkas permohonannya.
+- **Skor 1 (D):** Tetap melayani antrean di loket sesuai urutan sistem agar pemohon lain tidak mengeluhkan penundaan proses.`,
     options: [
-      { key: 'A', text: 'Tetap di loket dan menunggu kakek tersebut berhasil mendekat ke loket Anda untuk bertanya', score: 2 },
-      { key: 'B', text: 'Memberi instruksi dari kejauhan dan meminta warga di antrean membantu membimbing kursi rodanya', score: 3 },
-      { key: 'C', text: 'Segera berkoordinasi dengan petugas keamanan untuk mendampingi kakek tersebut ke jalur loket prioritas', score: 4 },
-      { key: 'D', text: 'Fokus melayani pemohon di depan Anda karena pengaturan antrean pintu masuk bukan tanggung jawab Anda', score: 1 },
-      { key: 'E', text: 'Izin sejenak kepada pemohon di loket, segera menghampiri sang kakek, mengambilkan nomor antrean prioritas, dan memandunya ke ruang tunggu nyaman', score: 5 },
+      { key: 'A', text: 'Menunggu kakek tiba di depan loket lalu segera memprioritaskan pemeriksaan berkasnya', score: 2 },
+      { key: 'B', text: 'Mengimbau petugas pengatur antrean dari balik loket agar membantu kakek mengambilkan nomor khusus disabilitas', score: 3 },
+      { key: 'C', text: 'Berkoordinasi cepat dengan petugas keamanan untuk mendampingi kakek tersebut menuju loket pelayanan prioritas', score: 4 },
+      { key: 'D', text: 'Tetap melayani antrean di loket sesuai urutan sistem agar pemohon lain tidak mengeluhkan penundaan proses', score: 1 },
+      { key: 'E', text: 'Meminta izin pemohon di depan sejenak, menghampiri kakek, dan mengambilkan nomor antrean prioritasnya', score: 5 },
     ],
   },
   {
@@ -33,17 +33,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Pelayanan Publik Prima & Komunikasi Krisis (BerAKHLAK: Berorientasi Pelayanan, Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Merespon cepat dengan permohonan maaf atas ketidaknyamanan, meminta nomor berkas pemohon via jalur resmi/DM untuk verifikasi data segera, mengecek kendala di internal, dan memberikan klarifikasi progres secara transparan.
-- **Skor 4 (A):** Menuliskan komentar permohonan maaf dan mengarahkan warga tersebut untuk datang langsung ke kantor dinas guna menemui pimpinan bagian perizinan.
-- **Skor 3 (C):** Menjelaskan di kolom komentar bahwa berkas pemohon memang sedang diproses dan keterlambatan akibat lonjakan permohonan.
-- **Skor 2 (D):** Membalas komentar dengan nada defensif bahwa instansi sudah bekerja keras dan warga harus sabar mengikuti antrean sistem.
-- **Skor 1 (E):** Menghapus unggahan komentar warga tersebut serta memblokir akunnya agar citra instansi tidak tercemar.`,
+- **Skor 5 (B):** Merespons santun disertai permohonan maaf dan meminta nomor berkas via pesan resmi guna melacak langsung kendala teknisnya sampai tuntas.
+- **Skor 4 (A):** Menyampaikan permohonan maaf di kolom komentar dan mengundang warga tersebut berkonsultasi langsung di kantor untuk penyelesaian.
+- **Skor 3 (C):** Menginformasikan kanal pengaduan resmi instansi di kolom komentar agar keluhan warga tercatat dalam sistem pelaporan.
+- **Skor 2 (D):** Menjelaskan secara terbuka bahwa keterlambatan terjadi akibat lonjakan berkas serta meminta warga bersabar menunggu giliran.
+- **Skor 1 (E):** Menunggu klarifikasi resmi dari tim teknis terlebih dahulu sebelum menanggapi keluhan warga di kanal media sosial.`,
     options: [
-      { key: 'A', text: 'Meminta maaf atas keterlambatan dan menyarankan warga tersebut datang langsung ke kantor menemui petugas berwenang', score: 4 },
-      { key: 'B', text: 'Merespon santun dan cepat, menyampaikan permohonan maaf, meminta nomor registrasi permohonan untuk dilacak langsung ke tim teknis, serta memberikan kepastian tindak lanjut', score: 5 },
-      { key: 'C', text: 'Mengomentari unggahan tersebut dengan menjelaskan bahwa lonjakan permohonan menyebabkan seluruh berkas tertunda', score: 3 },
-      { key: 'D', text: 'Mengingatkan warga bahwa memviralkan masalah di medsos melanggar etika dan harus bersabar menunggu proses verifikasi', score: 2 },
-      { key: 'E', text: 'Menghapus komentar dan memblokir akun warga tersebut agar kegaduhan di kolom komentar akun dinas mereda', score: 1 },
+      { key: 'A', text: 'Menyampaikan permohonan maaf di kolom komentar dan mengundang warga tersebut berkonsultasi langsung di kantor', score: 4 },
+      { key: 'B', text: 'Merespons santun disertai permohonan maaf dan meminta nomor berkas via pesan resmi guna melacak kendalanya', score: 5 },
+      { key: 'C', text: 'Menginformasikan kanal pengaduan resmi instansi di kolom komentar agar keluhan warga tercatat dalam sistem', score: 3 },
+      { key: 'D', text: 'Menjelaskan secara terbuka bahwa keterlambatan terjadi akibat lonjakan berkas serta meminta warga bersabar menunggu', score: 2 },
+      { key: 'E', text: 'Menunggu klarifikasi resmi dari tim teknis terlebih dahulu sebelum menanggapi keluhan warga di kanal media sosial', score: 1 },
     ],
   },
   {
@@ -54,17 +54,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Integritas Pelayanan Publik & Anti-Gratifikasi (BerAKHLAK: Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Menolak secara tegas dan santun uang tersebut, mengembalikan amplop seketika, mengedukasi pemohon bahwa seluruh layanan gratis/sesuai tarif resmi PNBP, serta memproses berkas sesuai standar antrean SOP yang berlaku.
-- **Skor 4 (D):** Mengembalikan amplop uang tersebut dengan nada serius dan mengingatkan pemohon tentang bahaya hukum penyuapan terhadap aparatur sipil negara.
-- **Skor 3 (E):** Menolak uang tersebut namun meminta pemohon menunggu di ruang tunggu tanpa memberikan penjelasan edukatif.
-- **Skor 2 (B):** Menyimpan amplop tersebut sementara dan berencana menyerahkannya ke bagian keuangan kantor sebagai uang sumbangan sukarela instansi.
-- **Skor 1 (A):** Menerima amplop tersebut dengan alasan uang terima kasih sukarela dan mempercepat proses penerbitan izin pengusaha tersebut.`,
+- **Skor 5 (C):** Mengembalikan amplop secara santun namun tegas, menegaskan layanan bebas pungli, dan memproses berkas sesuai urutan SOP yang berlaku.
+- **Skor 4 (D):** Mengembalikan amplop secara langsung dengan mengingatkan bahwa upaya percepatan di luar prosedur melanggar aturan hukum.
+- **Skor 3 (E):** Menolak amplop tersebut dengan bahasa isyarat tegas lalu memproses berkas pemohon sesuai urutan antrean harian.
+- **Skor 2 (B):** Menunda pemrosesan berkas pengusaha tersebut hingga ia berinisiatif mengambil kembali amplop yang ditinggalkan.
+- **Skor 1 (A):** Menerima berkasnya namun menitipkan amplop tersebut ke bagian tata usaha untuk dikonsultasikan kepada atasan.`,
     options: [
-      { key: 'A', text: 'Menerima amplop tersebut karena pemohon memberikannya secara ikhlas tanpa paksaan, lalu segera memproses berkasnya', score: 1 },
-      { key: 'B', text: 'Mengambil amplop tersebut untuk nantinya disetorkan ke kas mushola kantor sebagai infak', score: 2 },
-      { key: 'C', text: 'Mengembalikan amplop seketika secara santun namun tegas, menegaskan bahwa pelayanan bebas pungli dan gratifikasi, serta memproses izin sesuai regulasi SOP', score: 5 },
-      { key: 'D', text: 'Menegur keras pemohon di hadapan warga lain bahwa tindakan menyuap pejabat adalah tindak pidana korupsi yang dapat dipolisikan', score: 4 },
-      { key: 'E', text: 'Menolak amplop tersebut sambil menunjukkan wajah masam dan mendiamkan berkas permohonannya hingga jam pulang kantor', score: 3 },
+      { key: 'A', text: 'Menerima berkasnya namun menitipkan amplop tersebut ke bagian tata usaha untuk dikonsultasikan kepada atasan', score: 1 },
+      { key: 'B', text: 'Menunda pemrosesan berkas pengusaha tersebut hingga ia berinisiatif mengambil kembali amplop yang ditinggalkan', score: 2 },
+      { key: 'C', text: 'Mengembalikan amplop secara santun namun tegas, menegaskan layanan bebas pungli, dan memproses berkas sesuai SOP', score: 5 },
+      { key: 'D', text: 'Mengembalikan amplop secara langsung dengan mengingatkan bahwa upaya percepatan di luar prosedur melanggar aturan', score: 4 },
+      { key: 'E', text: 'Menolak amplop tersebut dengan bahasa isyarat tegas lalu memproses berkas pemohon sesuai urutan antrean harian', score: 3 },
     ],
   },
   {
@@ -75,17 +75,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Orientasi Pelayanan Kemanusiaan & Dedikasi (BerAKHLAK: Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Menyalakan kembali komputer dan sistem, melayani pembuatan surat rekomendasi darurat tersebut dengan ramah hingga tuntas demi menyelamatkan pasien, dilandasi empati mendalam.
-- **Skor 4 (B):** Menghubungi rekan piket darurat atau atasan langsung untuk meminta izin menerbitkan surat secara cepat bagi ibu tersebut.
-- **Skor 3 (C):** Memberikan surat rujukan sementara secara manual dan meminta ibu tersebut kembali besok pagi untuk cap basah resmi.
-- **Skor 2 (D):** Menjelaskan bahwa jam loket telah tutup dan memintanya mencari penginapan terdekat untuk mendaftar kembali esok hari.
-- **Skor 1 (E):** Mengunci pintu loket dan mengabaikannya karena jam kerja sudah selesai dan lembur tidak dibayar.`,
+- **Skor 5 (A):** Menunda kepulangan sejenak, menyalakan kembali perangkat kerja, dan segera menerbitkan surat rujukan daruratnya hingga tuntas.
+- **Skor 4 (B):** Melaporkan kondisi darurat warga tersebut kepada atasan untuk memohon izin diskresi penerbitan surat di luar jam kerja resmi.
+- **Skor 3 (C):** Memberikan surat pengantar darurat tertulis sementara dan meminta ibu tersebut mengurus cap resmi pada esok hari.
+- **Skor 2 (D):** Memberi tahu dengan sopan bahwa loket sudah tutup dan menyarankannya datang paling awal pada pagi hari berikutnya.
+- **Skor 1 (E):** Menjelaskan bahwa sistem aplikasi pelayanan otomatis terkunci pukul 16.00 sehingga pencetakan surat baru bisa esok hari.`,
     options: [
-      { key: 'A', text: 'Membatalkan rencana pulang, menyalakan kembali perangkat kerja, dan segera memproses surat rujukan darurat hingga selesai tuntas', score: 5 },
-      { key: 'B', text: 'Mengkonsultasikan situasi darurat tersebut kepada atasan untuk mendapatkan diskresi pelayanan di luar jam kerja resmi', score: 4 },
-      { key: 'C', text: 'Membuatkan memo darurat tulisan tangan dan menyarankan ibu tersebut melapor ke petugas jaga malam rumah sakit', score: 3 },
-      { key: 'D', text: 'Memberitahu dengan sopan bahwa loket sudah tutup dan memintanya datang paling awal pada keesokan harinya', score: 2 },
-      { key: 'E', text: 'Bergegas meninggalkan kantor karena jam kerja telah usai dan kepatuhan jam pulang merupakan hak pegawai', score: 1 },
+      { key: 'A', text: 'Menunda kepulangan sejenak, menyalakan kembali perangkat kerja, dan segera menerbitkan surat rujukan daruratnya', score: 5 },
+      { key: 'B', text: 'Melaporkan kondisi darurat warga tersebut kepada atasan untuk memohon izin diskresi penerbitan surat di luar jam kerja', score: 4 },
+      { key: 'C', text: 'Memberikan surat pengantar darurat tertulis sementara dan meminta ibu tersebut mengurus cap resmi pada esok hari', score: 3 },
+      { key: 'D', text: 'Memberi tahu dengan sopan bahwa loket sudah tutup dan menyarankannya datang paling awal pada pagi hari berikutnya', score: 2 },
+      { key: 'E', text: 'Menjelaskan bahwa sistem aplikasi pelayanan otomatis terkunci pukul 16.00 sehingga pencetakan surat baru bisa esok hari', score: 1 },
     ],
   },
   {
@@ -96,17 +96,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Pelayanan Publik Inovatif & Inklusif (BerAKHLAK: Adaptif, Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Mengusulkan dan membuka layanan pendampingan tatap muka (*helpdesk* asistensi digital) di kantor untuk membantu warga yang kesulitan, sembari memberikan edukasi langkah demi langkah tanpa menghentikan modernisasi digital.
-- **Skor 4 (B):** Menyusun buku panduan infografis dan video tutorial sederhana yang disebarkan melalui pamflet dan grup RT/RW.
-- **Skor 3 (A):** Melayani secara manual sementara khusus bagi warga lansia sembari menunggu mereka terbiasa.
-- **Skor 2 (C):** Mengabaikan keluhan karena digitalisasi merupakan instruksi wajib dari kementerian pusat yang tidak bisa ditawar.
-- **Skor 1 (E):** Mengusulkan kepada pimpinan agar aplikasi digital dihapus saja karena terbukti merepotkan masyarakat.`,
+- **Skor 5 (D):** Menyediakan meja asistensi tatap muka di ruang layanan untuk mendampingi warga yang kesulitan mengunggah berkas tanpa menghentikan transformasi digital.
+- **Skor 4 (B):** Menyusun infografis dan panduan visual alur pendaftaran daring yang dipasang di titik strategis ruang tunggu.
+- **Skor 3 (A):** Menerima berkas fisik khusus bagi pemohon lansia sambil menunggu kesiapan mereka beralih ke layanan daring.
+- **Skor 2 (C):** Menegaskan bahwa layanan berbasis web sudah menjadi ketentuan resmi sehingga seluruh pemohon wajib menyesuaikannya.
+- **Skor 1 (E):** Menyarankan pemohon meminta bantuan anggota keluarga muda atau kerabatnya untuk mengunggah berkas dari rumah.`,
     options: [
-      { key: 'A', text: 'Membuat kebijakan lokal untuk melayani secara manual saja bagi pemohon yang tidak memiliki gawai pintar', score: 3 },
-      { key: 'B', text: 'Membuat poster dan infografis panduan alur aplikasi yang mudah dipahami lalu ditempel di dinding kantor', score: 4 },
-      { key: 'C', text: 'Menegaskan kepada masyarakat bahwa sistem digital bersifat wajib sehingga masyarakat yang harus beradaptasi', score: 2 },
-      { key: 'D', text: 'Menyediakan pojok asistensi digital (helpdesk tatap muka) di ruang layanan untuk mendampingi warga yang kesulitan secara sabar', score: 5 },
-      { key: 'E', text: 'Menyarankan pimpinan membatalkan migrasi digital demi menghindari penolakan dan unjuk rasa warga', score: 1 },
+      { key: 'A', text: 'Menerima berkas fisik khusus bagi pemohon lansia sambil menunggu kesiapan mereka beralih ke layanan daring', score: 3 },
+      { key: 'B', text: 'Menyusun infografis dan panduan visual alur pendaftaran daring yang dipasang di titik strategis ruang tunggu', score: 4 },
+      { key: 'C', text: 'Menegaskan bahwa layanan berbasis web sudah menjadi ketentuan resmi sehingga seluruh pemohon wajib menyesuaikannya', score: 2 },
+      { key: 'D', text: 'Menyediakan meja asistensi tatap muka di ruang layanan untuk mendampingi warga yang kesulitan mengunggah berkas', score: 5 },
+      { key: 'E', text: 'Menyarankan pemohon meminta bantuan anggota keluarga muda atau kerabatnya untuk mengunggah berkas dari rumah', score: 1 },
     ],
   },
   {
@@ -117,17 +117,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Standar Etika Pelayanan & Mediasi Santun (BerAKHLAK: Harmonis, Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Menghampiri dengan tenang, mengambil alih komunikasi secara santun dan ramah untuk membimbing warga desa tersebut mengisi formulir hingga paham, lalu setelahnya mengingatkan rekan kerja secara empat mata tentang etika pelayanan prima.
-- **Skor 4 (E):** Membantu menenangkan warga tersebut dan memberikan air minum sambil mendampinginya menyelesaikan berkas pendaftaran.
-- **Skor 3 (B):** Mengingatkan rekan kerja Anda di tempat agar bersabar dan menurunkan intonasi suaranya.
-- **Skor 2 (D):** Melaporkan insiden tersebut secara tertulis kepada kepala seksi tanpa membantu warga yang kebingungan.
-- **Skor 1 (A):** Diam saja karena tidak ingin merusak hubungan pertemanan dengan rekan kerja sesama staf.`,
+- **Skor 5 (C):** Mengambil alih komunikasi secara ramah untuk membimbing warga tersebut mengisi formulir hingga tuntas, lalu mengingatkan rekan kerja secara empat mata.
+- **Skor 4 (E):** Menenangkan warga desa tersebut serta mengajaknya berpindah ke meja Anda untuk dibantu mengisi formulir hingga selesai.
+- **Skor 3 (B):** Memberi kode halus kepada rekan kerja agar menurunkan nada bicara demi menjaga kenyamanan suasana ruang tunggu.
+- **Skor 2 (D):** Mencatat kejadian tersebut sebagai bahan evaluasi internal dan melaporkannya kepada atasan pada akhir jam kerja.
+- **Skor 1 (A):** Tetap fokus menyelesaikan antrean pemohon di meja Anda agar tidak menimbulkan penumpukan warga di loket lain.`,
     options: [
-      { key: 'A', text: 'Memilih diam dan tidak ikut campur urusan rekan kerja agar tidak memicu ketegangan di antara sesama pegawai', score: 1 },
-      { key: 'B', text: 'Menegur rekan kerja secara langsung di depan warga agar ia segera meminta maaf atas ketidaksopanannya', score: 3 },
-      { key: 'C', text: 'Mengambil alih pelayanan dengan ramah untuk memandu warga tersebut menyelesaikan formulirnya, lalu mengingatkan rekan kerja secara privat', score: 5 },
-      { key: 'D', text: 'Mencatat nama rekan kerja tersebut dan langsung melaporkan pelanggaran perilakunya ke atasan tanpa mendampingi warga', score: 2 },
-      { key: 'E', text: 'Menenangkan warga desa tersebut dan mengajaknya duduk di sofa tunggu untuk dibantu oleh petugas lain', score: 4 },
+      { key: 'A', text: 'Tetap fokus menyelesaikan antrean pemohon di meja Anda agar tidak menimbulkan penumpukan warga di loket lain', score: 1 },
+      { key: 'B', text: 'Memberi kode halus kepada rekan kerja agar menurunkan nada bicara demi menjaga kenyamanan suasana ruang tunggu', score: 3 },
+      { key: 'C', text: 'Mengambil alih komunikasi secara ramah untuk membimbing warga tersebut, lalu mengingatkan rekan kerja secara empat mata', score: 5 },
+      { key: 'D', text: 'Mencatat kejadian tersebut sebagai bahan evaluasi internal dan melaporkannya kepada atasan pada akhir jam kerja', score: 2 },
+      { key: 'E', text: 'Menenangkan warga desa tersebut serta mengajaknya berpindah ke meja Anda untuk dibantu mengisi formulir hingga selesai', score: 4 },
     ],
   },
   {
@@ -138,17 +138,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Ketanggapan Krisis Layanan Publik (BerAKHLAK: Adaptif, Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Mengumumkan situasi gangguan secara transparan dan simpatik melalui pengeras suara, mencatat nomor kontak pemohon dan berkas fisik secara teratur (tanda terima manual sementara), serta menjamin pemrosesan prioritas begitu server pulih.
-- **Skor 4 (A):** Menjelaskan situasi gangguan kepada perwakilan warga dan membagikan kartu nomor antrean khusus untuk diprioritaskan esok hari.
-- **Skor 3 (C):** Meminta warga menunggu dengan tenang di ruang tunggu sambil menunggu tim IT pusat menyelesaikan pemeliharaan sistem.
-- **Skor 2 (D):** Meminta warga pulang ke rumah masing-masing dan mengecek status perbaikan di laman web kementerian.
-- **Skor 1 (E):** Masuk ke ruang kerja belakang dan menutup loket kaca agar tidak didatangi oleh warga yang protes.`,
+- **Skor 5 (B):** Menyampaikan penjelasan transparan dan mencatat tanda terima berkas manual agar dapat langsung diproses begitu server pulih.
+- **Skor 4 (A):** Membagikan kartu nomor prioritas kepada pemohon yang hadir agar dapat langsung dilayani saat jaringan kembali normal.
+- **Skor 3 (C):** Meminta warga tetap menunggu dengan tertib di ruang pelayanan sembari memantau progres perbaikan jaringan dari pusat.
+- **Skor 2 (D):** Menginformasikan gangguan teknis yang terjadi serta menyarankan pemohon kembali pada hari berikutnya saat sistem pulih.
+- **Skor 1 (E):** Menunggu pemberitahuan pemulihan dari tim IT pusat sebelum memberikan keterangan resmi kepada warga di ruang tunggu.`,
     options: [
-      { key: 'A', text: 'Membagikan kartu antrean prioritas kompensasi agar warga dapat langsung dilayani tanpa antre saat jaringan kembali normal', score: 4 },
-      { key: 'B', text: 'Menyampaikan permohonan maaf dan penjelasan transparan lewat pengeras suara, mencatat tanda terima berkas secara manual, serta mengabari warga via SMS/WA saat sistem normal', score: 5 },
-      { key: 'C', text: 'Meminta pemohon tetap tertib duduk di ruang tunggu sampai tim IT berhasil menyalakan kembali server', score: 3 },
-      { key: 'D', text: 'Menyarankan seluruh warga pulang ke rumah dan baru datang kembali beberapa hari mendatang saat koneksi stabil', score: 2 },
-      { key: 'E', text: 'Menutup loket pelayanan dan beristirahat di kantin hingga teknisi selesai memperbaiki server', score: 1 },
+      { key: 'A', text: 'Membagikan kartu nomor prioritas kepada pemohon yang hadir agar dapat langsung dilayani saat jaringan kembali normal', score: 4 },
+      { key: 'B', text: 'Menyampaikan penjelasan transparan dan mencatat tanda terima berkas manual agar dapat langsung diproses begitu server pulih', score: 5 },
+      { key: 'C', text: 'Meminta warga tetap menunggu dengan tertib di ruang pelayanan sembari memantau progres perbaikan jaringan dari pusat', score: 3 },
+      { key: 'D', text: 'Menginformasikan gangguan teknis yang terjadi serta menyarankan pemohon kembali pada hari berikutnya saat sistem pulih', score: 2 },
+      { key: 'E', text: 'Menunggu pemberitahuan pemulihan dari tim IT pusat sebelum memberikan keterangan resmi kepada warga di ruang tunggu', score: 1 },
     ],
   },
   {
@@ -159,17 +159,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Desain Pelayanan Publik Inklusif (BerAKHLAK: Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Memprioritaskan alokasi dana untuk pembuatan ruang laktasi yang higienis, toilet ramah difabel, dan jalur kursi roda berstandar regulasi demi memenuhi hak-hak kelompok rentan.
-- **Skor 4 (C):** Membagi anggaran secara seimbang antara renovasi ruang laktasi dan penambahan pendingin udara di ruang tunggu utama.
-- **Skor 3 (B):** Mengusulkan pembelian televisi layar lebar dan dispenser minuman gratis di ruang tunggu umum.
-- **Skor 2 (A):** Mengusulkan renovasi ruang kerja pegawai terlebih dahulu agar staf merasa lebih nyaman saat melayani.
-- **Skor 1 (E):** Menolak usulan renovasi fasilitas khusus karena menganggap jumlah pemohon difabel dan ibu menyusui relatif sedikit.`,
+- **Skor 5 (D):** Memprioritaskan penyediaan ruang laktasi, jalur kursi roda, dan toilet difabel sesuai standar pelayanan prima guna menjawab langsung keluhan SKM kelompok rentan.
+- **Skor 4 (C):** Membagi anggaran secara seimbang antara perbaikan fasilitas tunggu umum dan penyediaan bilik laktasi sederhana.
+- **Skor 3 (B):** Menambah pendingin udara serta fasilitas pengisian daya ponsel di ruang tunggu demi kenyamanan seluruh pengunjung.
+- **Skor 2 (A):** Mengalokasikan anggaran untuk penataan ulang interior lobi utama agar tampak lebih rapi dan representatif bagi tamu.
+- **Skor 1 (E):** Mengusulkan peremajaan sistem perangkat komputer loket terlebih dahulu guna mempercepat waktu proses administrasi.`,
     options: [
-      { key: 'A', text: 'Mengalokasikan dana untuk mempercantik dekorasi lobi dan ruang kerja kepala dinas demi prestise instansi', score: 2 },
-      { key: 'B', text: 'Membeli fasilitas hiburan seperti televisi kabel dan sofa mewah untuk pemohon di ruang tunggu umum', score: 3 },
-      { key: 'C', text: 'Membagi dana secara proporsional untuk perbaikan fasilitas umum dan penyediaan bilik menyusui sederhana', score: 4 },
-      { key: 'D', text: 'Memprioritaskan pemenuhan fasilitas ramah kelompok rentan (ruang laktasi, ramp difabel, dan toilet disabilitas) sesuai standar pelayanan prima', score: 5 },
-      { key: 'E', text: 'Menunda pemanfaatan anggaran karena fasilitas yang ada saat ini dianggap sudah cukup bagi mayoritas warga normal', score: 1 },
+      { key: 'A', text: 'Mengalokasikan anggaran untuk penataan ulang interior lobi utama agar tampak lebih rapi dan representatif bagi tamu', score: 2 },
+      { key: 'B', text: 'Menambah pendingin udara serta fasilitas pengisian daya ponsel di ruang tunggu demi kenyamanan seluruh pengunjung', score: 3 },
+      { key: 'C', text: 'Membagi anggaran secara seimbang antara perbaikan ruang tunggu umum dan bilik laktasi', score: 4 },
+      { key: 'D', text: 'Memprioritaskan penyediaan ruang laktasi, jalur kursi roda, dan toilet difabel sesuai standar pelayanan prima', score: 5 },
+      { key: 'E', text: 'Mengusulkan peremajaan sistem perangkat komputer loket terlebih dahulu guna mempercepat waktu proses administrasi', score: 1 },
     ],
   },
 
@@ -184,17 +184,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kolaborasi Lintas Sektor & Jejaring Strategis (BerAKHLAK: Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Menginisiasi forum koordinasi rutin terintegrasi dengan menetapkan *Key Performance Indicators* (KPI) bersama, pembagian peran kerja yang jelas, serta platform basis data terpadu penerima bantuan.
-- **Skor 4 (A):** Mengadakan pertemuan konsolidasi informal yang hangat untuk menyamakan persepsi dan membangun kedekatan emosional antarpimpinan instansi.
-- **Skor 3 (C):** Meminta dinas-dinas terkait mengirimkan laporan bulanan rutin ke meja Anda sebagai penanggung jawab.
-- **Skor 2 (B):** Mengerjakan program stunting dengan mengandalkan staf internal dinas sendiri tanpa terlalu melibatkan dinas lain yang pasif.
-- **Skor 1 (D):** Melaporkan kelemahan koordinasi instansi mitra kepada bupati/walikota agar mereka ditegur langsung.`,
+- **Skor 5 (E):** Menginisiasi forum koordinasi rutin dengan pembagian peran jelas dan basis data sasaran terpadu lintas instansi agar kerja bersama terukur.
+- **Skor 4 (A):** Mengadakan forum komunikasi antarpimpinan instansi guna menyamakan persepsi serta mencairkan hambatan koordinasi.
+- **Skor 3 (C):** Mengirimkan surat edaran pembagian tugas kepada dinas mitra dan meminta laporan capaian masing-masing tiap bulan.
+- **Skor 2 (B):** Menjalankan program intervensi di lapangan secara mandiri dengan mengoptimalkan sumber daya internal yang tersedia.
+- **Skor 1 (D):** Memastikan capaian target di unit kerja sendiri terpenuhi sesuai jadwal agar laporan evaluasi instansi tetap baik.`,
     options: [
-      { key: 'A', text: 'Menyelenggarakan lokakarya penyelarasan persepsi dan membangun komunikasi interpersonal yang intens antarpimpinan instansi', score: 4 },
-      { key: 'B', text: 'Memilih menjalankan program stunting secara mandiri menggunakan anggaran dinas sendiri agar target cepat selesai', score: 2 },
-      { key: 'C', text: 'Menetapkan target kerja dinas masing-masing dan hanya meminta data akhir tiap semester', score: 3 },
-      { key: 'D', text: 'Melaporkan dinas-dinas yang tidak kooperatif kepada kepala daerah agar dijatuhi sanksi evaluasi anggaran', score: 1 },
-      { key: 'E', text: 'Membangun komitmen kolaborasi terstruktur melalui nota kesepakatan (MoU), dasbor data bersama, dan evaluasi berkala capaian target penurunan stunting', score: 5 },
+      { key: 'A', text: 'Mengadakan forum komunikasi antarpimpinan instansi guna menyamakan persepsi serta mencairkan hambatan koordinasi', score: 4 },
+      { key: 'B', text: 'Menjalankan program intervensi di lapangan secara mandiri dengan mengoptimalkan sumber daya internal yang tersedia', score: 2 },
+      { key: 'C', text: 'Mengirimkan surat pembagian tugas kepada dinas mitra dan meminta laporan capaian tiap bulan', score: 3 },
+      { key: 'D', text: 'Memastikan capaian target di unit kerja sendiri terpenuhi sesuai jadwal agar laporan evaluasi instansi tetap baik', score: 1 },
+      { key: 'E', text: 'Menginisiasi forum koordinasi rutin dengan pembagian peran jelas dan basis data sasaran terpadu lintas instansi', score: 5 },
     ],
   },
   {
@@ -205,17 +205,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Negosiasi, Mediasi Tim, & Orientasi Solusi Menang-Menang (BerAKHLAK: Harmonis, Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Mengambil inisiatif menawarkan jalan tengah (*win-win solution*) dengan menyusun simulasi bertahap (*pilot project* terukur) yang mengakomodasi efisiensi anggaran sekaligus menjaga sasaran strategis pelatihan.
-- **Skor 4 (B):** Menengahi perdebatan secara netral, merangkum poin-poin kesepahaman kedua belah pihak, dan mengusulkan skema prioritas bertahap.
-- **Skor 3 (D):** Meminta pimpinan rapat mengambil keputusan mutlak sepihak melalui voting terbanyak.
-- **Skor 2 (A):** Memilih mendukung Bagian Perencanaan karena program digitalisasi memang tren masa kini.
-- **Skor 1 (E):** Memilih walk out atau diam pasif karena perdebatan tersebut bukan urusan langsung seksi kerja Anda.`,
+- **Skor 5 (C):** Menawarkan solusi implementasi bertahap berbasis proyek rintisan terukur yang selaras dengan kapasitas anggaran kedua pihak.
+- **Skor 4 (B):** Menengahi diskusi dengan merangkum poin kesepahaman kedua pihak serta menyusun daftar skala prioritas kegiatan.
+- **Skor 3 (D):** Mengusulkan mekanisme pemungutan suara agar rapat segera memperoleh keputusan final dan tidak berlarut-larut.
+- **Skor 2 (A):** Mendukung usulan Bagian Keuangan untuk menunda program digital demi menjaga efisiensi pagu anggaran tahun berjalan.
+- **Skor 1 (E):** Menyarankan penundaan agenda pembahasan anggaran pelatihan tersebut ke rapat triwulan berikutnya agar forum tidak larut.`,
     options: [
-      { key: 'A', text: 'Mendukung penuh Bagian Perencanaan karena inovasi digital mutlak diperlukan meski anggaran melonjak', score: 2 },
-      { key: 'B', text: 'Mengajak kedua pihak menurunkan tensi emosi dan merumuskan ulang daftar skala prioritas program yang paling mendesak', score: 4 },
-      { key: 'C', text: 'Menjembatani perbedaan dengan mengusulkan solusi integratif berupa implementasi bertahap berbasis indikator kinerja terukur yang hemat anggaran', score: 5 },
-      { key: 'D', text: 'Mengusulkan pemungutan suara (voting) cepat agar rapat segera berakhir dan keputusan segera diketok', score: 3 },
-      { key: 'E', text: 'Diam saja dan membiarkan kedua kubu berdebat hingga salah satu pihak kelelahan dan mengalah', score: 1 },
+      { key: 'A', text: 'Mendukung usulan Bagian Keuangan untuk menunda program digital demi menjaga efisiensi pagu anggaran tahun berjalan', score: 2 },
+      { key: 'B', text: 'Menengahi diskusi dengan merangkum poin kesepahaman kedua pihak serta menyusun daftar skala prioritas kegiatan', score: 4 },
+      { key: 'C', text: 'Menawarkan solusi implementasi bertahap berbasis proyek rintisan terukur yang selaras dengan kapasitas anggaran', score: 5 },
+      { key: 'D', text: 'Mengusulkan mekanisme pemungutan suara agar rapat segera memperoleh keputusan final dan tidak berlarut-larut', score: 3 },
+      { key: 'E', text: 'Menyarankan penundaan agenda pembahasan anggaran pelatihan tersebut ke rapat triwulan berikutnya agar forum tidak larut', score: 1 },
     ],
   },
   {
@@ -226,17 +226,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Membangun Hubungan Kemitraan Strategis (BerAKHLAK: Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Membuka ruang dialog partisipatif melalui Focus Group Discussion (FGD), mendengarkan aspirasi dan masukan akar rumput komunitas, serta memposisikan LSM sebagai mitra sejajar dalam perumusan kebijakan.
-- **Skor 4 (D):** Mengundang perwakilan pengurus komunitas bank sampah dan LSM untuk memaparkan draf program pemerintah dan meminta umpan balik.
-- **Skor 3 (B):** Menyusun draf kebijakan terlebih dahulu hingga final di internal kantor lalu membagikannya ke LSM untuk disosialisasikan.
-- **Skor 2 (C):** Memberikan bantuan dana hibah kepada komunitas dengan syarat mereka harus mendukung apapun kebijakan instansi.
-- **Skor 1 (E):** Mengabaikan LSM lingkungan karena pemerintah memiliki wewenang hukum mutlak dalam mengatur tata kelola persampahan.`,
+- **Skor 5 (A):** Menggelar forum diskusi terbuka bersama komunitas untuk menggali kendala lapangan serta merancang skema kolaboratif secara setara.
+- **Skor 4 (D):** Mengirimkan draf rancangan kebijakan kepada praktisi lingkungan dan komunitas guna meminta masukan tertulis mereka.
+- **Skor 3 (B):** Menyelesaikan draf aturan di kantor lalu mengundang komunitas terkait dalam sesi sosialisasi sebelum implementasi.
+- **Skor 2 (C):** Memberikan bantuan hibah operasional kepada komunitas lokal guna mendorong kelancaran sosialisasi program di lapangan.
+- **Skor 1 (E):** Menyusun rancangan kebijakan sepenuhnya secara internal terlebih dahulu agar substansi regulasi cepat disahkan pimpinan.`,
     options: [
-      { key: 'A', text: 'Menyelenggarakan forum dengar pendapat terbuka (FGD) bersama komunitas untuk menggali perspektif lapangan dan merumuskan solusi kolaboratif', score: 5 },
-      { key: 'B', text: 'Menyelesaikan seluruh regulasi secara mandiri di kantor, baru kemudian memerintahkan LSM membantu sosialisasi', score: 3 },
-      { key: 'C', text: 'Mengikat komunitas mitra dengan iming-iming dana operasional asalkan tidak mengkritik rancangan kebijakan dinas', score: 2 },
-      { key: 'D', text: 'Mengirimkan surat undangan koordinasi dan meminta masukan tertulis dari praktisi lingkungan hidup terhadap poin-poin draf kebijakan', score: 4 },
-      { key: 'E', text: 'Membatasi pelibatan pihak eksternal karena dikhawatirkan akan memperlambat pengesahan peraturan daerah', score: 1 },
+      { key: 'A', text: 'Menggelar forum diskusi terbuka bersama komunitas untuk menggali kendala lapangan serta merancang skema kolaboratif', score: 5 },
+      { key: 'B', text: 'Menyelesaikan draf aturan di kantor lalu mengundang komunitas terkait dalam sesi sosialisasi sebelum implementasi', score: 3 },
+      { key: 'C', text: 'Memberikan bantuan hibah operasional kepada komunitas lokal guna mendorong kelancaran sosialisasi program di lapangan', score: 2 },
+      { key: 'D', text: 'Mengirimkan draf rancangan kebijakan kepada praktisi lingkungan dan komunitas guna meminta masukan tertulis mereka', score: 4 },
+      { key: 'E', text: 'Menyusun rancangan kebijakan sepenuhnya secara internal terlebih dahulu agar substansi regulasi cepat disahkan pimpinan', score: 1 },
     ],
   },
   {
@@ -247,17 +247,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Batasan Etika Profesional dalam Jejaring Hubungan (BerAKHLAK: Akuntabel, Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Menegaskan dengan santun dan ramah batas-batas profesionalisme jabatan, menolak membocorkan informasi rahasia lelang, serta menyarankannya mengikuti prosedur lelang terbuka sesuai jadwal resmi LPSE.
-- **Skor 4 (E):** Mengalihkan topik pembicaraan ke kenangan masa kuliah dan menyampaikan bahwa urusan tender hanya dibahas melalui saluran resmi kantor.
-- **Skor 3 (D):** Menolak secara ketus dan langsung meninggalkan tempat makan malam karena merasa integritas Anda diuji.
-- **Skor 2 (C):** Memberikan sedikit gambaran umum yang tidak terlalu penting agar teman akrab tidak merasa tersinggung.
-- **Skor 1 (A):** Memberikan bocoran spesifikasi teknis tersebut karena yakin teman akrab Anda akan memenangkan tender dan dapat memberikan komisi.`,
+- **Skor 5 (B):** Menjelaskan secara santun bahwa rincian tender bersifat rahasia dan mengajaknya memantau pengumuman resmi di portal LPSE secara adil.
+- **Skor 4 (E):** Mengalihkan pembicaraan secara sopan dan menegaskan bahwa Anda memisahkan urusan pertemanan dengan tugas kedinasan.
+- **Skor 3 (D):** Menolak membahas urusan pekerjaan secara singkat dan segera mengakhiri pertemuan agar tidak terjadi kesalahpahaman.
+- **Skor 2 (C):** Menyarankan teman Anda menghubungi staf unit pengadaan secara langsung untuk menanyakan informasi teknis persiapan lelang.
+- **Skor 1 (A):** Memberikan gambaran perkiraan jadwal serta kebutuhan umum proyek secara informal agar hubungan pertemanan tetap terjaga.`,
     options: [
-      { key: 'A', text: 'Memberikan informasi spesifikasi umum secara rahasia sebagai bentuk solidaritas alumni perguruan tinggi', score: 1 },
-      { key: 'B', text: 'Menyampaikan dengan tegas namun santun bahwa rincian lelang bersifat rahasia dan memintanya memantau pengumuman resmi di portal LPSE', score: 5 },
-      { key: 'C', text: 'Memberikan bocoran sedikit saja asalkan ia berjanji tidak memberitahukan kepada rekan kantor lainnya', score: 2 },
-      { key: 'D', text: 'Memarahi teman Anda di meja makan, memutus hubungan pertemanan seketika, dan melaporkannya ke aparat penegak hukum', score: 3 },
-      { key: 'E', text: 'Mengalihkan topik obrolan ke tema lain dan menegaskan bahwa Anda tidak ingin mencampuradukkan urusan privat dan kedinasan', score: 4 },
+      { key: 'A', text: 'Memberikan gambaran perkiraan jadwal serta kebutuhan umum proyek secara informal agar hubungan pertemanan tetap terjaga', score: 1 },
+      { key: 'B', text: 'Menjelaskan secara santun bahwa rincian tender bersifat rahasia dan mengajaknya memantau pengumuman di LPSE', score: 5 },
+      { key: 'C', text: 'Menyarankan teman Anda menghubungi staf unit pengadaan secara langsung untuk menanyakan informasi teknis persiapan lelang', score: 2 },
+      { key: 'D', text: 'Menolak membahas urusan pekerjaan secara singkat dan segera mengakhiri pertemuan agar tidak terjadi kesalahpahaman', score: 3 },
+      { key: 'E', text: 'Mengalihkan pembicaraan secara sopan dan menegaskan bahwa Anda memisahkan urusan pertemanan dengan tugas kedinasan', score: 4 },
     ],
   },
   {
@@ -268,17 +268,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Membangun Kohesi Tim & Inisiatif Interpersonal (BerAKHLAK: Kolaboratif, Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Memulai inisiatif memperkenalkan diri secara hangat dan ramah, mengajak anggota berbagi keahlian dan harapan terhadap target tim, serta mengusulkan suasana diskusi yang cair dan egaliter.
-- **Skor 4 (B):** Menyapa rekan-rekan satu per satu, menanyakan bidang asal masing-masing, dan membantu ketua pokja membagikan agenda rapat.
-- **Skor 3 (A):** Menunggu arahan dari ketua pokja untuk memperkenalkan diri secara bergiliran sesuai tata tertib rapat.
-- **Skor 2 (C):** Fokus membaca berkas materi rapat di meja sendiri tanpa mencoba membuka percakapan dengan rekan sebelah.
-- **Skor 1 (E):** Mengeluhkan sikap pasif anggota pokja tersebut kepada teman di ruangan lama Anda.`,
+- **Skor 5 (D):** Mengambil inisiatif membuka perkenalan hangat dan mengajak anggota bertukar pandangan guna membangun kekompakan serta energi kolaborasi tim.
+- **Skor 4 (B):** Menyapa rekan di sekitar meja dan menanyakan bidang keahlian masing-masing guna memudahkan pembagian tugas tim.
+- **Skor 3 (A):** Menunggu ketua Pokja membuka sesi perkenalan resmi satu per satu sebelum memulai percakapan dengan anggota lainnya.
+- **Skor 2 (C):** Mempelajari dokumen kerangka acuan Pokja secara mandiri di tempat duduk sambil menunggu pembahasan teknis dimulai.
+- **Skor 1 (E):** Menjaga sikap profesional dengan hanya berinteraksi seperlunya selama rapat formal berlangsung sesuai agenda kerja.`,
     options: [
-      { key: 'A', text: 'Duduk tenang menunggu ketua pokja membuka sesi perkenalan resmi satu per satu', score: 3 },
-      { key: 'B', text: 'Menyapa ramah rekan di samping dan berusaha mencari tahu peran keahlian masing-masing untuk kelancaran tugas', score: 4 },
-      { key: 'C', text: 'Fokus menelaah dokumen tugas Pokja di gawai pribadi tanpa perlu mencairkan suasana ruangan', score: 2 },
-      { key: 'D', text: 'Mengambil inisiatif mencairkan suasana dengan sapaan hangat, mengajak bertukar gagasan, dan membangun antusiasme kolaborasi tim', score: 5 },
-      { key: 'E', text: 'Menilai anggota tim lain tidak profesional dan memilih menjaga jarak dalam pergaulan dinas', score: 1 },
+      { key: 'A', text: 'Menunggu ketua Pokja membuka sesi perkenalan resmi satu per satu sebelum memulai percakapan dengan anggota lainnya', score: 3 },
+      { key: 'B', text: 'Menyapa rekan di sekitar meja dan menanyakan bidang keahlian masing-masing guna memudahkan pembagian tugas tim', score: 4 },
+      { key: 'C', text: 'Mempelajari dokumen kerangka acuan Pokja secara mandiri di tempat duduk sambil menunggu pembahasan teknis dimulai', score: 2 },
+      { key: 'D', text: 'Mengambil inisiatif membuka perkenalan hangat dan mengajak anggota bertukar pandangan guna membangun kekompakan tim', score: 5 },
+      { key: 'E', text: 'Menjaga sikap profesional dengan hanya berinteraksi seperlunya selama rapat formal berlangsung sesuai agenda kerja', score: 1 },
     ],
   },
   {
@@ -289,17 +289,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Sinergi Tim & Solidaritas Organisasi (BerAKHLAK: Kolaboratif, Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Melapor kepada atasan langsung untuk meminta izin menawarkan bantuan tenaga dan keahlian kepada seksi sebelah demi suksesnya audit BPK instansi secara keseluruhan.
-- **Skor 4 (E):** Mendatangi seksi sebelah dan menanyakan bagian tugas data mana yang bisa Anda bantu kerjakan secara sukarela.
-- **Skor 3 (A):** Memberikan semangat moril kepada kepala seksi sebelah dan mendoakan kesembuhan staf yang sedang sakit.
-- **Skor 2 (C):** Memanfaatkan waktu luang untuk mempelajari modul pelatihan mandiri tanpa membantu seksi sebelah.
-- **Skor 1 (D):** Bersantai bermain game atau mengobrol santai di kantin karena target pribadi hari itu sudah tercapai.`,
+- **Skor 5 (B):** Melapor kepada atasan untuk izin membantu seksi sebelah agar persiapan audit BPK instansi tuntas tepat waktu sesuai prosedur koordinasi.
+- **Skor 4 (E):** Mendatangi meja kerja seksi sebelah untuk menanyakan bagian rekonsiliasi data yang dapat segera Anda bantu kerjakan.
+- **Skor 3 (A):** Menyampaikan dukungan moral kepada kepala seksi sebelah serta siap membantu apabila diminta secara resmi oleh pimpinan.
+- **Skor 2 (C):** Menggunakan waktu luang tersebut untuk membaca pedoman teknis jabatan demi meningkatkan kapasitas diri.
+- **Skor 1 (D):** Memanfaatkan waktu kerja yang tersisa untuk merapikan arsip meja pribadi agar siap menghadapi tugas esok hari.`,
     options: [
-      { key: 'A', text: 'Mengucapkan rasa simpati kepada kepala seksi sebelah atas musibah staf yang sakit tanpa menawarkan bantuan', score: 3 },
-      { key: 'B', text: 'Meminta izin atasan untuk membantu meringankan beban pekerjaan rekan di seksi sebelah agar target audit instansi tercapai tepat waktu', score: 5 },
-      { key: 'C', text: 'Mengisi waktu luang dengan memperdalam literasi kompetensi pribadi tanpa mencampuri urusan seksi lain', score: 2 },
-      { key: 'D', text: 'Menikmati waktu luang dengan berselancar di media sosial karena beban kerja dinas Anda sudah terpenuhi', score: 1 },
-      { key: 'E', text: 'Langsung bergabung ke meja kerja seksi sebelah untuk membantu memasukkan data aset yang menumpuk', score: 4 },
+      { key: 'A', text: 'Menyampaikan dukungan moral kepada kepala seksi sebelah serta siap membantu apabila diminta secara resmi', score: 3 },
+      { key: 'B', text: 'Melapor kepada atasan untuk izin membantu seksi sebelah agar persiapan audit BPK instansi tuntas tepat waktu', score: 5 },
+      { key: 'C', text: 'Menggunakan waktu luang tersebut untuk membaca pedoman teknis jabatan demi meningkatkan kapasitas diri', score: 2 },
+      { key: 'D', text: 'Memanfaatkan waktu kerja yang tersisa untuk merapikan arsip meja pribadi agar siap menghadapi tugas esok hari', score: 1 },
+      { key: 'E', text: 'Mendatangi meja kerja seksi sebelah untuk menanyakan bagian rekonsiliasi data yang dapat segera Anda bantu', score: 4 },
     ],
   },
   {
@@ -310,17 +310,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Mediasi Sektoral & Manajemen Konflik Lapangan (BerAKHLAK: Harmonis, Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Membentuk tim terpadu komunikasi persuasif lintas instansi yang melibatkan perwakilan paguyuban pedagang untuk menyepakati zona, jam operasional, dan tata tertib bersama sebelum penertiban dilakukan.
-- **Skor 4 (A):** Mengadakan pertemuan mediasi antara pimpinan Satpol PP, Dinas Perdagangan, dan tokoh pedagang guna menyamakan persepsi penataan.
-- **Skor 3 (D):** Meminta Dinas Perhubungan mendesain rekayasa jalur terlebih dahulu agar pedagang otomatis menyesuaikan tempat parkir.
-- **Skor 2 (B):** Menyerahkan sepenuhnya penertiban kepada Satpol PP sesuai aturan hukum ketenteraman dan ketertiban umum.
-- **Skor 1 (E):** Mengusulkan agar pedagang dipindahkan ke lokasi lain yang jauh dari pusat kota tanpa dialog.`,
+- **Skor 5 (C):** Membentuk tim komunikasi terpadu lintas instansi dan perwakilan pedagang guna menyepakati tata kelola zonasi bersama secara persuasif.
+- **Skor 4 (A):** Menggelar rapat koordinasi rutin antara pimpinan Satpol PP dan Dinas Perdagangan untuk menyamakan langkah di lapangan.
+- **Skor 3 (D):** Memfokuskan koordinasi pada rekayasa arus lalu lintas sekitar alun-alun agar kemacetan tidak memicu ketegangan.
+- **Skor 2 (B):** Menyerahkan pelaksanaan penertiban sepenuhnya kepada Satpol PP sesuai peraturan ketenteraman umum yang berlaku.
+- **Skor 1 (E):** Menyarankan penghentian sementara aktivitas berdagang di kawasan alun-alun hingga seluruh regulasi penataan tuntas.`,
     options: [
-      { key: 'A', text: 'Mengadakan rapat konsolidasi mingguan antara pimpinan Satpol PP dan Dinas Perdagangan untuk mencegah gesekan', score: 4 },
-      { key: 'B', text: 'Membiarkan Satpol PP bertindak tegas merazia seluruh gerobak pedagang yang melanggar batas trotoar', score: 2 },
-      { key: 'C', text: 'Membentuk posko kerja bersama lintas instansi dan paguyuban pedagang untuk sosialisasi persuasif serta penetapan tata kelola zonasi yang disepakati bersama', score: 5 },
-      { key: 'D', text: 'Fokus pada pengaturan arus lalu lintas Dinas Perhubungan tanpa menghiraukan dinamika relokasi pedagang', score: 3 },
-      { key: 'E', text: 'Menyarankan penutupan permanen seluruh kegiatan pedagang kaki lima di sekitar alun-alun kota', score: 1 },
+      { key: 'A', text: 'Menggelar rapat koordinasi rutin antara pimpinan Satpol PP dan Dinas Perdagangan untuk menyamakan langkah di lapangan', score: 4 },
+      { key: 'B', text: 'Menyerahkan pelaksanaan penertiban sepenuhnya kepada Satpol PP sesuai peraturan ketenteraman umum yang berlaku', score: 2 },
+      { key: 'C', text: 'Membentuk tim komunikasi terpadu lintas instansi dan perwakilan pedagang guna menyepakati tata kelola zonasi bersama', score: 5 },
+      { key: 'D', text: 'Memfokuskan koordinasi pada rekayasa arus lalu lintas sekitar alun-alun agar kemacetan tidak memicu ketegangan', score: 3 },
+      { key: 'E', text: 'Menyarankan penghentian sementara aktivitas berdagang di kawasan alun-alun hingga seluruh regulasi penataan tuntas', score: 1 },
     ],
   },
   {
@@ -331,17 +331,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Pemanfaatan Jejaring Pengetahuan & Kolaborasi Antar-Lembaga (BerAKHLAK: Kompeten, Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Memelihara jejaring melalui komunitas praktisi (*community of practice*), berbagi praktik baik (*best practices*), memfasilitasi studi tiru inovasi, dan menjajaki kerja sama program antarinstansi secara berkelanjutan.
-- **Skor 4 (B):** Secara berkala bertukar informasi pembaruan regulasi dan artikel inovasi kedinasan melalui forum komunikasi alumni.
-- **Skor 3 (A):** Menyimpan kontak rekan alumni untuk dihubungi sewaktu-waktu jika membutuhkan bantuan teknis mendadak.
-- **Skor 2 (C):** Menggunakan grup komunikasi alumni sebatas untuk bersilaturahmi santai dan bertukar ucapan hari raya.
-- **Skor 1 (E):** Tidak pernah lagi berkomunikasi dengan rekan pelatihan karena merasa tugas pelatihan sudah selesai.`,
+- **Skor 5 (D):** Menginisiasi komunitas praktisi lintas instansi untuk berbagi praktik baik dan menjajaki sinergi program kerja secara berkelanjutan.
+- **Skor 4 (B):** Secara berkala membagikan informasi pembaruan regulasi dan artikel inovasi kebijakan publik di forum komunikasi alumni.
+- **Skor 3 (A):** Menyimpan kontak para alumni agar sewaktu-waktu dapat dimintai rujukan apabila muncul kendala teknis di unit kerja.
+- **Skor 2 (C):** Memanfaatkan forum komunikasi alumni sebatas untuk menyapa dan menjaga silaturahmi di sela kesibukan pekerjaan.
+- **Skor 1 (E):** Menjaga hubungan baik sebagai rekan seangkatan tanpa perlu mengaitkannya dengan aktivitas kedinasan instansi.`,
     options: [
-      { key: 'A', text: 'Menyimpan nomor kontak rekan alumni untuk dimintai bantuan jika suatu saat instansi Anda mengalami kendala anggaran', score: 3 },
-      { key: 'B', text: 'Rutin membagikan artikel inovasi dan bertukar informasi tren kebijakan publik di grup komunikasi alumni', score: 4 },
-      { key: 'C', text: 'Menjadikan grup alumni sebagai ajang bertukar lelucon dan cerita santai pengusir kejenuhan jam kerja', score: 2 },
-      { key: 'D', text: 'Membangun forum pertukaran praktik terbaik (best practices), studi komparasi inovasi, dan sinergi kebijakan lintas instansi secara berkesinambungan', score: 5 },
-      { key: 'E', text: 'Keluar dari grup alumni pelatihan karena merasa silaturahmi formal hanya membebani memori ponsel pribadi', score: 1 },
+      { key: 'A', text: 'Menyimpan kontak para alumni agar sewaktu-waktu dapat dimintai rujukan apabila muncul kendala teknis di unit kerja', score: 3 },
+      { key: 'B', text: 'Secara berkala membagikan informasi pembaruan regulasi dan artikel inovasi kebijakan publik di forum alumni', score: 4 },
+      { key: 'C', text: 'Memanfaatkan forum komunikasi alumni sebatas untuk menyapa dan menjaga silaturahmi di sela kesibukan pekerjaan', score: 2 },
+      { key: 'D', text: 'Menginisiasi komunitas praktisi lintas instansi untuk berbagi praktik baik dan menjajaki sinergi program kerja', score: 5 },
+      { key: 'E', text: 'Menjaga hubungan baik sebagai rekan seangkatan tanpa perlu mengaitkannya dengan aktivitas kedinasan instansi', score: 1 },
     ],
   },
 
@@ -356,17 +356,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Adaptabilitas & Penghormatan Keragaman Budaya (BerAKHLAK: Adaptif, Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Berpikiran terbuka, aktif bersilaturahmi dan sowan kepada tokoh adat/masyarakat setempat, mempelajari kearifan lokal serta tata krama setempat dengan rendah hati demi membangun kepercayaan.
-- **Skor 4 (D):** Mempelajari bahasa daerah dasar dan norma kebiasaan warga sekitar melalui rekan kerja lokal di kantor penempatan.
-- **Skor 3 (B):** Menjalankan tugas kedinasan di kantor seperti biasa tanpa terlalu banyak berinteraksi dengan lingkungan luar kantor.
-- **Skor 2 (C):** Menuntut warga sekitar memaklumi gaya hidup Anda karena Anda berstatus sebagai aparat dari pemerintah pusat.
-- **Skor 1 (E):** Segera mengajukan permohonan pindah kembali ke kota asal karena merasa cemas tidak cocok dengan budaya lokal.`,
+- **Skor 5 (A):** Membuka diri dengan rendah hati, bersilaturahmi ke tokoh masyarakat, dan mempelajari norma adat setempat untuk membangun kepercayaan.
+- **Skor 4 (D):** Mempelajari kosakata dasar bahasa daerah dan mengamati kebiasaan warga guna memperlancar komunikasi kedinasan.
+- **Skor 3 (B):** Menjalankan tugas kedinasan secara profesional di kantor serta membatasi interaksi di luar urusan pekerjaan.
+- **Skor 2 (C):** Menjalankan prosedur kerja sesuai standar pusat sambil berharap masyarakat setempat memahami pola komunikasi Anda.
+- **Skor 1 (E):** Meminta penundaan waktu keberangkatan kepada atasan guna mempelajari profil wilayah dan menyiapkan mental lebih matang.`,
     options: [
-      { key: 'A', text: 'Membuka diri dengan rendah hati, bersilaturahmi kepada tetua adat dan masyarakat sekitar, serta mempelajari norma kearifan lokal setempat', score: 5 },
-      { key: 'B', text: 'Fokus pada pekerjaan di dalam kantor dan memilih membatasi pergaulan sosial di pemukiman warga adat', score: 3 },
-      { key: 'C', text: 'Meminta masyarakat setempat beradaptasi dengan budaya modern yang Anda bawa dari kota besar', score: 2 },
-      { key: 'D', text: 'Belajar kosakata dasar bahasa daerah dan mengamati pola interaksi warga untuk mempermudah komunikasi kedinasan', score: 4 },
-      { key: 'E', text: 'Mengajukan surat permohonan pembatalan mutasi kepada pejabat pembina kepegawaian', score: 1 },
+      { key: 'A', text: 'Membuka diri dengan rendah hati, bersilaturahmi ke tokoh masyarakat, dan mempelajari norma adat setempat', score: 5 },
+      { key: 'B', text: 'Menjalankan tugas kedinasan secara profesional di kantor serta membatasi interaksi di luar urusan pekerjaan', score: 3 },
+      { key: 'C', text: 'Menjalankan prosedur kerja sesuai standar pusat sambil berharap masyarakat setempat memahami pola komunikasi Anda', score: 2 },
+      { key: 'D', text: 'Mempelajari kosakata dasar bahasa daerah dan mengamati kebiasaan warga guna memperlancar komunikasi kedinasan', score: 4 },
+      { key: 'E', text: 'Meminta penundaan waktu keberangkatan kepada atasan guna mempelajari profil wilayah dan menyiapkan mental lebih matang', score: 1 },
     ],
   },
   {
@@ -377,17 +377,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Keberanian Menegakkan Toleransi & Harmoni Sosial (BerAKHLAK: Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Menegur dengan tenang namun tegas bahwa lelucon berbasis stereotip SARA tidak pantas di lingkungan kerja profesional, serta mengingatkan pentingnya saling menghargai martabat sesama rekan kerja.
-- **Skor 4 (B):** Tidak ikut tertawa, menyampaikan keberatan secara sopan, dan mengalihkan pembicaraan ke topik pekerjaan yang positif.
-- **Skor 3 (E):** Menolak ikut tertawa dan memilih langsung meninggalkan ruangan istirahat untuk kembali ke meja kerja.
-- **Skor 2 (A):** Tersenyum tipis demi menjaga suasana santai meskipun dalam hati Anda merasa tidak nyaman.
-- **Skor 1 (D):** Ikut menimpali lelucon tersebut dengan stereotip suku lain agar suasana obrolan semakin ramai.`,
+- **Skor 5 (C):** Mengingatkan dengan santun namun tegas bahwa candaan bernuansa stereotip suku tidak etis di lingkungan kerja profesional.
+- **Skor 4 (B):** Menunjukkan sikap tidak nyaman secara sopan lalu mengarahkan pembicaraan ke topik pekerjaan yang lebih konstruktif.
+- **Skor 3 (E):** Tidak ikut tertawa dan segera beranjak kembali ke meja kerja guna menghindari percakapan yang kurang produktif.
+- **Skor 2 (A):** Tersenyum sekadarnya demi menjaga keakraban suasana istirahat meski dalam hati merasa kurang nyaman mendengar hal itu.
+- **Skor 1 (D):** Menganggap candaan tersebut sebagai hal wajar dalam pergaulan santai selama tidak disampaikan langsung kepada orangnya.`,
     options: [
-      { key: 'A', text: 'Tersenyum sopan agar dianggap ramah oleh rekan-rekan senior yang sedang bergurau', score: 2 },
-      { key: 'B', text: 'Menunjukkan ekspresi tidak setuju dan mengalihkan pembicaraan pada topik kerja yang lebih konstruktif', score: 4 },
-      { key: 'C', text: 'Menegur secara santun namun tegas bahwa lelucon bernuansa SARA tidak etis di lingkungan kantor dan merusak keharmonisan tim', score: 5 },
-      { key: 'D', text: 'Ikut menambahkan cerita stereotip dari daerah lain demi mencairkan suasana keakraban', score: 1 },
-      { key: 'E', text: 'Segera beranjak keluar dari ruangan tanpa memberikan respon apapun kepada rekan yang bercanda', score: 3 },
+      { key: 'A', text: 'Tersenyum sekadarnya demi menjaga keakraban suasana istirahat meski dalam hati merasa kurang nyaman mendengar hal itu', score: 2 },
+      { key: 'B', text: 'Menunjukkan sikap tidak nyaman secara sopan lalu mengarahkan pembicaraan ke topik pekerjaan yang lebih konstruktif', score: 4 },
+      { key: 'C', text: 'Mengingatkan dengan santun namun tegas bahwa candaan bernuansa stereotip suku tidak etis di lingkungan kerja', score: 5 },
+      { key: 'D', text: 'Menganggap candaan tersebut sebagai hal wajar dalam pergaulan santai selama tidak disampaikan langsung kepada orangnya', score: 1 },
+      { key: 'E', text: 'Tidak ikut tertawa dan segera kembali ke meja kerja guna menghindari percakapan tak produktif', score: 3 },
     ],
   },
   {
@@ -398,17 +398,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Toleransi Beragama & Solidaritas Kebangsaan (BerAKHLAK: Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Sukarela menawarkan diri membantu persiapan teknis logistik dan dekorasi tempat sebagai wujud toleransi, persaudaraan kebangsaan, dan saling mendukung tanpa mencampuri ritual ibadahnya.
-- **Skor 4 (B):** Memberikan ucapan selamat perayaan dengan tulus dan bersedia membantu jika panitia meminta bantuan secara spesifik.
-- **Skor 3 (A):** Menghadiri jamuan ramah tamah makan bersama saja saat rangkaian ibadah telah selesai dilaksanakan.
-- **Skor 2 (D):** Memilih tidak terlibat sama sekali dengan dalih menjaga kemurnian keyakinan agama sendiri.
-- **Skor 1 (C):** Memprotes penggunaan aula kantor untuk perayaan keagamaan minoritas karena menganggap kantor instansi harus steril dari simbol agama.`,
+- **Skor 5 (E):** Turut membantu persiapan sarana tempat dan penataan ruang secara sukarela sebagai wujud solidaritas antarpegawai tanpa mencampuri ritual ibadah.
+- **Skor 4 (B):** Menyampaikan ucapan selamat dengan tulus serta siap membantu jika panitia kekurangan tenaga teknis di lapangan.
+- **Skor 3 (A):** Menghadiri sesi ramah tamah setelah rangkaian acara inti selesai sebagai bentuk penghormatan kepada rekan kerja.
+- **Skor 2 (D):** Memilih tidak terlibat dalam kepanitiaan teknis demi menjaga batas keyakinan pribadi sekaligus menghormati acara.
+- **Skor 1 (C):** Menyarankan panitia menggunakan jasa vendor luar agar pegawai lain tetap dapat fokus pada pekerjaan rutin kantor.`,
     options: [
-      { key: 'A', text: 'Hanya hadir saat sesi pemotongan tumpeng atau santap siang bersama setelah seluruh persiapan selesai', score: 3 },
-      { key: 'B', text: 'Menyampaikan ucapan selamat dan siap membantu apabila panitia kekurangan tenaga operasional lapangan', score: 4 },
-      { key: 'C', text: 'Mengusulkan agar perayaan dipindahkan ke tempat ibadah di luar kantor agar aula tidak kotor', score: 1 },
-      { key: 'D', text: 'Menghindari aula kantor sepanjang hari agar tidak dianggap mencampuradukkan urusan peribadatan', score: 2 },
-      { key: 'E', text: 'Dengan senang hati bergotong royong membantu persiapan sarana tempat dan dekorasi sebagai wujud persaudaraan dan toleransi', score: 5 },
+      { key: 'A', text: 'Menghadiri sesi ramah tamah setelah rangkaian acara inti selesai sebagai bentuk penghormatan kepada rekan kerja', score: 3 },
+      { key: 'B', text: 'Menyampaikan ucapan selamat dengan tulus serta siap membantu jika panitia kekurangan tenaga teknis di lapangan', score: 4 },
+      { key: 'C', text: 'Menyarankan panitia menggunakan jasa vendor luar agar pegawai lain tetap dapat fokus pada pekerjaan rutin kantor', score: 1 },
+      { key: 'D', text: 'Memilih tidak terlibat dalam kepanitiaan teknis demi menjaga batas keyakinan pribadi sekaligus menghormati acara', score: 2 },
+      { key: 'E', text: 'Turut membantu persiapan sarana tempat dan penataan ruang secara sukarela sebagai wujud solidaritas antarpegawai', score: 5 },
     ],
   },
   {
@@ -419,17 +419,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Etika Komunikasi Inklusif & Bahasa Persatuan (BerAKHLAK: Harmonis, Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Mengingatkan pimpinan rapat atau forum dengan santun dan elegan agar forum resmi menggunakan Bahasa Indonesia sebagai bahasa persatuan kerja agar semua peserta memiliki pemahaman yang setara dan inklusif.
-- **Skor 4 (D):** Mengajukan pertanyaan klarifikasi dengan sopan meminta rangkuman isi diskusi mereka diterjemahkan ke dalam Bahasa Indonesia.
-- **Skor 3 (A):** Bertanya secara berbisik kepada rekan sebelah yang mengerti bahasa daerah tersebut untuk menerjemahkan maknanya.
-- **Skor 2 (C):** Memilih diam dan mengabaikan pembicaraan mereka karena merasa tidak diikutsertakan.
-- **Skor 1 (E):** Membalas dengan sengaja berbicara menggunakan bahasa daerah Anda sendiri yang rumit untuk menyindir mereka.`,
+- **Skor 5 (B):** Mengusulkan dengan santun kepada pimpinan rapat agar forum memakai Bahasa Indonesia demi kesetaraan pemahaman seluruh peserta.
+- **Skor 4 (D):** Meminta izin menyela dengan sopan agar poin sanggahan mereka dapat dirangkum kembali menggunakan Bahasa Indonesia.
+- **Skor 3 (A):** Meminta bantuan rekan di sebelah yang memahami bahasa tersebut untuk menerjemahkan poin penting secara perlahan.
+- **Skor 2 (C):** Mengikuti jalannya rapat secara pasif karena merasa sungkan menyela pembicaraan para pegawai senior tersebut.
+- **Skor 1 (E):** Membiarkan diskusi berjalan apa adanya dan baru menanyakan inti keputusan rapat kepada notulis setelah forum berakhir.`,
     options: [
-      { key: 'A', text: 'Menanyakan terjemahan pembicaraan mereka kepada rekan di samping secara berbisik-bisik', score: 3 },
-      { key: 'B', text: 'Mengusulkan dengan santun kepada pimpinan forum agar diskusi rapat menggunakan Bahasa Indonesia demi transparansi dan kebersamaan', score: 5 },
-      { key: 'C', text: 'Mengabaikan jalannya rapat dan sibuk membuka laptop karena merasa tidak dihargai sebagai peserta rapat', score: 2 },
-      { key: 'D', text: 'Menyela pembicaraan secara sopan dan memohon agar poin sanggahan dijelaskan ulang dalam Bahasa Indonesia resmi', score: 4 },
-      { key: 'E', text: 'Membalas menyindir dengan berbicara bahasa daerah sendiri agar mereka menyadari kekeliruannya', score: 1 },
+      { key: 'A', text: 'Meminta bantuan rekan di sebelah yang memahami bahasa tersebut untuk menerjemahkan poin penting secara perlahan', score: 3 },
+      { key: 'B', text: 'Mengusulkan dengan santun kepada pimpinan rapat agar forum memakai Bahasa Indonesia demi kesetaraan pemahaman', score: 5 },
+      { key: 'C', text: 'Mengikuti jalannya rapat secara pasif karena merasa sungkan menyela pembicaraan para pegawai senior tersebut', score: 2 },
+      { key: 'D', text: 'Meminta izin menyela dengan sopan agar poin sanggahan mereka dapat dirangkum kembali menggunakan Bahasa Indonesia', score: 4 },
+      { key: 'E', text: 'Membiarkan diskusi berjalan apa adanya dan baru menanyakan inti keputusan rapat kepada notulis setelah forum berakhir', score: 1 },
     ],
   },
   {
@@ -440,17 +440,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Penghormatan Terhadap Keberagaman & Pelayanan Berorientasi Pengguna (BerAKHLAK: Berorientasi Pelayanan, Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Melakukan pendataan preferensi makanan sejak pendaftaran awal, bekerja sama dengan penyedia katering tersertifikasi untuk menyediakan menu variatif berlabel jelas (halal, vegetarian, bebas alergen), dan memastikan semua delegasi terlayani dengan nyaman.
-- **Skor 4 (A):** Menyediakan alternatif menu prasmanan umum yang dilengkapi keterangan bahan baku di setiap wadah makanan.
-- **Skor 3 (C):** Menyediakan menu standar nasional dan menyiapkan sedikit menu khusus jika ada delegasi yang komplain di tempat.
-- **Skor 2 (B):** Meminta delegasi yang memiliki pantangan khusus untuk membawa bekal makanan sendiri dari hotel.
-- **Skor 1 (E):** Menyeragamkan satu jenis menu tradisional lokal khas daerah tanpa memikirkan pantangan makanan delegasi.`,
+- **Skor 5 (D):** Mendata preferensi diet delegasi sejak awal serta menyiapkan variasi menu tersertifikasi dengan label yang jelas agar seluruh tamu nyaman.
+- **Skor 4 (A):** Menyediakan variasi menu nusantara di meja prasmanan lengkap dengan label keterangan komposisi bahan pada tiap sajian.
+- **Skor 3 (C):** Menyediakan menu umum prasmanan terlebih dahulu lalu menyiapkan opsi pengganti apabila ada tamu yang mengajukan keluhan.
+- **Skor 2 (B):** Menyediakan menu standar instansi serta mempersilakan peserta berkebutuhan khusus memesan hidangan secara mandiri.
+- **Skor 1 (E):** Menyajikan menu tradisional khas daerah tuan rumah sebagai bentuk promosi kekayaan kuliner lokal kepada para tamu.`,
     options: [
-      { key: 'A', text: 'Menyediakan beragam menu masakan nusantara dan memasang label keterangan bahan pada setiap sajian makanan', score: 4 },
-      { key: 'B', text: 'Menyarankan tamu yang memiliki pantangan makanan khusus memesan makanan sendiri melalui aplikasi ojek daring', score: 2 },
-      { key: 'C', text: 'Menyajikan menu umum terlebih dahulu, lalu mengganti dengan makanan lain jika ada peserta yang meminta', score: 3 },
-      { key: 'D', text: 'Mengonfirmasi daftar preferensi makanan delegasi terlebih dahulu dan menyediakan menu tersertifikasi dengan label identifikasi yang jelas dan higienis', score: 5 },
-      { key: 'E', text: 'Menyajikan satu menu khas daerah tuan rumah agar seluruh tamu wajib menghormati tradisi kuliner setempat', score: 1 },
+      { key: 'A', text: 'Menyediakan variasi menu nusantara di meja prasmanan lengkap dengan label keterangan komposisi bahan pada tiap sajian', score: 4 },
+      { key: 'B', text: 'Menyediakan menu standar instansi serta mempersilakan peserta berkebutuhan khusus memesan hidangan secara mandiri', score: 2 },
+      { key: 'C', text: 'Menyediakan menu umum prasmanan terlebih dahulu lalu menyiapkan opsi pengganti apabila ada tamu yang mengajukan keluhan', score: 3 },
+      { key: 'D', text: 'Mendata preferensi diet delegasi sejak awal serta menyiapkan variasi menu tersertifikasi dengan label yang jelas', score: 5 },
+      { key: 'E', text: 'Menyajikan menu tradisional khas daerah tuan rumah sebagai bentuk promosi kekayaan kuliner lokal kepada para tamu', score: 1 },
     ],
   },
   {
@@ -461,17 +461,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Keselarasan Kebijakan dengan Kearifan Lokal (BerAKHLAK: Adaptif, Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Mengadakan dialog musyawarah dengan tetua adat dan kepala desa untuk memahami makna tradisi tersebut, menyesuaikan jadwal kerja dinas tanpa melanggar pantangan adat, serta mengoptimalkan jam kerja di hari-hari lainnya agar target proyek tetap tercapai.
-- **Skor 4 (B):** Menggeser jadwal pengerjaan saluran ke jenis pekerjaan administrasi/perakitan logistik di kantor pada hari pantang tersebut.
-- **Skor 3 (D):** Meminta kepala desa mengumumkan bahwa proyek pemerintah memiliki kekebalan dari aturan adat istiadat desa.
-- **Skor 2 (A):** Tetap memaksakan pekerja bekerja di lapangan dengan mengerahkan aparat keamanan untuk mengawasi.
-- **Skor 1 (E):** Membatalkan seluruh proyek irigasi di desa tersebut dan mengalihkan anggarannya ke desa lain yang tidak memiliki pantangan adat.`,
+- **Skor 5 (C):** Bermusyawarah dengan tetua adat dan kepala desa untuk menyelaraskan jadwal kerja proyek tanpa melanggar kearifan lokal setempat.
+- **Skor 4 (B):** Mengalihkan pekerjaan pada hari pantang adat untuk aktivitas persiapan material di luar kawasan persawahan desa.
+- **Skor 3 (D):** Meminta kepala desa menerbitkan surat izin khusus pengecualian bagi pekerjaan proyek strategis milik pemerintah.
+- **Skor 2 (A):** Meminta pelaksana lapangan tetap bekerja sesuai jadwal kontrak nasional agar serapan anggaran tidak mengalami deviasi.
+- **Skor 1 (E):** Mengusulkan penundaan jadwal penyelesaian proyek kepada pimpinan dinas agar sesuai dengan seluruh hari efektif adat.`,
     options: [
-      { key: 'A', text: 'Memerintahkan kontraktor tetap bekerja di hari pantang dengan mengabaikan peringatan tetua adat desa', score: 2 },
-      { key: 'B', text: 'Mengalihkan aktivitas pekerja pada hari pantang adat tersebut untuk mengerjakan perakitan material di bengkel kerja luar lokasi keramat', score: 4 },
-      { key: 'C', text: 'Bermusyawarah secara santun dengan tetua adat guna menyelaraskan jadwal proyek tanpa menodai kearifan lokal, sembari mengoptimalkan percepatan di hari efektif', score: 5 },
-      { key: 'D', text: 'Menegaskan kepada warga desa bahwa proyek pemerintah dilindungi undang-undang sehingga hukum adat tidak berlaku', score: 3 },
-      { key: 'E', text: 'Menghentikan total seluruh bantuan pembangunan irigasi dan melaporkan desa tersebut menolak pembangunan nasional', score: 1 },
+      { key: 'A', text: 'Meminta pelaksana lapangan tetap bekerja sesuai jadwal kontrak nasional agar serapan anggaran tidak mengalami deviasi', score: 2 },
+      { key: 'B', text: 'Mengalihkan pekerjaan pada hari pantang adat untuk aktivitas persiapan material di luar kawasan persawahan desa', score: 4 },
+      { key: 'C', text: 'Bermusyawarah dengan tetua adat dan kepala desa untuk menyelaraskan jadwal kerja tanpa melanggar kearifan lokal', score: 5 },
+      { key: 'D', text: 'Meminta kepala desa menerbitkan surat izin khusus pengecualian bagi pekerjaan proyek strategis milik pemerintah', score: 3 },
+      { key: 'E', text: 'Mengusulkan penundaan jadwal penyelesaian proyek kepada pimpinan dinas agar sesuai dengan seluruh hari efektif adat', score: 1 },
     ],
   },
   {
@@ -482,17 +482,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Partisipasi Sosial & Keteladanan Masyarakat (BerAKHLAK: Harmonis, Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Bangun pagi, hadir di lokasi kerja bakti dengan gembira, berbaur bersama tetangga tanpa membedakan status sosial jabatan, dan ikut bergotong royong membersihkan lingkungan sebagai wujud keteladanan ASN.
-- **Skor 4 (A):** Hadir mengikuti sebagian kegiatan kerja bakti dan menyumbangkan konsumsi makanan/minuman bagi warga yang bekerja.
-- **Skor 3 (B):** Izin tidak bisa ikut kerja bakti fisik namun menitipkan uang iuran kas RT sebagai pengganti kehadiran.
-- **Skor 2 (D):** Memilih tidur istirahat di rumah seharian dan baru keluar rumah pada sore hari untuk menyapa tetangga.
-- **Skor 1 (C):** Menutup rapat pintu pagar rumah dan enggan bergaul karena merasa status ASN berada di atas masyarakat biasa.`,
+- **Skor 5 (E):** Mengatur waktu istirahat malam dengan baik agar tetap hadir bergotong royong membaur bersama warga di pagi hari.
+- **Skor 4 (A):** Menghadiri kerja bakti selama beberapa jam sesuai kemampuan fisik sambil membawakan minuman bagi para tetangga.
+- **Skor 3 (B):** Meminta izin kepada pengurus RT untuk tidak hadir dan menitipkan sumbangan dana bagi keperluan konsumsi warga.
+- **Skor 2 (D):** Beristirahat di rumah pada pagi hari lalu menyempatkan diri menyapa warga sekitar saat kegiatan hampir selesai.
+- **Skor 1 (C):** Mengirimkan pesan permohonan maaf di grup warga serta berjanji akan berpartisipasi pada agenda kerja bakti bulan depan.`,
     options: [
-      { key: 'A', text: 'Menghadiri kerja bakti selama beberapa jam semampunya sambil menyumbang air mineral dan kudapan bagi warga', score: 4 },
-      { key: 'B', text: 'Meminta izin kepada ketua RT tidak dapat hadir dan menitipkan uang kompensasi gotong royong', score: 3 },
-      { key: 'C', text: 'Mengunci pintu rumah dan tidak peduli dengan kerja bakti karena hari Minggu adalah hak istirahat pegawai', score: 1 },
-      { key: 'D', text: 'Beristirahat di dalam rumah dan baru menemui tetangga saat malam hari untuk mengobrol santai di pos ronda', score: 2 },
-      { key: 'E', text: 'Mengesampingkan rasa lelah, hadir bergotong royong bersama warga, serta menjadi teladan kebersamaan hidup bertetangga', score: 5 },
+      { key: 'A', text: 'Menghadiri kerja bakti selama beberapa jam sesuai kemampuan fisik sambil membawakan minuman bagi para tetangga', score: 4 },
+      { key: 'B', text: 'Meminta izin kepada pengurus RT untuk tidak hadir dan menitipkan sumbangan dana bagi keperluan konsumsi warga', score: 3 },
+      { key: 'C', text: 'Mengirimkan pesan permohonan maaf di grup warga serta berjanji akan berpartisipasi pada agenda kerja bakti bulan depan', score: 1 },
+      { key: 'D', text: 'Beristirahat di rumah pada pagi hari lalu menyempatkan diri menyapa warga sekitar saat kegiatan hampir selesai', score: 2 },
+      { key: 'E', text: 'Mengatur waktu istirahat malam dengan baik agar tetap hadir bergotong royong membaur bersama warga di pagi hari', score: 5 },
     ],
   },
   {
@@ -503,17 +503,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Perekat Bangsa & Resolusi Konflik Komunal (BerAKHLAK: Harmonis)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Segera menghubungi Babinsa, Bhabinkamtibmas, dan tokoh sesepuh kedua kelompok untuk hadir meredakan tensi, sembari berusaha menenangkan massa secara persuasif dan netral tanpa memihak salah satu kubu.
-- **Skor 4 (C):** Meminta kedua kelompok pemuda mundur dan mengajak perwakilan kedua kubu berbicara damai di balai kelurahan terdekat.
-- **Skor 3 (B):** Mengamankan anak-anak dan warga rentan menjauh dari lokasi keributan serta melaporkan ke pihak kepolisian.
-- **Skor 2 (D):** Merekam video kejadian tersebut untuk dijadikan bukti laporan kepada pimpinan instansi.
-- **Skor 1 (E):** Segera melarikan diri dari lokasi karena takut ikut terkena pukulan atau lemparan batu.`,
+- **Skor 5 (A):** Segera menghubungi aparat keamanan serta tokoh masyarakat kedua kubu untuk meredam ketegangan secara persuasif dan terukur.
+- **Skor 4 (C):** Mengajak perwakilan kedua kelompok pemuda duduk bersama di tempat netral untuk menelusuri akar kesalahpahaman.
+- **Skor 3 (B):** Membantu mengarahkan warga rentan menjauh dari area keributan sembari menunggu petugas kepolisian tiba di lokasi.
+- **Skor 2 (D):** Merekam situasi di lokasi kejadian melalui gawai guna melengkapi bahan laporan kronologis kepada pimpinan instansi.
+- **Skor 1 (E):** Menjauh dari titik kerumunan agar keselamatan diri terjaga sembari memantau perkembangan situasi dari jarak aman.`,
     options: [
-      { key: 'A', text: 'Segera berkoordinasi cepat dengan aparat keamanan setempat dan tokoh masyarakat kedua belah pihak untuk meredakan ketegangan secara persuasif', score: 5 },
-      { key: 'B', text: 'Menjauhkan warga sekitar ke tempat aman dan menunggu polisi datang menangani kerusuhan', score: 3 },
-      { key: 'C', text: 'Berinisiatif mengajak perwakilan tokoh pemuda kedua pihak duduk bersama di posko untuk menelusuri akar masalah', score: 4 },
-      { key: 'D', text: 'Mendokumentasikan insiden tersebut melalui kamera ponsel guna dijadikan bahan laporan ke pimpinan dinas', score: 2 },
-      { key: 'E', text: 'Bergegas pergi meninggalkan lokasi agar tidak terseret dalam perselisihan antarwarga', score: 1 },
+      { key: 'A', text: 'Segera menghubungi aparat keamanan serta tokoh masyarakat kedua kubu untuk meredam ketegangan secara persuasif', score: 5 },
+      { key: 'B', text: 'Membantu mengarahkan warga rentan menjauh dari area keributan sembari menunggu petugas kepolisian tiba di lokasi', score: 3 },
+      { key: 'C', text: 'Mengajak perwakilan kedua kelompok pemuda duduk bersama di tempat netral untuk menelusuri akar kesalahpahaman', score: 4 },
+      { key: 'D', text: 'Merekam situasi di lokasi kejadian melalui gawai guna melengkapi bahan laporan kronologis kepada pimpinan instansi', score: 2 },
+      { key: 'E', text: 'Menjauh dari titik kerumunan agar keselamatan diri terjaga sembari memantau perkembangan situasi dari jarak aman', score: 1 },
     ],
   },
 
@@ -528,17 +528,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Fasilitator Transformasi Digital & Literasi TIK (BerAKHLAK: Adaptif, Kompeten)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Bersikap sabar dan empatik dengan mendampingi staf senior melakukan praktik langsung langkah demi langkah, membuat rangkuman panduan ringkas satu lembar, serta menunjukkan kemudahan persetujuan digital di ponsel pintar.
-- **Skor 4 (E):** Membantu mendemokan fitur aplikasi secara berkala pada setiap jam luang hingga mereka terbiasa mandiri.
-- **Skor 3 (A):** Menuruti permintaan mencetakkan dokumen sambil sesekali menyarankan mereka mencoba tombol di layar komputer.
-- **Skor 2 (C):** Menyindir staf senior di depan rekan lain bahwa zaman sudah berubah dan pegawai gaptek akan tergilas zaman.
-- **Skor 1 (D):** Menolak secara ketus membantu mencetak berkas dan menyuruh mereka membaca buku manual tebal sendiri.`,
+- **Skor 5 (B):** Mendampingi staf senior secara sabar lewat praktik langsung dan menyiapkan panduan ringkas fitur utama aplikasi agar mereka segera mandiri.
+- **Skor 4 (E):** Mengajak seluruh rekan satu ruangan menggelar sesi latihan bersama secara berkala untuk menguasai fitur e-Office.
+- **Skor 3 (A):** Tetap membantu mencetakkan naskah dinas penting sembari perlahan mengenalkan tombol navigasi dasar aplikasi.
+- **Skor 2 (C):** Menyampaikan kendala adaptasi staf senior dalam rapat evaluasi bidang agar pimpinan segera menentukan kebijakan.
+- **Skor 1 (D):** Menyarankan staf senior membaca buku panduan resmi aplikasi secara mandiri agar terbiasa mengoperasikannya.`,
     options: [
-      { key: 'A', text: 'Tetap mencetakkan berkas fisik bagi staf senior sembari berharap mereka lama-kelamaan bersedia belajar sendiri', score: 3 },
-      { key: 'B', text: 'Mendampingi secara sabar dengan metode asistensi praktis, membuat panduan ringkas fitur utama, dan memperlihatkan efisiensi persetujuan digital', score: 5 },
-      { key: 'C', text: 'Mengkritik keengganan staf senior dalam rapat bidang karena menghambat target paperless instansi', score: 2 },
-      { key: 'D', text: 'Menolak melayani cetak fisik dan meminta mereka menyelesaikan disposisi elektronik secara mandiri', score: 1 },
-      { key: 'E', text: 'Membuat simulasi latihan berkala bersama seluruh rekan ruangan untuk menguasai pengoperasian aplikasi e-Office', score: 4 },
+      { key: 'A', text: 'Tetap membantu mencetakkan naskah dinas penting sembari perlahan mengenalkan tombol navigasi dasar aplikasi', score: 3 },
+      { key: 'B', text: 'Mendampingi staf senior secara sabar lewat praktik langsung dan menyiapkan panduan ringkas fitur utama aplikasi', score: 5 },
+      { key: 'C', text: 'Menyampaikan kendala adaptasi staf senior dalam rapat evaluasi bidang agar pimpinan segera menentukan kebijakan', score: 2 },
+      { key: 'D', text: 'Menyarankan staf senior membaca buku panduan resmi aplikasi secara mandiri agar terbiasa mengoperasikannya', score: 1 },
+      { key: 'E', text: 'Mengajak seluruh rekan satu ruangan menggelar sesi latihan bersama secara berkala untuk menguasai fitur e-Office', score: 4 },
     ],
   },
   {
@@ -549,17 +549,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kesadaran Keamanan Siber & Perlindungan Data Kedinasan (BerAKHLAK: Akuntabel, Kompeten)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Tidak menggunakan Wi-Fi publik terbuka yang rentan penyadapan (*man-in-the-middle attack*), melainkan menggunakan *tethering* data seluler pribadi yang aman serta mengaktifkan koneksi VPN resmi instansi untuk transmisi dokumen rahasia.
-- **Skor 4 (A):** Menggunakan hotspot seluler ponsel pribadi tanpa menyambungkan laptop ke Wi-Fi publik gratisan.
-- **Skor 3 (B):** Mengompresi dokumen dengan kata sandi sebelum mengirimkannya melalui jaringan Wi-Fi publik kedai kopi.
-- **Skor 2 (E):** Menghubungkan ke Wi-Fi publik dan segera memutuskan sambungan setelah tombol kirim email ditekan.
-- **Skor 1 (C):** Menggunakan Wi-Fi publik tanpa pengaman karena menganggap dokumen dinas tidak akan menarik minat peretas bandara.`,
+- **Skor 5 (D):** Menghindari Wi-Fi publik terbuka dengan memakai *tethering* data pribadi serta mengaktifkan koneksi VPN resmi instansi saat mengirim dokumen.
+- **Skor 4 (A):** Memanfaatkan sambungan *hotspot* seluler pribadi dari gawai Anda untuk mengirimkan draf dokumen tersebut dengan aman.
+- **Skor 3 (B):** Mengamankan berkas dengan kata sandi arsip sebelum mengirimkannya melalui jaringan Wi-Fi terbuka kedai kopi.
+- **Skor 2 (E):** Menggunakan Wi-Fi publik hanya sebentar saat mengunggah berkas lalu segera memutus sambungan jaringan perangkat.
+- **Skor 1 (C):** Menggunakan Wi-Fi bandara karena pengiriman dilakukan melalui portal surat elektronik resmi milik instansi pemerintah.`,
     options: [
-      { key: 'A', text: 'Menggunakan sambungan internet hotspot seluler pribadi dari gawai Anda untuk mengirimkan dokumen', score: 4 },
-      { key: 'B', text: 'Mengunci berkas dengan kata sandi zip sederhana lalu mengirimkannya melalui jaringan Wi-Fi gratis kedai kopi', score: 3 },
-      { key: 'C', text: 'Langsung menyambungkan laptop ke Wi-Fi publik gratis agar kuota internet ponsel pribadi Anda hemat', score: 1 },
-      { key: 'D', text: 'Menghindari jaringan Wi-Fi publik tanpa enkripsi, menggunakan tethering data pribadi yang aman, dan mengaktifkan VPN resmi instansi saat transmisi berkas', score: 5 },
-      { key: 'E', text: 'Menggunakan Wi-Fi kedai kopi secepat kilat untuk mengirim email lalu langsung mematikan antena koneksi', score: 2 },
+      { key: 'A', text: 'Memanfaatkan sambungan hotspot seluler pribadi dari gawai Anda untuk mengirimkan draf dokumen tersebut dengan aman', score: 4 },
+      { key: 'B', text: 'Mengamankan berkas dengan kata sandi arsip sebelum mengirimkannya melalui jaringan Wi-Fi terbuka kedai kopi', score: 3 },
+      { key: 'C', text: 'Menggunakan Wi-Fi bandara karena pengiriman dilakukan melalui portal surat elektronik resmi milik instansi pemerintah', score: 1 },
+      { key: 'D', text: 'Menghindari Wi-Fi publik terbuka dengan memakai tethering data pribadi serta mengaktifkan koneksi VPN instansi', score: 5 },
+      { key: 'E', text: 'Menggunakan Wi-Fi publik hanya sebentar saat mengunggah berkas lalu segera memutus sambungan jaringan perangkat', score: 2 },
     ],
   },
   {
@@ -570,17 +570,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Literasi Digital, Klarifikasi Hoaks, & Duta Komunikasi Publik (BerAKHLAK: Loyal, Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Melakukan pengecekan fakta ke sumber resmi instansi/kominfo, memberikan klarifikasi santun dan berbasis data valid di grup keluarga, menyertakan tautan resmi pemerintah, dan mengedukasi cara saring sebelum berbagi.
-- **Skor 4 (E):** Menghubungi kerabat yang membagikan pesan tersebut secara japri (pribadi) dan meminta izin meluruskan informasi yang keliru di grup.
-- **Skor 3 (A):** Menuliskan sanggahan singkat di grup bahwa berita tersebut hoaks tanpa menyertakan tautan fakta pembanding.
-- **Skor 2 (B):** Diam saja karena merasa urusan grup keluarga tidak ada kaitannya dengan tugas resmi di kantor.
-- **Skor 1 (D):** Memarahi kerabat tersebut di grup keluarga karena mencemarkan nama baik instansi tempat Anda bekerja.`,
+- **Skor 5 (C):** Memberikan klarifikasi santun disertai tautan siaran pers resmi kementerian dan tips verifikasi berita digital kepada keluarga.
+- **Skor 4 (E):** Menghubungi kerabat pengirim secara pribadi untuk meluruskan informasi serta memintanya mengoreksi pesan di grup.
+- **Skor 3 (A):** Menuliskan pesan singkat di grup bahwa informasi tersebut tidak benar dan meminta keluarga tidak meneruskannya.
+- **Skor 2 (B):** Tidak menanggapi unggahan tersebut karena menghindari diskusi isu pekerjaan di dalam ruang percakapan keluarga.
+- **Skor 1 (D):** Meminta admin grup menghapus tautan artikel tersebut tanpa penjelasan agar tidak memicu perdebatan berkepanjangan.`,
     options: [
-      { key: 'A', text: 'Menegaskan secara singkat di grup bahwa informasi tersebut bohong dan meminta anggota keluarga tidak mempercayainya', score: 3 },
-      { key: 'B', text: 'Membiarkan obrolan tersebut berlalu karena tidak ingin memicu perdebatan politik dalam keluarga', score: 2 },
-      { key: 'C', text: 'Menyajikan klarifikasi secara santun dengan melampirkan siaran pers resmi portal kementerian serta mengedukasi tips verifikasi informasi digital', score: 5 },
-      { key: 'D', text: 'Menegur keras kerabat yang menyebarkan berita bohong tersebut dan mengancam melaporkannya dengan UU ITE', score: 1 },
-      { key: 'E', text: 'Mengirim pesan pribadi (japri) kepada kerabat tersebut untuk meluruskan kesalahpahaman informasi secara kekeluargaan', score: 4 },
+      { key: 'A', text: 'Menuliskan pesan singkat di grup bahwa informasi tersebut tidak benar dan meminta keluarga tidak meneruskannya', score: 3 },
+      { key: 'B', text: 'Tidak menanggapi unggahan tersebut karena menghindari diskusi isu pekerjaan di dalam ruang percakapan keluarga', score: 2 },
+      { key: 'C', text: 'Memberikan klarifikasi santun disertai tautan siaran pers resmi kementerian dan tips verifikasi berita digital', score: 5 },
+      { key: 'D', text: 'Meminta admin grup menghapus tautan artikel tersebut tanpa penjelasan agar tidak memicu perdebatan berkepanjangan', score: 1 },
+      { key: 'E', text: 'Menghubungi kerabat pengirim secara pribadi untuk meluruskan informasi serta memintanya mengoreksi pesan di grup', score: 4 },
     ],
   },
   {
@@ -591,17 +591,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Pemanfaatan Teknologi Mutakhir Secara Etis & Bertanggung Jawab (BerAKHLAK: Adaptif, Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Mengusulkan pemanfaatan AI untuk membantu perumusan struktur kerangka analisis, penataan bahasa, dan visualisasi grafik data yang telah dianonimkan, dengan tetap melakukan verifikasi faktual manusia (*human-in-the-loop*) serta melarang pengunggahan data rahasia individu ke model AI publik.
-- **Skor 4 (D):** Menyusun pedoman panduan internal tata cara penggunaan aman alat AI bagi seluruh staf analis laporan.
-- **Skor 3 (B):** Memanfaatkan AI sebatas untuk penerjemahan istilah asing dan pengecekan ejaan tata bahasa naskah dinas.
-- **Skor 2 (E):** Memasukkan seluruh data mentah instansi ke dalam chatbot AI gratisan agar seluruh laporan selesai dalam sekejap.
-- **Skor 1 (C):** Menolak tegas seluruh penggunaan teknologi AI karena menganggap AI berbahaya dan sepenuhnya haram digunakan di instansi pemerintah.`,
+- **Skor 5 (A):** Memanfaatkan AI untuk menyusun kerangka analisis disertai verifikasi faktual ketat tanpa mengunggah data rahasia ke platform publik.
+- **Skor 4 (D):** Mengusulkan penyusunan pedoman internal tata cara penggunaan perangkat AI secara aman bagi seluruh staf penyusun.
+- **Skor 3 (B):** Membatasi pemanfaatan AI hanya untuk pengecekan ejaan dan perbaikan tata bahasa pada naskah akhir laporan dinas.
+- **Skor 2 (E):** Memanfaatkan AI untuk menyusun draf narasi laporan secara otomatis agar beban waktu analisis tim berkurang drastis.
+- **Skor 1 (C):** Menyarankan penundaan adopsi AI hingga tersedia regulasi nasional khusus mengenai tata kelola kecerdasan buatan.`,
     options: [
-      { key: 'A', text: 'Mengadopsi AI secara bijak untuk menyusun draf kerangka dan analisis tren dengan verifikasi manusia ketat tanpa mengunggah data rahasia ke platform terbuka', score: 5 },
-      { key: 'B', text: 'Membatasi penggunaan AI hanya untuk memeriksa kesalahan ketik ejaan dan tata bahasa dokumen dinas', score: 3 },
-      { key: 'C', text: 'Menolak usulan tersebut karena penggunaan AI dianggap bentuk kemalasan berpikir bagi aparatur sipil negara', score: 1 },
-      { key: 'D', text: 'Mengusulkan penyusunan standar operasional prosedur (SOP) tata kelola penggunaan etis alat berbasis AI di lingkungan dinas', score: 4 },
-      { key: 'E', text: 'Menyerahkan pembuatan seluruh bab laporan kepada kecerdasan buatan agar staf dapat mengerjakan tugas lain', score: 2 },
+      { key: 'A', text: 'Memanfaatkan AI untuk menyusun kerangka analisis disertai verifikasi faktual ketat tanpa mengunggah data rahasia', score: 5 },
+      { key: 'B', text: 'Membatasi pemanfaatan AI hanya untuk pengecekan ejaan dan perbaikan tata bahasa pada naskah akhir laporan dinas', score: 3 },
+      { key: 'C', text: 'Menyarankan penundaan adopsi AI hingga tersedia regulasi nasional khusus mengenai tata kelola kecerdasan buatan', score: 1 },
+      { key: 'D', text: 'Mengusulkan penyusunan pedoman internal tata cara penggunaan perangkat AI secara aman bagi seluruh staf penyusun', score: 4 },
+      { key: 'E', text: 'Memanfaatkan AI untuk menyusun draf narasi laporan secara otomatis agar beban waktu analisis tim berkurang drastis', score: 2 },
     ],
   },
   {
@@ -612,17 +612,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Manajemen Insiden Kritis TIK & Kontinjensi Sistem (BerAKHLAK: Adaptif, Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Memastikan proses sinkronisasi dan pencadangan otomatis data jawaban peserta ke server lokal aman sebelum UPS habis, menenangkan peserta dengan mengumumkan bahwa waktu ujian dihentikan sementara (*pause timer* aman), serta berkoordinasi cepat dengan PLN dan penyedia genset cadangan terdekat.
-- **Skor 4 (B):** Menginstruksikan tim teknisi segera mengalihkan jalur daya ke genset darurat cadangan gedung sebelah sembari mengunci status sesi peserta.
-- **Skor 3 (A):** Mengumumkan pembatalan sesi ujian dan meminta seluruh peserta pulang untuk menunggu jadwal ulang minggu depan.
-- **Skor 2 (D):** Meminta peserta segera menyelesaikan sisa soal ujian secara buru-buru sebelum layar monitor mati total dalam 20 menit.
-- **Skor 1 (C):** Panik dan menyalahkan panitia perlengkapan yang tidak memeriksa kondisi genset sebelum acara dimulai.`,
+- **Skor 5 (E):** Mengamankan cadangan jawaban peserta di server lokal, membekukan *timer* ujian, dan mengaktifkan suplai daya darurat secepatnya.
+- **Skor 4 (B):** Membekukan sementara waktu ujian peserta sembari berkoordinasi menyambungkan jalur daya ke genset cadangan lain.
+- **Skor 3 (A):** Menghentikan sesi ujian hari itu demi keamanan perangkat keras server dan menjadwalkan ulang pada sesi berikutnya.
+- **Skor 2 (D):** Mengimbau peserta memaksimalkan sisa waktu daya baterai UPS selama 20 menit untuk menyelesaikan soal prioritas.
+- **Skor 1 (C):** Menghubungi pengelola gedung untuk memastikan penyebab kerusakan genset sambil menunggu pasokan listrik PLN pulih.`,
     options: [
-      { key: 'A', text: 'Langsung membatalkan sesi ujian hari itu dan menjadwalkan ulang seluruh peserta pada hari berikutnya', score: 3 },
-      { key: 'B', text: 'Menghentikan sementara waktu sistem pengujian dan bergegas menyambungkan kabel daya cadangan dari genset darurat', score: 4 },
-      { key: 'C', text: 'Menyalahkan staf pengelola gedung di hadapan peserta atas kelalaian perawatan genset utama', score: 1 },
-      { key: 'D', text: 'Menyuruh peserta mengerjakan soal secepat mungkin sebelum daya baterai UPS habis dalam 20 menit', score: 2 },
-      { key: 'E', text: 'Mengamankan integritas data jawaban peserta melalui pencadangan lokal, membekukan timer ujian, serta mengaktifkan skema suplai daya alternatif darurat', score: 5 },
+      { key: 'A', text: 'Menghentikan sesi ujian hari itu demi keamanan perangkat keras server dan menjadwalkan ulang pada sesi berikutnya', score: 3 },
+      { key: 'B', text: 'Membekukan sementara waktu ujian peserta sembari berkoordinasi menyambungkan jalur daya ke genset cadangan lain', score: 4 },
+      { key: 'C', text: 'Menghubungi pengelola gedung untuk memastikan penyebab kerusakan genset sambil menunggu pasokan listrik PLN pulih', score: 1 },
+      { key: 'D', text: 'Mengimbau peserta memaksimalkan sisa waktu daya baterai UPS selama 20 menit untuk menyelesaikan soal prioritas', score: 2 },
+      { key: 'E', text: 'Mengamankan cadangan jawaban peserta di server lokal, membekukan timer, dan mengaktifkan suplai daya darurat', score: 5 },
     ],
   },
   {
@@ -633,17 +633,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kewaspadaan Kejahatan Siber (Phishing Detection) (BerAKHLAK: Akuntabel, Kompeten)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Mengidentifikasi indikasi serangan rekayasa sosial (*phishing*), tidak mengeklik tautan sembarangan, memeriksa domain pengirim email dengan teliti, dan segera meneruskan insiden tersebut ke tim Computer Security Incident Response Team (CSIRT) instansi untuk diblokir.
-- **Skor 4 (C):** Membuka peramban terpisah secara mandiri untuk mengecek ke portal resmi BKN tanpa mengeklik tautan di email, lalu menandai email tersebut sebagai spam.
-- **Skor 3 (A):** Menghapus email tersebut dari kotak masuk pribadi tanpa melaporkan kepada tim IT instansi.
-- **Skor 2 (D):** Membalas email tersebut dengan menanyakan apakah benar akun Anda akan dibekukan jika tidak mengisi tautan.
-- **Skor 1 (E):** Langsung mengeklik tautan dan memasukkan nama pengguna, kata sandi, serta NIP karena takut akun kepegawaian dibekukan.`,
+- **Skor 5 (B):** Tidak mengeklik tautan, memverifikasi domain pengirim, dan melaporkan indikasi *phishing* tersebut ke tim CSIRT instansi untuk mitigasi kolektif.
+- **Skor 4 (C):** Menandai pesan sebagai spam lalu memeriksa status kepegawaian langsung melalui portal resmi pada peramban terpisah.
+- **Skor 3 (A):** Mengabaikan dan langsung menghapus pesan tersebut dari kotak masuk pribadi agar tidak terklik secara tidak sengaja.
+- **Skor 2 (D):** Membalas alamat email pengirim guna meminta nomor surat tugas resmi terkait instruksi pemutakhiran data pegawai.
+- **Skor 1 (E):** Meneruskan email tersebut ke grup internal rekan kerja untuk menanyakan apakah mereka juga menerima pesan serupa.`,
     options: [
-      { key: 'A', text: 'Menghapus email tersebut dari kotak masuk dan melanjutkan rutinitas kerja harian Anda', score: 3 },
-      { key: 'B', text: 'Waspada terhadap modus phishing, tidak mengeklik tautan mencurigakan, memeriksa alamat domain pengirim, dan melaporkannya ke tim CSIRT instansi', score: 5 },
-      { key: 'C', text: 'Menandai email sebagai spam dan melakukan pengecekan ke portal resmi instansi melalui peramban terpisah', score: 4 },
-      { key: 'D', text: 'Membalas pesan tersebut untuk meminta bukti surat dinas resmi atas instruksi pembaruan data', score: 2 },
-      { key: 'E', text: 'Segera mengeklik tautan dan memasukkan kata sandi akun karena takut terkena sanksi pembekuan kepegawaian', score: 1 },
+      { key: 'A', text: 'Mengabaikan dan langsung menghapus pesan tersebut dari kotak masuk pribadi agar tidak terklik secara tidak sengaja', score: 3 },
+      { key: 'B', text: 'Tidak mengeklik tautan, memverifikasi domain pengirim, dan melaporkan indikasi phishing ke tim CSIRT instansi', score: 5 },
+      { key: 'C', text: 'Menandai pesan sebagai spam lalu memeriksa status kepegawaian langsung melalui portal resmi pada peramban terpisah', score: 4 },
+      { key: 'D', text: 'Membalas alamat email pengirim guna meminta nomor surat tugas resmi terkait instruksi pemutakhiran data pegawai', score: 2 },
+      { key: 'E', text: 'Meneruskan email tersebut ke grup internal rekan kerja untuk menanyakan apakah mereka juga menerima pesan serupa', score: 1 },
     ],
   },
   {
@@ -654,17 +654,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Inovasi Digital & Sikap Proaktif Berkelanjutan (BerAKHLAK: Adaptif, Berorientasi Pelayanan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Menyusun proposal ringkas yang menguraikan latar belakang masalah, prototipe cara kerja bot, estimasi efisiensi waktu pemohon, dan ketiadaan beban biaya APBD, lalu mempresentasikannya secara lugas kepada atasan langsung untuk mendapatkan dukungan resmi.
-- **Skor 4 (A):** Mengajak staf TIK membuat prototipe aplikasi mini (*mockup*) terlebih dahulu untuk ditunjukkan bukti keberhasilannya kepada pimpinan.
-- **Skor 3 (B):** Menyampaikan ide tersebut secara lisan saat sesi tanya jawab rapat bulanan dinas.
-- **Skor 2 (E):** Meluncurkan bot tersebut secara mandiri tanpa sepengetahuan pimpinan untuk menguji respon warga.
-- **Skor 1 (C):** Menyimpan ide tersebut sendiri karena merasa staf biasa tidak memiliki wewenang membuat inovasi sistem.`,
+- **Skor 5 (D):** Menyusun proposal analisis kebutuhan serta alur kerja sistem bot untuk dikonsultasikan secara resmi dan terstruktur kepada atasan.
+- **Skor 4 (A):** Mengajak rekan teknisi TIK merancang simulasi prototipe bot terlebih dahulu sebelum memaparkannya kepada atasan.
+- **Skor 3 (B):** Menyampaikan gagasan pembuatan sistem antrean daring tersebut secara lisan pada sesi evaluasi bulanan instansi.
+- **Skor 2 (E):** Mengujicobakan prototipe bot antrean secara terbatas di loket Anda tanpa melibatkan seksi lain terlebih dahulu.
+- **Skor 1 (C):** Menjalankan alur antrean fisik yang sudah berlaku sesuai SOP sambil menunggu kebijakan digitalisasi dari kantor pusat.`,
     options: [
-      { key: 'A', text: 'Mengajak rekan teknisi TIK merancang prototipe sederhana sistem antrean bot sebelum menghadap atasan', score: 4 },
-      { key: 'B', text: 'Mengutarakan gagasan inovasi tersebut secara singkat saat ada agenda rapat koordinasi pimpinan dinas', score: 3 },
-      { key: 'C', text: 'Mengurungkan niat tersebut karena khawatir dianggap melangkahi wewenang kepala seksi pelayanan', score: 1 },
-      { key: 'D', text: 'Menyusun analisis kebutuhan, proposal konsep alur kerja sistem bot, dan proyeksi efisiensi layanan, lalu mengonsultasikannya kepada atasan secara terstruktur', score: 5 },
-      { key: 'E', text: 'Membuat akun bot dan membagikannya langsung ke warga tanpa memerlukan persetujuan pimpinan dinas', score: 2 },
+      { key: 'A', text: 'Mengajak rekan teknisi TIK merancang simulasi prototipe bot terlebih dahulu sebelum memaparkannya kepada atasan', score: 4 },
+      { key: 'B', text: 'Menyampaikan gagasan pembuatan sistem antrean daring tersebut secara lisan pada sesi evaluasi bulanan instansi', score: 3 },
+      { key: 'C', text: 'Menjalankan alur antrean fisik yang sudah berlaku sesuai SOP sambil menunggu kebijakan digitalisasi dari kantor pusat', score: 1 },
+      { key: 'D', text: 'Menyusun proposal analisis kebutuhan serta alur kerja sistem bot untuk dikonsultasikan secara resmi kepada atasan', score: 5 },
+      { key: 'E', text: 'Mengujicobakan prototipe bot antrean secara terbatas di loket Anda tanpa melibatkan seksi lain terlebih dahulu', score: 2 },
     ],
   },
 
@@ -679,17 +679,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Manajemen Tekanan, Komitmen Tugas, & Solusi Bertanggung Jawab (BerAKHLAK: Akuntabel, Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Menerima penugasan penting kenegaraan tersebut dengan penuh tanggung jawab, berkomunikasi secara hangat dan jujur kepada keluarga di rumah untuk meminta pengertian, menyusun skala prioritas bahan paparan secara fokus dan tuntas, serta menjadwalkan ulang perayaan keluarga setelah tugas dinas rampung.
-- **Skor 4 (B):** Membagi pengerjaan bahan paparan bersama rekan satu tim yang bersedia membantu lembur agar materi selesai lebih cepat dan Anda bisa pulang tidak terlalu larut.
-- **Skor 3 (E):** Menyelesaikan draf seadanya dalam waktu 30 menit sebelum pulang agar janji dengan keluarga tetap terpenuhi.
-- **Skor 2 (A):** Menolak penugasan mendadak tersebut dengan alasan urusan keluarga tidak boleh diganggu setelah jam kerja.
-- **Skor 1 (D):** Menyerahkan seluruh berkas tugas tersebut kepada rekan kerja lain tanpa meminta izin kepada atasan terlebih dahulu.`,
+- **Skor 5 (C):** Menerima tugas dengan penuh tanggung jawab, memberi pengertian secara bijak kepada keluarga, dan menuntaskan bahan paparan berkualitas hingga selesai.
+- **Skor 4 (B):** Meminta izin atasan untuk berkolaborasi dengan rekan sejawat guna mempercepat penyusunan paparan sebelum pulang.
+- **Skor 3 (E):** Menyusun kerangka materi secara cepat dengan memodifikasi bahan paparan lama agar tidak terlambat pulang ke rumah.
+- **Skor 2 (A):** Meminta izin pulang tepat waktu terlebih dahulu dan berjanji mengerjakan paparan dari rumah setelah acara selesai.
+- **Skor 1 (D):** Menyampaikan secara jujur adanya agenda keluarga yang sudah lama direncanakan agar tugas dapat dialihkan ke staf lain.`,
     options: [
-      { key: 'A', text: 'Menolak tugas tersebut secara halus karena janji keluarga sudah direncanakan sejak sebulan sebelumnya', score: 2 },
-      { key: 'B', text: 'Berkoordinasi dengan rekan sejawat untuk membagi bab materi paparan agar dapat diselesaikan secara kolaboratif lebih cepat', score: 4 },
-      { key: 'C', text: 'Menerima penugasan dengan dedikasi tinggi, memberi pengertian secara bijak kepada keluarga di rumah, dan fokus menyelesaikan materi paparan berkualitas tinggi hingga tuntas', score: 5 },
-      { key: 'D', text: 'Meninggalkan tugas tersebut di meja rekan kerja tanpa konfirmasi dan bergegas pulang merayakan ulang tahun anak', score: 1 },
-      { key: 'E', text: 'Mengerjakan bahan paparan secara terburu-buru dengan menyalin salindia tahun lalu tanpa memeriksa akurasi data', score: 3 },
+      { key: 'A', text: 'Meminta izin pulang tepat waktu terlebih dahulu dan berjanji mengerjakan paparan dari rumah setelah acara selesai', score: 2 },
+      { key: 'B', text: 'Meminta izin atasan untuk berkolaborasi dengan rekan sejawat guna mempercepat penyusunan paparan sebelum pulang', score: 4 },
+      { key: 'C', text: 'Menerima tugas dengan penuh tanggung jawab, memberi pengertian kepada keluarga, dan menuntaskan bahan paparan', score: 5 },
+      { key: 'D', text: 'Menyampaikan secara jujur adanya agenda keluarga yang sudah lama direncanakan agar tugas dapat dialihkan ke staf lain', score: 1 },
+      { key: 'E', text: 'Menyusun kerangka materi dengan memodifikasi paparan lama agar tidak terlambat pulang', score: 3 },
     ],
   },
   {
@@ -700,17 +700,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Pemisahan Emosi Pribadi dengan Tanggung Jawab Profesional (BerAKHLAK: Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Memisahkan secara tegas masalah pribadi dari tanggung jawab kedinasan, menenangkan diri sejenak dengan teknik pernapasan/konsentrasi, lalu mencurahkan fokus penuh pada ketelitian verifikasi anggaran, serta menyelesaikan masalah keluarga di luar jam kerja dinas.
-- **Skor 4 (A):** Mengambil waktu jeda istirahat 15 menit untuk menenangkan pikiran sebelum mulai menelaah berkas anggaran secara bertahap.
-- **Skor 3 (B):** Mengerjakan verifikasi berkas sambil sesekali melamun dan mengeluhkan masalah pribadi kepada rekan sebelah.
-- **Skor 2 (E):** Meminta izin cuti mendadak dan membiarkan berkas anggaran menumpuk di meja tanpa pendelegasian.
-- **Skor 1 (C):** Melampiaskan kekesalan emosi dengan membentak pemohon atau staf junior yang menyerahkan berkas ke meja Anda.`,
+- **Skor 5 (D):** Mengelola emosi dengan matang, memisahkan urusan pribadi dari tugas dinas, serta memfokuskan ketelitian penuh pada berkas anggaran.
+- **Skor 4 (A):** Mengambil jeda istirahat sejenak untuk menenangkan pikiran sebelum mulai memeriksa berkas secara bertahap.
+- **Skor 3 (B):** Tetap memproses verifikasi berkas sambil sesekali bertukar cerita ringan dengan rekan kerja untuk mengurangi beban.
+- **Skor 2 (E):** Mengajukan izin pulang lebih awal demi menenangkan pikiran agar tidak terjadi kesalahan verifikasi di kemudian hari.
+- **Skor 1 (C):** Menunda telaah berkas yang berisiko tinggi hingga keesokan hari dan memfokuskan diri pada tugas administratif ringan.`,
     options: [
-      { key: 'A', text: 'Mengambil jeda istirahat sejenak untuk menenangkan emosi sebelum mulai memeriksa berkas dengan cermat', score: 4 },
-      { key: 'B', text: 'Bekerja sambil sesekali menceritakan keluh kesah masalah rumah tangga kepada rekan kerja di ruangan', score: 3 },
-      { key: 'C', text: 'Menjadi mudah marah dan melampiaskan kegelisahan pribadi kepada bawahan yang datang ke meja kerja', score: 1 },
-      { key: 'D', text: 'Mampu mengendalikan diri secara matang dengan memisahkan beban pribadi dari tugas dinas, serta mengerahkan ketelitian penuh pada telaah anggaran', score: 5 },
-      { key: 'E', text: 'Mengajukan izin pulang lebih awal dengan meninggalkan berkas yang harus ditandatangani hari itu', score: 2 },
+      { key: 'A', text: 'Mengambil jeda istirahat sejenak untuk menenangkan pikiran sebelum mulai memeriksa berkas secara bertahap', score: 4 },
+      { key: 'B', text: 'Tetap memproses verifikasi berkas sambil sesekali bertukar cerita ringan dengan rekan kerja untuk mengurangi beban', score: 3 },
+      { key: 'C', text: 'Menunda telaah berkas yang berisiko tinggi hingga keesokan hari dan memfokuskan diri pada tugas administratif ringan', score: 1 },
+      { key: 'D', text: 'Mengelola emosi dengan matang, memisahkan urusan pribadi dari tugas dinas, serta memfokuskan ketelitian pada berkas', score: 5 },
+      { key: 'E', text: 'Mengajukan izin pulang lebih awal demi menenangkan pikiran agar tidak terjadi kesalahan verifikasi di kemudian hari', score: 2 },
     ],
   },
   {
@@ -721,17 +721,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kejujuran Intelektual, Akuntabilitas, & Keberanian Mengakui Kesalahan (BerAKHLAK: Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Segera menemui Kepala Dinas secara berani dan jujur, menjelaskan letak kekeliruan formula perhitungan tersebut, menyampaikan permohonan maaf atas kelalaian, dan menyerahkan draf perbaikan laporan yang sudah dikoreksi secara akurat.
-- **Skor 4 (E):** Menghubungi staf tata usaha pimpinan untuk menarik kembali berkas laporan sebelum dibaca Kepala Dinas dan menggantinya dengan berkas yang benar.
-- **Skor 3 (A):** Menunggu hingga Kepala Dinas menyadari kesalahan tersebut baru kemudian Anda memberikan penjelasan klarifikasi.
-- **Skor 2 (D):** Mengubah rumus di komputer dan menyalahkan staf junior yang membantu memasukkan data angka.
-- **Skor 1 (C):** Memilih diam dan berharap auditor eksternal BPK tidak akan menemukan kesalahan perhitungan tersebut.`,
+- **Skor 5 (B):** Segera menghadap pimpinan untuk mengakui kekeliruan secara terbuka serta menyerahkan naskah revisi yang telah dikoreksi secara akurat.
+- **Skor 4 (E):** Menarik kembali berkas laporan melalui staf tata usaha pimpinan untuk ditukar dengan lampiran yang sudah direvisi.
+- **Skor 3 (A):** Menyiapkan draf perbaikan terlebih dahulu dan baru menyerahkannya apabila Kepala Dinas menanyakan kejanggalan angka.
+- **Skor 2 (D):** Mengoreksi data di sistem komputer dan menyampaikan secara informal kepada tim penyusun agar segera disesuaikan.
+- **Skor 1 (C):** Mencatat kekeliruan tersebut sebagai bahan perbaikan pada laporan audit periode berikutnya agar tidak terulang lagi.`,
     options: [
-      { key: 'A', text: 'Menunggu apakah atasan menyadari kesalahan tersebut atau tidak sebelum mengambil tindakan pembetulan', score: 3 },
-      { key: 'B', text: 'Segera menghadap pimpinan dengan kesatria, mengakui kekhilafan data secara transparan, dan menyerahkan naskah revisi yang telah diverifikasi akurat', score: 5 },
-      { key: 'C', text: 'Membiarkan kekeliruan tersebut karena beranggapan angka tersebut tidak akan diperiksa secara mendetail oleh BPK', score: 1 },
-      { key: 'D', text: 'Mengubah berkas di sistem dan berdalih bahwa staf entri data yang melakukan kesalahan ketik', score: 2 },
-      { key: 'E', text: 'Menarik kembali naskah laporan melalui sekretaris pimpinan secara diam-diam dan menukar lembar lampirannya', score: 4 },
+      { key: 'A', text: 'Menyiapkan draf perbaikan terlebih dahulu dan baru menyerahkannya apabila Kepala Dinas menanyakan kejanggalan angka', score: 3 },
+      { key: 'B', text: 'Segera menghadap pimpinan untuk mengakui kekeliruan secara terbuka serta menyerahkan naskah revisi yang telah dikoreksi', score: 5 },
+      { key: 'C', text: 'Mencatat kekeliruan tersebut sebagai bahan perbaikan pada laporan audit periode berikutnya agar tidak terulang lagi', score: 1 },
+      { key: 'D', text: 'Mengoreksi data di sistem komputer dan menyampaikan secara informal kepada tim penyusun agar segera disesuaikan', score: 2 },
+      { key: 'E', text: 'Menarik kembali berkas laporan melalui staf tata usaha pimpinan untuk ditukar dengan lampiran yang sudah direvisi', score: 4 },
     ],
   },
   {
@@ -742,17 +742,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Keteguhan Integritas & Kepatuhan Prinsip Pengadaan (BerAKHLAK: Akuntabel, Loyal pada Aturan)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Menolak titipan tersebut secara tegas dan profesional berlandaskan Perpres Pengadaan Barang dan Jasa Pemerintah, menilai seluruh peserta lelang secara objektif berdasarkan dokumen kualifikasi riil, serta mencatat rekam jejak evaluasi secara transparan dan akuntabel.
-- **Skor 4 (B):** Menyampaikan secara tertulis kepada pejabat tersebut bahwa perusahaan kerabatnya gugur pada evaluasi kualifikasi teknis sesuai kriteria sistem LPSE.
-- **Skor 3 (D):** Meminta pendapat dan perlindungan hukum kepada pimpinan yang lebih tinggi mengenai adanya titipan pejabat tersebut.
-- **Skor 2 (A):** Meloloskan ke tahap berikutnya dengan catatan kekurangan dokumen harus dilengkapi saat proses verifikasi akhir.
-- **Skor 1 (C):** Menyetujui titipan tersebut dan meloloskannya karena takut dipersulit jenjang karier dan pemotongan tunjangan kinerja.`,
+- **Skor 5 (E):** Menolak titipan secara profesional sesuai regulasi pengadaan dan menilai seluruh peserta lelang secara objektif dan transparan.
+- **Skor 4 (B):** Menjelaskan dengan santun kepada pejabat tersebut bahwa sistem LPSE otomatis menggugurkan berkas yang kurang syarat.
+- **Skor 3 (D):** Menunda penetapan hasil evaluasi sambil meminta arahan pertimbangan hukum dari bagian inspektorat daerah.
+- **Skor 2 (A):** Memberikan kesempatan perpanjangan waktu melengkapi dokumen kualifikasi sebelum jadwal pengumuman resmi ditutup.
+- **Skor 1 (C):** Menyampaikan berkas tersebut apa adanya kepada ketua panitia lelang agar keputusan akhir diambil secara kolektif.`,
     options: [
-      { key: 'A', text: 'Meloloskan perusahaan tersebut dengan meminta mereka segera melengkapi dokumen persyaratan menyusul di kemudian hari', score: 2 },
-      { key: 'B', text: 'Menjelaskan secara santun kepada pejabat tersebut bahwa sistem lelang otomatis menggugurkan berkas yang tidak memenuhi standar', score: 4 },
-      { key: 'C', text: 'Mengikuti instruksi pejabat eselon tersebut demi menjaga kelangsungan karier jabatan dan posisi aman Anda di instansi', score: 1 },
-      { key: 'D', text: 'Mengkonsultasikan adanya titipan tersebut kepada Inspektorat Daerah untuk meminta rekomendasi sikap', score: 3 },
-      { key: 'E', text: 'Menolak titipan secara profesional berpedoman pada regulasi hukum yang berlaku dan memastikan proses seleksi berjalan objektif serta adil', score: 5 },
+      { key: 'A', text: 'Memberikan kesempatan perpanjangan waktu melengkapi dokumen kualifikasi sebelum jadwal pengumuman resmi ditutup', score: 2 },
+      { key: 'B', text: 'Menjelaskan dengan santun kepada pejabat tersebut bahwa sistem LPSE otomatis menggugurkan berkas yang kurang syarat', score: 4 },
+      { key: 'C', text: 'Menyampaikan berkas tersebut apa adanya kepada ketua panitia lelang agar keputusan akhir diambil secara kolektif', score: 1 },
+      { key: 'D', text: 'Menunda penetapan hasil evaluasi sambil meminta arahan pertimbangan hukum dari bagian inspektorat daerah', score: 3 },
+      { key: 'E', text: 'Menolak titipan secara profesional sesuai regulasi pengadaan dan menilai seluruh peserta lelang secara objektif', score: 5 },
     ],
   },
   {
@@ -763,17 +763,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kemandirian Belajar & Pengembangan Kapasitas Berkelanjutan (BerAKHLAK: Kompeten)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Berinisiatif mengikuti pelatihan/kursus daring bereputasi (MOOC) secara mandiri dengan biaya swadaya, membaca literatur ilmiah, serta menerapkan ilmu baru yang didapat untuk meningkatkan efektivitas kinerja harian di kantor.
-- **Skor 4 (D):** Mengusulkan program berbagi pengetahuan (*knowledge sharing*) internal di kantor dan belajar secara mandiri dari modul gratis di internet.
-- **Skor 3 (B):** Menunggu hingga tahun anggaran depan saat usulan DIPA pelatihan dinas disetujui pemerintah daerah.
-- **Skor 2 (E):** Bekerja dengan kemampuan yang ada sekarang tanpa perlu memusingkan sertifikasi keahlian tambahan.
-- **Skor 1 (C):** Mengeluh di media sosial bahwa kantor tidak memfasilitasi pengembangan kompetensi para pegawainya.`,
+- **Skor 5 (A):** Mengikuti kursus daring bereputasi secara mandiri dan menerapkan keahlian baru tersebut untuk peningkatan mutu kerja instansi.
+- **Skor 4 (D):** Mempelajari materi terkait secara otodidak melalui literatur terbuka dan berdiskusi bersama rekan sejawat di kantor.
+- **Skor 3 (B):** Mengajukan usulan kebutuhan pelatihan resmi dalam perencanaan anggaran tahun berikutnya agar terakomodasi DIPA.
+- **Skor 2 (E):** Memfokuskan diri pada penyelesaian tugas rutin sesuai uraian jabatan tanpa memaksakan target sertifikasi tambahan.
+- **Skor 1 (C):** Menyesuaikan standar target pekerjaan dengan kapasitas yang dimiliki saat ini sampai fasilitas pelatihan tersedia.`,
     options: [
-      { key: 'A', text: 'Proaktif belajar secara mandiri melalui kursus daring bereputasi dengan dana swadaya guna mendongkrak kualitas kerja bagi instansi', score: 5 },
-      { key: 'B', text: 'Menunggu pengajuan anggaran tahun berikutnya agar dapat mengikuti sertifikasi resmi yang dibiayai kantor', score: 3 },
-      { key: 'C', text: 'Mengkritik ketiadaan anggaran pelatihan di forum rapat dan menolak mengerjakan tugas di luar kemampuan saat ini', score: 1 },
-      { key: 'D', text: 'Mempelajari materi terkait secara otodidak melalui jurnal terbuka dan menginisiasi forum diskusi belajar bersama rekan kerja', score: 4 },
-      { key: 'E', text: 'Merasa cukup dengan kompetensi lama karena beban gaji bulanan tetap sama meskipun memiliki keahlian baru', score: 2 },
+      { key: 'A', text: 'Mengikuti kursus daring bereputasi secara mandiri dan menerapkan keahlian baru tersebut untuk peningkatan mutu kerja', score: 5 },
+      { key: 'B', text: 'Mengajukan usulan kebutuhan pelatihan resmi dalam perencanaan anggaran tahun berikutnya agar terakomodasi DIPA', score: 3 },
+      { key: 'C', text: 'Menyesuaikan standar target pekerjaan dengan kapasitas yang dimiliki saat ini sampai fasilitas pelatihan tersedia', score: 1 },
+      { key: 'D', text: 'Mempelajari materi terkait secara otodidak melalui literatur terbuka dan berdiskusi bersama rekan sejawat', score: 4 },
+      { key: 'E', text: 'Memfokuskan diri pada penyelesaian tugas rutin sesuai uraian jabatan tanpa memaksakan target sertifikasi tambahan', score: 2 },
     ],
   },
   {
@@ -784,17 +784,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Agilitas Belajar & Kemampuan Beradaptasi Cepat (BerAKHLAK: Adaptif, Kompeten)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Memandang mutasi sebagai peluang memperkaya wawasan kepegawaian, segera mempelajari regulasi BMD (Permendagri/PP aset), berkonsultasi secara intensif dengan staf senior pengelola aset, dan cepat beradaptasi dengan ritme kerja baru.
-- **Skor 4 (E):** Mengikuti bimbingan teknis pengelolaan BMD dan mencatat inventaris aset secara tertib bersama tim kerja baru.
-- **Skor 3 (A):** Menjalankan tugas baru secara perlahan-lahan sembari meminta maaf setiap kali melakukan kesalahan administrasi.
-- **Skor 2 (B):** Mengajukan keberatan kepada bagian BKD karena merasa kualifikasi pendidikan Anda tidak sesuai dengan pengelolaan aset.
-- **Skor 1 (D):** Bekerja setengah hati dan pasif menunggu arahan karena merasa mutasi tersebut merupakan bentuk penurunan karier.`,
+- **Skor 5 (C):** Memandang mutasi sebagai peluang belajar dengan mendalami regulasi aset dan cepat menyesuaikan ritme kerja baru.
+- **Skor 4 (E):** Berkoordinasi aktif dengan pejabat pengelola sebelumnya untuk mempelajari alur penatausahaan inventaris aset.
+- **Skor 3 (A):** Menjalankan tugas administrasi dasar secara bertahap sambil terus meminta pendampingan rekan di ruangan baru.
+- **Skor 2 (B):** Mengajukan permohonan evaluasi penempatan ke bagian kepegawaian agar ditempatkan sesuai latar belakang keilmuan.
+- **Skor 1 (D):** Menunggu jadwal bimbingan teknis resmi dari pemerintah pusat sebelum mulai menangani pencatatan aset strategis.`,
     options: [
-      { key: 'A', text: 'Mengerjakan tugas sebisanya sambil terus meminta pendampingan rekan kerja karena latar belakang bidang yang berbeda', score: 3 },
-      { key: 'B', text: 'Menghadap kepala BKD untuk meminta peninjauan ulang surat keputusan rotasi agar dikembalikan ke humas', score: 2 },
-      { key: 'C', text: 'Menyikapi mutasi sebagai tantangan belajar, mendalami regulasi teknis aset secara intensif, dan beradaptasi gesit menguasai tugas baru', score: 5 },
-      { key: 'D', text: 'Merasa kecewa dan bekerja pasif sekadar menggugurkan kewajiban absensi sidik jari di kantor baru', score: 1 },
-      { key: 'E', text: 'Berkoordinasi aktif dengan pejabat lama untuk mempelajari alur penatausahaan inventaris aset negara', score: 4 },
+      { key: 'A', text: 'Menjalankan tugas administrasi dasar secara bertahap sambil terus meminta pendampingan rekan di ruangan baru', score: 3 },
+      { key: 'B', text: 'Mengajukan permohonan evaluasi penempatan ke bagian kepegawaian agar ditempatkan sesuai latar belakang keilmuan', score: 2 },
+      { key: 'C', text: 'Memandang mutasi sebagai peluang belajar dengan mendalami regulasi aset dan cepat menyesuaikan ritme kerja', score: 5 },
+      { key: 'D', text: 'Menunggu jadwal bimbingan teknis resmi dari pemerintah pusat sebelum mulai menangani pencatatan aset strategis', score: 1 },
+      { key: 'E', text: 'Berkoordinasi aktif dengan pejabat pengelola sebelumnya untuk mempelajari alur penatausahaan inventaris aset', score: 4 },
     ],
   },
   {
@@ -805,17 +805,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kematangan Emosi & Penerimaan Umpan Balik Kritis (BerAKHLAK: Akuntabel, Kompeten)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Menanggapi kritik dengan kepala dingin dan sikap terbuka, mencatat poin-poin kekurangan substansi yang disoroti atasan, meminta masukan konstruktif untuk perbaikan, dan segera merevisi infografis agar tampil lebih akurat dan informatif.
-- **Skor 4 (D):** Mendengarkan kritik dengan tenang, mengklarifikasi secara santun data yang disajikan, dan berkomitmen memperbaiki tampilan paparan.
-- **Skor 3 (A):** Menerima kritik sambil menunduk diam namun merasa tertekan dan malu di depan teman-teman sekantor.
-- **Skor 2 (E):** Membela diri secara defensif di hadapan forum bahwa format tersebut sudah sesuai instruksi sebelumnya.
-- **Skor 1 (C):** Memotong pembicaraan atasan dengan nada marah, membanting map dokumen, dan meninggalkan ruangan evaluasi.`,
+- **Skor 5 (B):** Menerima masukan dengan kepala dingin, mencatat poin perbaikan esensial, dan segera menyempurnakan infografis menjadi lebih akurat.
+- **Skor 4 (D):** Mendengarkan kritik dengan tenang serta meminta waktu khusus seusai rapat untuk meminta arahan perbaikan mendalam.
+- **Skor 3 (A):** Menerima kritik tersebut dengan diam meski merasa canggung dan kurang percaya diri di hadapan rekan kerja lain.
+- **Skor 2 (E):** Menjelaskan bahwa keterbatasan waktu dan data dari unit lain memengaruhi hasil akhir tampilan infografis tersebut.
+- **Skor 1 (C):** Memberikan pembelaan langsung dalam rapat bahwa format penyajian tersebut mengikuti contoh laporan tahun sebelumnya.`,
     options: [
-      { key: 'A', text: 'Diam menunduk dan merasa sangat malu sehingga kehilangan semangat bekerja selama berminggu-minggu', score: 3 },
-      { key: 'B', text: 'Menerima kritik dengan lapang dada, menyaring masukan esensial secara objektif, dan segera melakukan penyempurnaan karya dengan kualitas lebih baik', score: 5 },
-      { key: 'C', text: 'Membantah atasan saat itu juga dan menuduhnya sengaja mencari-cari kesalahan pribadi di depan umum', score: 1 },
-      { key: 'D', text: 'Mendengarkan kritik secara tenang dan meminta waktu khusus setelah rapat untuk meminta arahan perbaikan mendalam dari atasan', score: 4 },
-      { key: 'E', text: 'Menjelaskan panjang lebar bahwa kesalahan tersebut bukan tanggung jawab Anda melainkan kesalahan tim desainer', score: 2 },
+      { key: 'A', text: 'Menerima kritik tersebut dengan diam meski merasa canggung dan kurang percaya diri di hadapan rekan kerja lain', score: 3 },
+      { key: 'B', text: 'Menerima masukan dengan kepala dingin, mencatat poin perbaikan esensial, dan segera menyempurnakan infografis', score: 5 },
+      { key: 'C', text: 'Memberikan pembelaan langsung dalam rapat bahwa format penyajian tersebut mengikuti contoh laporan tahun sebelumnya', score: 1 },
+      { key: 'D', text: 'Mendengarkan kritik dengan tenang serta meminta waktu khusus seusai rapat untuk meminta arahan perbaikan mendalam', score: 4 },
+      { key: 'E', text: 'Menjelaskan bahwa keterbatasan waktu dan data dari unit lain memengaruhi hasil akhir tampilan infografis tersebut', score: 2 },
     ],
   },
   {
@@ -826,17 +826,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Integritas Diri, Kedisiplinan Mandiri, & Nilai Etos Kerja (BerAKHLAK: Akuntabel)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Tetap konsisten mematuhi jam kerja dan menyelesaikan target pekerjaan harian secara disiplin tinggi meskipun tanpa pengawasan atasan langsung, serta menjadi teladan integritas kerja bagi rekan-rekan ruangan.
-- **Skor 4 (B):** Tetap bekerja sesuai tugas pokok dan mengingatkan rekan dekat secara santun agar tetap waspada menyelesaikan pekerjaan dinas.
-- **Skor 3 (A):** Menyelesaikan tugas utama terlebih dahulu, setelah itu ikut bersantai mengobrol bersama rekan lain.
-- **Skor 2 (E):** Ikut bersantai karena merasa jika terlalu rajin sendirian akan dicap pamer atau dijauhi teman kantor.
-- **Skor 1 (C):** Mengambil kesempatan untuk bolos tidak masuk kantor karena tidak ada absensi manual dari pimpinan.`,
+- **Skor 5 (D):** Tetap berdisiplin penuh mematuhi jam kerja dan menuntaskan target kinerja secara konsisten tanpa memerlukan pengawasan langsung.
+- **Skor 4 (B):** Menjaga kedisiplinan kerja pribadi serta mengingatkan rekan terdekat secara santun agar tetap fokus pada tugas.
+- **Skor 3 (A):** Menuntaskan pekerjaan pribadi terlebih dahulu lalu bergabung dalam obrolan santai bersama rekan kerja lainnya.
+- **Skor 2 (E):** Tetap berada di meja kerja masing-masing sambil ikut menikmati suasana santai kantor agar tidak dianggap kaku.
+- **Skor 1 (C):** Menyesuaikan ritme kehadiran dengan kondisi ruangan yang lengang asalkan tugas pokok mingguan tidak terbengkalai.`,
     options: [
-      { key: 'A', text: 'Menyelesaikan pekerjaan harian secukupnya lalu ikut bergabung dalam obrolan santai rekan-rekan kantor', score: 3 },
-      { key: 'B', text: 'Menjaga ritme kerja pribadi dan mengajak rekan kerja satu meja agar tetap fokus menyelesaikan berkas penting', score: 4 },
-      { key: 'C', text: 'Ikut pulang awal karena tidak ada pimpinan yang akan mengontrol keberadaan staf di ruangan', score: 1 },
-      { key: 'D', text: 'Tetap teguh berdisiplin hadir tepat waktu dan menuntaskan target kinerja secara profesional dengan kesadaran moral penuh', score: 5 },
-      { key: 'E', text: 'Menyesuaikan diri dengan suasana santai kantor agar tidak dianggap sok rajin oleh rekan sejawat', score: 2 },
+      { key: 'A', text: 'Menuntaskan pekerjaan pribadi terlebih dahulu lalu bergabung dalam obrolan santai bersama rekan kerja lainnya', score: 3 },
+      { key: 'B', text: 'Menjaga kedisiplinan kerja pribadi serta mengingatkan rekan terdekat secara santun agar tetap fokus pada tugas', score: 4 },
+      { key: 'C', text: 'Menyesuaikan ritme kehadiran dengan kondisi ruangan yang lengang asalkan tugas pokok mingguan tidak terbengkalai', score: 1 },
+      { key: 'D', text: 'Tetap berdisiplin penuh mematuhi jam kerja dan menuntaskan target kinerja secara konsisten tanpa pengawasan', score: 5 },
+      { key: 'E', text: 'Tetap berada di meja kerja masing-masing sambil ikut menikmati suasana santai kantor agar tidak dianggap kaku', score: 2 },
     ],
   },
 
@@ -851,17 +851,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Deteksi Dini & Pencegahan Penyebaran Ideologi Radikal (BerAKHLAK: Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Mengingatkan rekan tersebut secara empat mata bahwa narasi ekstremisme bertentangan dengan sumpah janji ASN dan ideologi Pancasila, mengumpulkan bukti tangkapan layar unggahan, dan melaporkannya secara berjenjang kepada atasan/Inspektorat guna penanganan preventif pembinaan ideologi.
-- **Skor 4 (D):** Melaporkan aktivitas digital rekan kerja tersebut kepada tim pengawas etika kepegawaian instansi beserta bukti-bukti autentik.
-- **Skor 3 (E):** Berdebat sengit di kolom komentar media sosial rekan tersebut untuk menunjukkan bahwa tafsirnya salah.
-- **Skor 2 (B):** Mengabaikannya dan memilih menghapus pertemanan (*unfriend*) di media sosial agar beranda Anda bersih.
-- **Skor 1 (C):** Menyukai dan membagikan ulang video tersebut karena menghargai kebebasan berpendapat di era demokrasi.`,
+- **Skor 5 (A):** Mengingatkan rekan secara empat mata terkait sumpah ASN pada Pancasila lalu melaporkan bukti konten ke pejabat pembina kepegawaian.
+- **Skor 4 (D):** Mendokumentasikan bukti unggahan tersebut dan melaporkannya secara rahasia kepada unit kepatuhan internal instansi.
+- **Skor 3 (E):** Menuliskan komentar sanggahan secara terbuka pada unggahannya untuk meluruskan pandangan kebangsaan tersebut.
+- **Skor 2 (B):** Membisukan notifikasi serta memutus pertemanan media sosialnya agar aktivitas kerja di kantor tidak terganggu.
+- **Skor 1 (C):** Memahami unggahan tersebut sebagai bentuk ekspresi pandangan pribadi di luar jam kerja selama tugas kantor selesai.`,
     options: [
-      { key: 'A', text: 'Mengingatkan rekan tersebut secara empat mata mengenai sumpah kesetiaan ASN pada Pancasila, dan melaporkan bukti konten ekstremisme ke pejabat pembina kepegawaian', score: 5 },
-      { key: 'B', text: 'Memblokir akun media sosial rekan tersebut agar Anda tidak terganggu oleh kiriman konten radikalnya', score: 2 },
-      { key: 'C', text: 'Mendukung penyebaran konten tersebut atas nama kebebasan berekspresi dan hak asasi manusia', score: 1 },
-      { key: 'D', text: 'Mendokumentasikan bukti unggahan dan melaporkannya secara rahasia kepada unit kepatuhan internal/Inspektorat instansi', score: 4 },
-      { key: 'E', text: 'Menuliskan komentar perdebatan ideologi secara terbuka di media sosial rekan tersebut hingga memicu polemik warganet', score: 3 },
+      { key: 'A', text: 'Mengingatkan rekan secara empat mata terkait sumpah ASN pada Pancasila lalu melaporkan bukti ke pembina kepegawaian', score: 5 },
+      { key: 'B', text: 'Membisukan notifikasi serta memutus pertemanan media sosialnya agar aktivitas kerja di kantor tidak terganggu', score: 2 },
+      { key: 'C', text: 'Memahami unggahan tersebut sebagai bentuk ekspresi pandangan pribadi di luar jam kerja selama tugas kantor selesai', score: 1 },
+      { key: 'D', text: 'Mendokumentasikan bukti unggahan tersebut dan melaporkannya secara rahasia kepada unit kepatuhan internal instansi', score: 4 },
+      { key: 'E', text: 'Menuliskan komentar sanggahan secara terbuka pada unggahannya untuk meluruskan pandangan kebangsaan tersebut', score: 3 },
     ],
   },
   {
@@ -872,17 +872,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Keteguhan Ideologi Kebangsaan & Sikap Anti-Infiltrasi Ekstremisme (BerAKHLAK: Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (D):** Menolak secara tegas untuk membaiat atau mengikuti kajian lanjutan kelompok tersebut, keluar dari perkumpulan tersebut, dan melaporkan keberadaan kelompok radikal tertutup di lingkungan kantor tersebut kepada aparat penegak hukum/pimpinan instansi demi melindungi keutuhan negara.
-- **Skor 4 (B):** Segera berpamitan meninggalkan lokasi saat materi mulai mengarah pada pembangkangan konstitusi dan tidak pernah kembali lagi.
-- **Skor 3 (A):** Tetap mengikuti kajian hingga selesai sekadar untuk menghormati ajakan senior namun berjanji tidak akan mempercayai doktrinnya.
-- **Skor 2 (E):** Mencari tahu lebih banyak tentang kelompok tersebut dan ikut membaiat diri agar tidak dikucilkan oleh senior di kantor.
-- **Skor 1 (C):** Mengajak staf yunior lain untuk ikut bergabung ke kajian rahasia tersebut pada pertemuan berikutnya.`,
+- **Skor 5 (D):** Menolak keterlibatan secara tegas, meninggalkan jaringan kajian tertutup tersebut, dan melapor ke atasan berwenang untuk mitigasi.
+- **Skor 4 (B):** Segera berpamitan meninggalkan lokasi saat materi mengarah pada penolakan konstitusi dan tidak kembali lagi.
+- **Skor 3 (A):** Menyimak acara hingga selesai demi menghormati undangan senior namun menolak mengikuti sesi pengucapan baiat.
+- **Skor 2 (E):** Tetap menjaga sikap tenang hingga acara usai lalu secara perlahan menjauhi ajakan pertemuan dari senior tersebut.
+- **Skor 1 (C):** Mengikuti forum kajian tersebut sampai tuntas sebagai bahan wawasan perbandingan tanpa berniat mempraktikkannya.`,
     options: [
-      { key: 'A', text: 'Tetap menyimak pengajian hingga selesai demi menjaga hubungan baik dengan senior pengundang lalu tidak datang lagi', score: 3 },
-      { key: 'B', text: 'Segera beranjak pamit keluar dari forum tersebut karena materinya jelas bertentangan dengan konsensus dasar berbangsa', score: 4 },
-      { key: 'C', text: 'Tertarik mendalami ajaran tersebut dan mengajak rekan sekantor lainnya untuk ikut bergabung', score: 1 },
-      { key: 'D', text: 'Menolak secara tegas terlibat lebih jauh, memutus kontak dengan jaringan pengajian tertutup tersebut, serta melapor ke pihak berwenang', score: 5 },
-      { key: 'E', text: 'Ikut mengucapkan baiat secara formalitas saja demi keselamatan diri dari ancaman kelompok rahasia tersebut', score: 2 },
+      { key: 'A', text: 'Menyimak acara hingga selesai demi menghormati undangan senior namun menolak mengikuti sesi pengucapan baiat', score: 3 },
+      { key: 'B', text: 'Segera berpamitan meninggalkan lokasi saat materi mengarah pada penolakan konstitusi dan tidak kembali lagi', score: 4 },
+      { key: 'C', text: 'Mengikuti forum kajian tersebut sampai tuntas sebagai bahan wawasan perbandingan tanpa berniat mempraktikkannya', score: 1 },
+      { key: 'D', text: 'Menolak keterlibatan secara tegas, meninggalkan jaringan kajian tertutup tersebut, dan melapor ke atasan berwenang', score: 5 },
+      { key: 'E', text: 'Tetap menjaga sikap tenang hingga acara usai lalu secara perlahan menjauhi ajakan pertemuan dari senior tersebut', score: 2 },
     ],
   },
   {
@@ -893,17 +893,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Disiplin Kehormatan Lambang Negara & Pembinaan Komitmen Kebangsaan (BerAKHLAK: Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (C):** Menegur mereka secara tegas setelah upacara selesai, menjelaskan kedudukan bendera dan lagu kebangsaan sebagai simbol kehormatan negara yang wajib dihormati seluruh ASN sesuai amanat UU No. 24 Tahun 2009, serta melaporkan indisipliner ideologis tersebut kepada Kepala Bagian Kepegawaian untuk pembinaan.
-- **Skor 4 (A):** Mengajak mereka berbicara dan mengingatkan bahwa sebagai aparatur negara, penghormatan terhadap simbol negara merupakan kewajiban hukum yang mengikat.
-- **Skor 3 (E):** Mengambil foto mereka yang bersembunyi di toilet untuk dijadikan barang bukti laporan pelanggaran disiplin apel.
-- **Skor 2 (B):** Membiarkan tindakan mereka karena menganggap penghormatan bendera adalah urusan hati nurani masing-masing individu.
-- **Skor 1 (D):** Ikut menemani mereka bersembunyi di toilet agar tidak perlu berdiri kepanasan di lapangan upacara.`,
+- **Skor 5 (C):** Menegur secara santun usai upacara, menjelaskan kedudukan hukum simbol negara, serta melaporkannya ke bagian kepegawaian untuk pembinaan.
+- **Skor 4 (A):** Mengajak mereka berdiskusi usai upacara bahwa menghormati simbol negara merupakan kewajiban etika seluruh ASN.
+- **Skor 3 (E):** Mendokumentasikan pelanggaran disiplin apel tersebut untuk langsung diteruskan kepada panitia pelaksana upacara.
+- **Skor 2 (B):** Menganggap sikap tersebut sebagai persoalan keyakinan pribadi yang tidak perlu dibesar-besarkan di lingkungan kerja.
+- **Skor 1 (D):** Membiarkan hal tersebut karena menganggap pembinaan kedisiplinan peserta upacara merupakan tugas petugas provost.`,
     options: [
-      { key: 'A', text: 'Menasihati mereka usai upacara bahwa menghormati bendera dan lagu kebangsaan adalah kewajiban etika bernegara bagi ASN', score: 4 },
-      { key: 'B', text: 'Mendiamkan perilaku mereka karena menganggap hak berpendapat dan keyakinan tidak boleh dipaksakan oleh upacara', score: 2 },
-      { key: 'C', text: 'Menegur secara tegas, mengedukasi makna konstitusional simbol negara, serta melaporkan perilaku tersebut kepada pimpinan pembina kepegawaian', score: 5 },
-      { key: 'D', text: 'Bergabung bersama mereka bersembunyi di toilet untuk menghindari terik matahari di lapangan upacara', score: 1 },
-      { key: 'E', text: 'Memotret mereka secara diam-diam dan langsung memviralkannya di media sosial pribadi tanpa verifikasi atasan', score: 3 },
+      { key: 'A', text: 'Mengajak mereka berdiskusi usai upacara bahwa menghormati simbol negara merupakan kewajiban etika seluruh ASN', score: 4 },
+      { key: 'B', text: 'Menganggap sikap tersebut sebagai persoalan keyakinan pribadi yang tidak perlu dibesar-besarkan di lingkungan kerja', score: 2 },
+      { key: 'C', text: 'Menegur secara santun usai upacara, menjelaskan kedudukan hukum simbol negara, serta melaporkannya ke kepegawaian', score: 5 },
+      { key: 'D', text: 'Membiarkan hal tersebut karena menganggap pembinaan kedisiplinan peserta upacara merupakan tugas petugas provost', score: 1 },
+      { key: 'E', text: 'Mendokumentasikan pelanggaran disiplin apel tersebut untuk langsung diteruskan kepada panitia pelaksana upacara', score: 3 },
     ],
   },
   {
@@ -914,17 +914,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kesiapsiagaan Krisis Kamtibmas & Netralisasi Ancaman Radikalisme (BerAKHLAK: Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (B):** Segera berkoordinasi dengan petugas keamanan dalam (Satpam) dan kepolisian setempat untuk mengamankan pelaku dan selebaran provokatif tersebut secara terukur, menenangkan warga di ruang tunggu, dan memastikan pelayanan publik tetap berjalan kondusif.
-- **Skor 4 (E):** Meminta satpam mengamankan pelaku ke ruang khusus dan mengumpulkan selebaran agar tidak dibaca oleh pemohon lainnya.
-- **Skor 3 (A):** Berdebat dengan tamu tersebut di tengah kerumunan massa untuk mematahkan dalil-dalil propaganda anti-Pancasilanya.
-- **Skor 2 (D):** Meminta warga yang ada di ruang tunggu untuk membubarkan diri keluar gedung karena situasi dianggap berbahaya.
-- **Skor 1 (C):** Membiarkan aksi tamu tersebut karena takut diserang secara fisik oleh pelaku.`,
+- **Skor 5 (B):** Berkoordinasi cepat dengan petugas keamanan untuk mengamankan pelaku dan selebaran serta menenangkan warga di ruang lobi.
+- **Skor 4 (E):** Meminta petugas keamanan segera mengamankan selebaran serta mengarahkan tamu tersebut menuju pos penjagaan kantor.
+- **Skor 3 (A):** Mendatangi tamu tersebut di ruang lobi untuk berdialog langsung guna membantah isi selebaran yang dibagikannya.
+- **Skor 2 (D):** Mengarahkan warga di ruang tunggu untuk segera menjauh dari area lobi hingga tamu tersebut selesai menyampaikan orasi.
+- **Skor 1 (C):** Meminta petugas resepsionis menutup sementara akses pintu masuk ruangan kerja agar aktivitas staf tidak terganggu.`,
     options: [
-      { key: 'A', text: 'Menghampiri tamu tersebut dan beradu argumen ideologi secara keras di hadapan warga di ruang lobi', score: 3 },
-      { key: 'B', text: 'Segera menginstruksikan pengamanan terukur bersama petugas sekuriti kantor untuk mengamankan pelaku dan barang bukti, serta menenangkan masyarakat di ruang tunggu', score: 5 },
-      { key: 'C', text: 'Bersembunyi di bawah meja kerja dan menunggu sampai tamu tersebut kelelahan berorasi dan pergi sendiri', score: 1 },
-      { key: 'D', text: 'Mengarahkan seluruh warga di ruang tunggu lari berhamburan keluar gedung untuk menyelamatkan diri', score: 2 },
-      { key: 'E', text: 'Mengambil paksa selebaran dari tangan tamu tersebut dan membawanya ke pos keamanan kantor', score: 4 },
+      { key: 'A', text: 'Mendatangi tamu tersebut di ruang lobi untuk berdialog langsung guna membantah isi selebaran yang dibagikannya', score: 3 },
+      { key: 'B', text: 'Berkoordinasi cepat dengan petugas keamanan untuk mengamankan pelaku dan selebaran serta menenangkan warga di lobi', score: 5 },
+      { key: 'C', text: 'Meminta petugas resepsionis menutup sementara akses pintu masuk ruangan kerja agar aktivitas staf tidak terganggu', score: 1 },
+      { key: 'D', text: 'Mengarahkan warga di ruang tunggu untuk segera menjauh dari area lobi hingga tamu tersebut selesai menyampaikan orasi', score: 2 },
+      { key: 'E', text: 'Meminta petugas keamanan segera mengamankan selebaran serta mengarahkan tamu tersebut menuju pos penjagaan kantor', score: 4 },
     ],
   },
   {
@@ -935,17 +935,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Menjaga Netralitas Media Internal & Keteguhan Ideologi NKRI (BerAKHLAK: Loyal)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (E):** Menanggapi secara santun dan berbobot dengan mengingatkan bahwa grup kedinasan harus difokuskan pada koordinasi tugas negara, menegaskan komitmen final Pancasila sebagai kesepakatan luhur para pendiri bangsa (*kalimatun sawa*), serta melaporkan pelanggaran netralitas ideologi ini kepada admin grup/atasan untuk ditindaklanjuti.
-- **Skor 4 (B):** Mengingatkan dengan sopan agar tidak membagikan wacana pembongkaran dasar negara di grup kedinasan resmi aparatur negara.
-- **Skor 3 (A):** Memilih tidak merespon tulisan tersebut dan menimbun percakapan dengan mengirimkan berkas pengumuman dinas yang panjang.
-- **Skor 2 (C):** Menghujat staf senior tersebut di grup obrolan dengan kata-kata makian kasar.
-- **Skor 1 (D):** Menyetujui opini staf senior tersebut dan menambahkan argumentasi pembenaran di grup percakapan.`,
+- **Skor 5 (E):** Mengingatkan fungsi grup dinas, menegaskan konsensus final Pancasila, serta melaporkannya ke pengawas etika ASN untuk pembinaan.
+- **Skor 4 (B):** Mengingatkan secara terbuka di grup bahwa kanal komunikasi dinas terikat kode etik dan netralitas ideologi ASN.
+- **Skor 3 (A):** Mengalihkan percakapan grup dengan membagikan informasi agenda dinas agar pesan tersebut segera tertimbun ke atas.
+- **Skor 2 (C):** Menyampaikan ketidaksetujuan dengan nada emosional di grup agar staf senior tersebut segera menarik kembali pesannya.
+- **Skor 1 (D):** Menganggap opini tersebut sebatas wacana diskusi konseptual yang tidak akan memengaruhi pelaksanaan tugas dinas.`,
     options: [
-      { key: 'A', text: 'Mengirimkan stiker lucu atau dokumen jadwal piket secara beruntun agar kiriman opini radikal tersebut tergeser ke atas', score: 3 },
-      { key: 'B', text: 'Mengingatkan di grup bahwa grup WhatsApp dinas terikat kode etik ASN dan dilarang untuk propaganda perubahan ideologi negara', score: 4 },
-      { key: 'C', text: 'Membalas tulisan tersebut dengan kata-kata makian keras dan menuduh staf senior tersebut sebagai teroris', score: 2 },
-      { key: 'D', text: 'Menyatakan setuju dengan opini tersebut karena bencana alam memang fenomena peringatan keagamaan', score: 1 },
-      { key: 'E', text: 'Mengingatkan secara santun fungsi grup resmi kedinasan, menegaskan konsensus final Pancasila dan NKRI, serta melaporkan narasi tersebut ke pengawas etika ASN', score: 5 },
+      { key: 'A', text: 'Mengalihkan percakapan grup dengan membagikan informasi agenda dinas agar pesan tersebut segera tertimbun ke atas', score: 3 },
+      { key: 'B', text: 'Mengingatkan secara terbuka di grup bahwa kanal komunikasi dinas terikat kode etik dan netralitas ideologi ASN', score: 4 },
+      { key: 'C', text: 'Menyampaikan ketidaksetujuan dengan nada emosional di grup agar staf senior tersebut segera menarik kembali pesannya', score: 2 },
+      { key: 'D', text: 'Menganggap opini tersebut sebatas wacana diskusi konseptual yang tidak akan memengaruhi pelaksanaan tugas dinas', score: 1 },
+      { key: 'E', text: 'Mengingatkan fungsi grup dinas, menegaskan konsensus final Pancasila, serta melaporkannya ke pengawas etika ASN', score: 5 },
     ],
   },
   {
@@ -956,17 +956,17 @@ export const tkpQuestionsPaket2: SeedQuestion[] = [
     explanation: `**Indikator: Kontribusi Aktif Penguatan Moderasi & Ketahanan Ideologi Generasi Muda (BerAKHLAK: Loyal, Kolaboratif)**
 
 **Rubrik Penilaian:**
-- **Skor 5 (A):** Merancang program kreatif literasi kebangsaan dan workshop moderasi beragama ramah pemuda, menggandeng tokoh lintas agama/budaya dan kreator konten digital lokal untuk memproduksi konten-konten toleransi yang inspiratif di media sosial.
-- **Skor 4 (C):** Mengadakan forum diskusi santai kepemudaan di balai warga untuk membedah bahaya hoaks dan radikalisme digital.
-- **Skor 3 (D):** Membagikan buku saku pedoman 4 pilar kebangsaan kepada para remaja di pemukiman sekitar.
-- **Skor 2 (B):** Melarang anak-anak muda membuka media sosial dan menyuruh mereka fokus membaca buku pelajaran sekolah saja.
-- **Skor 1 (E):** Membiarkan saja fenomena tersebut karena merasa pembinaan karakter pemuda adalah urusan orang tua masing-masing dan kementerian pemuda.`,
+- **Skor 5 (A):** Menginisiasi workshop literasi digital serta kampanye konten moderasi beragama bersama komunitas dan tokoh lintas agama secara berkelanjutan.
+- **Skor 4 (C):** Menyelenggarakan forum diskusi kepemudaan berkala di balai warga guna membedah bahaya hoaks dan narasi intoleran.
+- **Skor 3 (D):** Membagikan bahan bacaan ringkas mengenai nilai-nilai kebangsaan kepada para remaja di lingkungan tempat tinggal.
+- **Skor 2 (B):** Mengusulkan pembatasan akses konten media sosial di balai pemuda melalui pengawasan pengurus lingkungan setempat.
+- **Skor 1 (E):** Menyarankan orang tua dan pihak sekolah memperketat pengawasan penggunaan gawai pada jam belajar remaja di rumah.`,
     options: [
-      { key: 'A', text: 'Menginisiasi ruang dialog kreatif, workshop literasi digital, dan kampanye konten moderasi beragama inspiratif bersama komunitas pemuda dan tokoh lintas agama', score: 5 },
-      { key: 'B', text: 'Menuntut aparat kepolisian merazia gawai seluruh pemuda di lingkungan pemukiman guna mendeteksi konten radikal', score: 2 },
-      { key: 'C', text: 'Menyelenggarakan sarasehan kebangsaan rutin di pos pemuda untuk mengedukasi bahaya manipulasi narasi intoleran', score: 4 },
-      { key: 'D', text: 'Membagikan pamflet cetak mengenai nilai-nilai Pancasila di setiap pintu rumah warga sekitar', score: 3 },
-      { key: 'E', text: 'Bersikap apatis karena menganggap pembinaan ideologi generasi muda bukan bagian dari sasaran kinerja pegawai (SKP) jabatan Anda', score: 1 },
+      { key: 'A', text: 'Menginisiasi workshop literasi digital serta kampanye konten moderasi beragama bersama komunitas dan tokoh lintas agama', score: 5 },
+      { key: 'B', text: 'Mengusulkan pembatasan akses konten media sosial di balai pemuda melalui pengawasan pengurus lingkungan setempat', score: 2 },
+      { key: 'C', text: 'Menyelenggarakan forum diskusi kepemudaan berkala di balai warga guna membedah bahaya hoaks dan narasi intoleran', score: 4 },
+      { key: 'D', text: 'Membagikan bahan bacaan ringkas mengenai nilai-nilai kebangsaan kepada para remaja di lingkungan tempat tinggal', score: 3 },
+      { key: 'E', text: 'Menyarankan orang tua dan pihak sekolah memperketat pengawasan penggunaan gawai pada jam belajar remaja di rumah', score: 1 },
     ],
   },
 ];

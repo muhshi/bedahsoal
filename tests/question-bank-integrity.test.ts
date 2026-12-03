@@ -436,4 +436,51 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       expect(threeVarComparisonQuestions.length).toBeGreaterThanOrEqual(2);
     });
   });
+
+  describe('10. Psychometric Anti-Bias Guards (Calibrated SKD Packages)', () => {
+    it.each([
+      'skd-cpns-2026-prediksi-1',
+      'skd-cpns-2026-prediksi-2',
+      'skd-cpns-2026-hots-3',
+      'skd-cpns-hard-110',
+      'skd-cpns-akbar-paket-2',
+      'skd-cpns-mastery-110',
+    ])(
+      'ensures "%s" eliminates option-length cues in TWK and TKP',
+      async (slug) => {
+        const pkg = await prisma.package.findUnique({
+          where: { slug },
+          include: {
+            tryouts: {
+              include: {
+                questions: {
+                  orderBy: { orderNumber: 'asc' },
+                  include: { options: { orderBy: { key: 'asc' } } },
+                },
+              },
+            },
+          },
+        });
+
+        expect(pkg).not.toBeNull();
+        const qs = pkg!.tryouts[0].questions;
+
+        const twk = qs.filter((q) => q.category === 'TWK');
+        const twkLongestBest = twk.filter((q) => {
+          const best = q.options.reduce((a, b) => (b.score > a.score ? b : a));
+          const longest = q.options.reduce((a, b) => (b.text.length > a.text.length ? b : a));
+          return best.id === longest.id;
+        }).length;
+        expect(twkLongestBest).toBeLessThanOrEqual(10);
+
+        const tkp = qs.filter((q) => q.category === 'TKP');
+        const tkpLongestBest = tkp.filter((q) => {
+          const best = q.options.reduce((a, b) => (b.score > a.score ? b : a));
+          const longest = q.options.reduce((a, b) => (b.text.length > a.text.length ? b : a));
+          return best.id === longest.id;
+        }).length;
+        expect(tkpLongestBest).toBeLessThanOrEqual(14);
+      }
+    );
+  });
 });
