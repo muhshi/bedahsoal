@@ -83,12 +83,31 @@ describe('Review API: GET /api/sessions/[sessionId]/review', () => {
     expect((await res.json()).error).toBe('Akses ditolak');
   });
 
+  it('should return 403 with requiresFeedback when COMPLETED session has no feedback yet', async () => {
+    vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
+      id: 'done-no-feedback',
+      userId: 'user-1',
+      status: 'COMPLETED',
+      feedback: null,
+    } as any);
+
+    const req = new NextRequest('http://localhost:3000/api/sessions/done-no-feedback/review');
+    const res = await getReviewHandler(req, {
+      params: Promise.resolve({ sessionId: 'done-no-feedback' }),
+    });
+
+    expect(res.status).toBe(403);
+    const body = await res.json();
+    expect(body.requiresFeedback).toBe(true);
+  });
+
   it('should return full ExamReviewDTO with options, explanations, and scores when COMPLETED', async () => {
     vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
       id: 'done-session',
       userId: 'user-1',
       tryoutId: 'tryout-1',
       status: 'COMPLETED',
+      feedback: { id: 'fb-1' },
       mode: 'SIMULASI',
       startedAt: new Date('2026-11-22T08:00:00Z'),
       submittedAt: new Date('2026-11-22T08:50:00Z'),

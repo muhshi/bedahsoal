@@ -1,4 +1,5 @@
 import { auth } from '@/auth';
+import { getActiveExamTracks } from '@/lib/catalog-config';
 import { db } from '@/lib/db';
 import type { PackageData } from '@/lib/catalog';
 
@@ -12,7 +13,10 @@ export async function fetchActiveCatalogData(): Promise<{
   try {
     const [fetchedPackages, session] = await Promise.all([
       db.package.findMany({
-        where: { isActive: true },
+        where: {
+          isActive: true,
+          examType: { in: getActiveExamTracks() },
+        },
         include: {
           tryouts: {
             select: {

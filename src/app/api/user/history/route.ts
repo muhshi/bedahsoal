@@ -22,6 +22,9 @@ export async function GET() {
     const sessions = await db.examSession.findMany({
       where: { userId },
       include: {
+        feedback: {
+          select: { id: true },
+        },
         tryout: {
           select: {
             id: true,
@@ -36,30 +39,43 @@ export async function GET() {
       take: 50,
     });
 
+    const completedSessions = sessions.filter((s) => s.status === 'COMPLETED');
+    const unlockedSessions = completedSessions.filter((s) => Boolean(s.feedback));
+
     const stats = {
       total: sessions.length,
-      completed: sessions.filter((s) => s.status === 'COMPLETED').length,
-      passed: sessions.filter((s) => s.isPassed).length,
+      completed: completedSessions.length,
+      passed: unlockedSessions.filter((s) => s.isPassed).length,
       averageScore:
-        sessions.filter((s) => s.status === 'COMPLETED').length > 0
+        unlockedSessions.length > 0
           ? Math.round(
-              sessions
-                .filter((s) => s.status === 'COMPLETED')
-                .reduce((acc, curr) => acc + curr.totalScore, 0) /
-                sessions.filter((s) => s.status === 'COMPLETED').length
+              unlockedSessions.reduce((acc, curr) => acc + curr.totalScore, 0) /
+                unlockedSessions.length
             )
           : 0,
       highestScore:
-        sessions.filter((s) => s.status === 'COMPLETED').length > 0
-          ? Math.max(...sessions.filter((s) => s.status === 'COMPLETED').map((s) => s.totalScore))
+        unlockedSessions.length > 0
+          ? Math.max(...unlockedSessions.map((s) => s.totalScore))
           : 0,
     };
+
+    const sanitizedSessions = sessions.map((s) => {
+      const hasFeedback = Boolean(s.feedback);
+      const isLocked = s.status === 'COMPLETED' && !hasFeedback;
+      return {
+        ...s,
+        hasFeedback,
+        totalScore: isLocked ? null : s.totalScore,
+        subtestScores: isLocked ? null : s.subtestScores,
+        isPassed: isLocked ? false : s.isPassed,
+      };
+    });
 
     return NextResponse.json({
       success: true,
       user: authSession!.user,
       stats,
-      sessions,
+      sessions: sanitizedSessions,
     });
   } catch (err: any) {
     console.error('Failed to get user history:', err);

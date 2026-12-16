@@ -3,13 +3,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { UserNav } from '@/components/auth/UserNav';
 import { CategorizedCatalog } from '@/components/catalog/CategorizedCatalog';
+import { getActiveExamTracks } from '@/lib/catalog-config';
 import { fetchActiveCatalogData } from '@/lib/packages';
 import type { EditionFilter } from '@/lib/catalog';
 
 export const metadata: Metadata = {
   title: 'Katalog Paket Ujian - BedahSoal',
   description:
-    'Jelajahi seluruh paket tryout SKD CPNS 2026 format KepmenPANRB 674/2026, LPDP TBS, UTBK-SNBT, dan Olimpiade Sains.',
+    'Jelajahi seluruh paket tryout SKD CPNS 2026 format KepmenPANRB 674/2026, simulasi penuh 110 butir, dan drill subtes TWK, TIU, TKP.',
 };
 
 interface KatalogPageProps {
@@ -22,7 +23,7 @@ interface KatalogPageProps {
   }>;
 }
 
-const VALID_TRACKS = new Set(['ALL', 'SKD_CPNS', 'LPDP_TBS', 'UTBK_SNBT', 'MATH_OLYMPIAD']);
+const VALID_TRACKS = new Set(['ALL', ...getActiveExamTracks()]);
 const VALID_EDITIONS = new Set<EditionFilter>(['ALL', '2026', 'DRILL', 'CLASSIC']);
 
 async function KatalogContent({ searchParams }: KatalogPageProps) {

@@ -20,6 +20,7 @@ import {
   filterPackagesBySearch,
 } from '@/components/catalog/CategorizedCatalog';
 import {
+  getVisibleCategoryTabs,
   resolvePackageEdition,
   filterPackagesByEdition,
   pickFeaturedHomePackages,
@@ -152,7 +153,10 @@ describe('Categorized Catalog Grouping & Tab Logic', () => {
     expect(checkIsOwned(mockPackages[3])).toBe(false); // paid and not owned
   });
 
-  it('renders section header, mono subhead, and category tabs', () => {
+  it('renders section header, CPNS-only visible tabs, and free beta actions without prices', () => {
+    const visibleTabs = getVisibleCategoryTabs().map((t) => t.key);
+    expect(visibleTabs).toEqual(['ALL', 'SKD_CPNS']);
+
     const html = renderToStaticMarkup(
       React.createElement(CategorizedCatalog, {
         packages: mockPackages,
@@ -160,32 +164,32 @@ describe('Categorized Catalog Grouping & Tab Logic', () => {
       })
     );
 
-    // Section Header and Mono Subhead
+    // Section Header and CPNS-focused Mono Subhead
     expect(html).toContain('Katalog Paket');
-    expect(html).toContain('EMPAT MEJA UJIAN &amp; LATIHAN TERARAH');
+    expect(html).toContain('SKD CPNS 2026 &amp; LATIHAN TERARAH');
 
-    // Category Tabs
+    // Only CPNS-visible Category Tabs are rendered
     expect(html).toContain('00: SEMUA PAKET');
     expect(html).toContain('01: SKD CPNS');
-    expect(html).toContain('02: TBS LPDP');
-    expect(html).toContain('03: UTBK-SNBT');
-    expect(html).toContain('04: OLIMPIADE');
+    expect(html).not.toContain('02: TBS LPDP');
+    expect(html).not.toContain('03: UTBK-SNBT');
+    expect(html).not.toContain('04: OLIMPIADE');
 
     // Index card styling tokens
     expect(html).toContain('bg-[#fbf8f0]');
     expect(html).toContain('border-[#191713]');
     expect(html).toContain('shadow-paper');
 
-    // Stamp badges
-    expect(html).toContain('GRATIS');
-    expect(html).toContain('DIMILIKI');
-
-    // Action buttons
+    // Free Beta badge & direct action, no price labels or checkout triggers
+    expect(html).toContain('GRATIS BETA');
     expect(html).toContain('Mulai Ujian');
-    expect(html).toContain('Beli Paket');
+    expect(html).not.toContain('Biaya Akses');
+    expect(html).not.toContain('Rp ');
+    expect(html).not.toContain('Beli Paket');
+    expect(html).not.toContain('Hanya Gratis');
   });
 
-  it('renders promo stamp badge and strikethrough price when discounted and unowned', () => {
+  it('unlocks paid packages as GRATIS BETA and hides promo/price labels in free beta mode', () => {
     const html = renderToStaticMarkup(
       React.createElement(CategorizedCatalog, {
         packages: [mockPackages[1]], // pkg-skd-2 with price 29000, promoPrice 19000, unowned
@@ -193,10 +197,13 @@ describe('Categorized Catalog Grouping & Tab Logic', () => {
       })
     );
 
-    expect(html).toContain('PROMO');
-    expect(html).toContain('Rp 19.000');
-    expect(html).toContain('Rp 29.000');
-    expect(html).toContain('line-through');
+    expect(html).toContain('GRATIS BETA');
+    expect(html).toContain('Mulai Ujian');
+    expect(html).not.toContain('PROMO');
+    expect(html).not.toContain('Rp 19.000');
+    expect(html).not.toContain('Rp 29.000');
+    expect(html).not.toContain('Biaya Akses');
+    expect(html).not.toContain('Beli Paket');
   });
 
   it('renders empty state when no packages exist in catalog', () => {
@@ -219,13 +226,13 @@ describe('Categorized Catalog Grouping & Tab Logic', () => {
       })
     );
 
-    expect(html).toContain('Cari paket, topik, atau jenis ujian');
+    expect(html).toContain('Cari paket SKD CPNS');
     expect(html).toContain('Menampilkan');
     expect(html).toContain('dari');
     expect(html).toContain('paket');
   });
 
-  it('supports edition badges, sub-filters, and compact ledger table mode', () => {
+  it('supports edition badges, sub-filters, and compact ledger table mode without Biaya column', () => {
     const html = renderToStaticMarkup(
       React.createElement(CategorizedCatalog, {
         packages: mockPackages,
@@ -237,6 +244,9 @@ describe('Categorized Catalog Grouping & Tab Logic', () => {
     expect(html).toContain('Format 2026');
     expect(html).toContain('Indeks Ringkas');
     expect(html).toContain('<table');
+    expect(html).not.toContain('>Biaya<');
+    expect(html).not.toContain('Hanya Gratis');
+    expect(html).not.toContain('Rp ');
   });
 });
 

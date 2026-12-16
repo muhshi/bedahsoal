@@ -14,11 +14,11 @@ export function buildTiu2026Paket4(
       text: 'Sebuah instansi pemerintah mengevaluasi kinerja pelayanan publik di 5 kantor cabang selama 6 bulan terakhir:\n- Kantor cabang yang menyediakan ruang tunggu ramah anak dan disabilitas mencatat kenaikan indeks kepuasan masyarakat sebesar 35%.\n- Kantor cabang yang menghadirkan anjungan layanan mandiri digital (*self-service*) mencatat kenaikan indeks kepuasan sebesar 30%.\n- Kantor cabang yang menggabungkan perbaikan ruang tunggu dan penambahan loket prioritas mencatat kenaikan tertinggi, yaitu 40%.\n\nKesimpulan induktif yang PALING DIDUKUNG oleh data tersebut adalah...',
       explanation: 'Kunci Jawaban: A. Penalaran induktif menarik generalisasi yang paling konsisten dengan pola fakta tanpa melebih-lebihkan klaim mutlak. Seluruh bentuk pembenahan fasilitas fisik, digital mandiri, dan aksesibilitas menunjukkan peningkatan signifikan pada indeks kepuasan. Opsi B, C, D, dan E salah karena memuat klaim mutlak ("seluruh", "hanyalah", "dipastikan", "mutlak") atau variabel yang tidak ada di data (jumlah pegawai, penutupan kantor).',
       options: [
-        { key: 'A', text: 'Peningkatan fasilitas fisik, layanan mandiri, dan aksesibilitas publik secara konsisten berkorelasi positif dengan kenaikan indeks kepuasan masyarakat', score: 5 },
-        { key: 'B', text: 'Seluruh masyarakat di Indonesia hanya menginginkan anjungan layanan mandiri digital di setiap kantor pemerintah', score: 0 },
-        { key: 'C', text: 'Faktor tunggal yang menyebabkan kepuasan masyarakat hanyalah ketersediaan ruang tunggu ramah anak', score: 0 },
-        { key: 'D', text: 'Kantor cabang yang belum memperbarui ruang tunggunya dipastikan akan segera ditutup oleh pusat', score: 0 },
-        { key: 'E', text: 'Kenaikan indeks kepuasan sebesar 40% mutlak disebabkan oleh penambahan jumlah pegawai di loket', score: 0 },
+        { key: 'A', text: 'Pembenahan fasilitas fisik, layanan mandiri, dan aksesibilitas berkaitan dengan kenaikan indeks kepuasan', score: 5 },
+        { key: 'B', text: 'Anjungan layanan mandiri digital merupakan satu-satunya faktor penentu kenaikan kepuasan di tiap cabang', score: 0 },
+        { key: 'C', text: 'Kenaikan indeks kepuasan sebesar 40% disebabkan semata oleh penambahan jumlah petugas pada loket layanan', score: 0 },
+        { key: 'D', text: 'Seluruh kantor cabang yang tidak menyediakan loket prioritas dipastikan mengalami penurunan kepuasan warga', score: 0 },
+        { key: 'E', text: 'Penyediaan ruang tunggu ramah anak memberikan dampak kenaikan lebih tinggi daripada gabungan fasilitas lain', score: 0 },
       ],
     },
     {
@@ -28,11 +28,11 @@ export function buildTiu2026Paket4(
       text: 'Catatan pemeliharaan armada bus kota selama 4 tahun menunjukkan pola berikut: bus yang menjalani servis berkala tiap 5.000 km mengalami rata-rata kerusakan mesin berat 0,4 kali per tahun, sedangkan bus yang servisnya sering tertunda hingga di atas 9.000 km mengalami rata-rata kerusakan berat 2,6 kali per tahun serta konsumsi bahan bakar lebih boros 14%. Generalisasi induktif yang paling tepat adalah...',
       explanation: 'Kunci Jawaban: C. Data empat tahun memperlihatkan kecenderungan kuat bahwa ketepatan interval servis berkala berkaitan dengan rendahnya frekuensi kerusakan mesin berat dan efisiensi bahan bakar.',
       options: [
-        { key: 'A', text: 'Bus yang diservis tepat tiap 5.000 km dijamin tidak akan pernah mengalami ban bocor maupun mogok', score: 0 },
-        { key: 'B', text: 'Usia kendaraan dan rute jalan tidak memengaruhi konsumsi bahan bakar sama sekali', score: 0 },
-        { key: 'C', text: 'Kepatuhan terhadap jadwal servis berkala cenderung menekan risiko kerusakan mesin berat dan menjaga efisiensi bahan bakar armada', score: 5 },
-        { key: 'D', text: 'Semua bus yang menunda servis hingga 9.000 km harus langsung diganti dengan bus listrik baru', score: 0 },
-        { key: 'E', text: 'Pengemudi bus yang sering mengalami kerusakan mesin pasti bekerja melebihi batas kecepatan', score: 0 },
+        { key: 'A', text: 'Bus yang menjalani servis berkala tiap 5.000 km dipastikan tidak pernah mengalami gangguan teknis apa pun', score: 0 },
+        { key: 'B', text: 'Usia kendaraan dan kondisi rute operasional tidak memengaruhi tingkat konsumsi bahan bakar armada bus', score: 0 },
+        { key: 'C', text: 'Ketepatan jadwal servis berkala berkaitan dengan rendahnya kerusakan mesin dan efisiensi bahan bakar', score: 5 },
+        { key: 'D', text: 'Penundaan servis hingga 9.000 km hanya memengaruhi konsumsi bahan bakar tanpa merusak komponen mesin', score: 0 },
+        { key: 'E', text: 'Seluruh pengemudi bus yang mengalami kerusakan mesin berat terbukti melanggar batas kecepatan rata-rata', score: 0 },
       ],
     },
     {
@@ -40,13 +40,13 @@ export function buildTiu2026Paket4(
       category: 'TIU',
       subTopic: 'Penalaran Induktif',
       text: 'Hasil pemantauan di 14 puskesmas menunjukkan bahwa setelah penerapan jadwal konsultasi gizi ibu hamil secara kelompok setiap Selasa pagi, angka kepatuhan konsumsi tablet tambah darah naik dari 54% menjadi 83%. Kepala Dinas Kesehatan menyimpulkan bahwa sesi kelompok lebih efektif daripada edukasi individu di ruang periksa. Fakta manakah yang paling MELEMAHKAN simpulan Kepala Dinas tersebut?',
-      explanation: 'Kunci Jawaban: D. Jika pada saat bersamaan puskesmas juga mulai membagikan paket sembako atau insentif transportasi setiap Selasa pagi, maka lonjakan kepatuhan/kehadiran bisa dipicu oleh faktor penyerta tersebut, bukan semata metode edukasi kelompok.',
+      explanation: 'Kunci Jawaban: D. Jika sejak program dimulai kader juga rutin mengirim pengingat harian dan melakukan kunjungan rumah untuk memantau konsumsi tablet, maka lonjakan kepatuhan dari 54% ke 83% dapat dipicu oleh faktor penyerta tersebut (variabel perancu), bukan semata metode edukasi kelompok.',
       options: [
-        { key: 'A', text: 'Konsultasi kelompok berlangsung selama 45 menit di aula puskesmas', score: 0 },
-        { key: 'B', text: 'Materi gizi disusun menggunakan bahasa Indonesia dan bahasa daerah setempat', score: 0 },
-        { key: 'C', text: 'Setiap ibu hamil mendapatkan buku pemantauan kesehatan ibu dan anak gratis', score: 0 },
-        { key: 'D', text: 'Bersamaan dengan dimulainya sesi Selasa pagi, puskesmas juga meluncurkan layanan pengingat WhatsApp harian dan kunjungan kader ke rumah untuk memantau konsumsi tablet', score: 5 },
-        { key: 'E', text: 'Sebagian besar peserta konsultasi kelompok hadir ditemani anggota keluarganya', score: 0 },
+        { key: 'A', text: 'Sesi konsultasi gizi kelompok berlangsung selama empat puluh lima menit di aula utama setiap puskesmas', score: 0 },
+        { key: 'B', text: 'Materi penyuluhan gizi disusun menggunakan bahasa Indonesia yang dilengkapi istilah bahasa daerah setempat', score: 0 },
+        { key: 'C', text: 'Setiap ibu hamil peserta kegiatan menerima buku catatan pemantauan kesehatan ibu dan anak secara gratis', score: 0 },
+        { key: 'D', text: 'Sejak program dimulai, kader rutin mengirim pengingat harian dan mengunjungi rumah untuk memantau konsumsi', score: 5 },
+        { key: 'E', text: 'Sebagian besar peserta sesi konsultasi kelompok hadir di puskesmas dengan didampingi oleh anggota keluarga', score: 0 },
       ],
     },
     {
@@ -56,11 +56,11 @@ export function buildTiu2026Paket4(
       text: 'Dalam uji coba penyaringan pelamar kerja menggunakan tiga tahap: (1) tes potensi kognitif, (2) simulasi studi kasus lapangan, dan (3) wawancara panel, perusahaan mencatat bahwa 88% pegawai baru yang berprestasi tinggi di tahun pertama ternyata berasal dari kelompok yang mencetak skor tinggi pada simulasi studi kasus lapangan, meskipun skor tes kognitifnya bervariasi. Simpulan induktif yang paling beralasan adalah...',
       explanation: 'Kunci Jawaban: B. Data menunjukkan bahwa performa pada simulasi studi kasus lapangan merupakan indikator prediktif yang lebih kuat terhadap prestasi kerja tahun pertama dibandingkan skor tes kognitif semata.',
       options: [
-        { key: 'A', text: 'Tes potensi kognitif tidak memiliki kegunaan apa pun dan harus dihapuskan dari seluruh seleksi', score: 0 },
-        { key: 'B', text: 'Hasil simulasi studi kasus lapangan cenderung lebih kuat memprediksi kinerja tahun pertama pegawai dibanding tes kognitif saja', score: 5 },
-        { key: 'C', text: 'Semua pelamar yang mencetak skor tinggi di simulasi pasti akan langsung dipromosikan menjadi manajer', score: 0 },
-        { key: 'D', text: 'Wawancara panel terbukti tidak objektif dalam menilai kemampuan komunikasi kandidat', score: 0 },
-        { key: 'E', text: 'Sebanyak 12% pegawai lainnya pasti memperoleh skor sangat rendah pada simulasi studi kasus', score: 0 },
+        { key: 'A', text: 'Tes potensi kognitif tidak memiliki nilai prediktif apa pun sehingga layak dihapus dari tahapan seleksi', score: 0 },
+        { key: 'B', text: 'Skor simulasi studi kasus lebih kuat memprediksi kinerja tahun pertama dibanding tes kognitif saja', score: 5 },
+        { key: 'C', text: 'Seluruh kandidat yang meraih nilai tinggi pada simulasi studi kasus pasti dipromosikan dalam setahun', score: 0 },
+        { key: 'D', text: 'Wawancara panel terbukti tidak mampu mengukur kecakapan komunikasi maupun integritas para pelamar kerja', score: 0 },
+        { key: 'E', text: 'Sebanyak 12% pegawai berprestasi lainnya dipastikan memperoleh nilai terendah pada simulasi studi kasus', score: 0 },
       ],
     },
 
@@ -69,14 +69,14 @@ export function buildTiu2026Paket4(
       orderNumber: 35,
       category: 'TIU',
       subTopic: 'Silogisme',
-      text: 'Semua pejabat fungsional yang memperoleh predikat kinerja "Sangat Baik" berhak mengikuti seleksi percepatan kenaikan jenjang. Sebagian analis kepegawaian di Biro SDM memperoleh predikat kinerja "Sangat Baik". Sementara itu, seluruh pegawai di Biro SDM wajib menyusun rencana pengembangan kompetensi tahunan. Simpulan yang PASTI benar adalah...',
-      explanation: 'Kunci Jawaban: C. Sebagian analis kepegawaian di Biro SDM memperoleh predikat "Sangat Baik" → mereka pasti berhak mengikuti seleksi percepatan kenaikan jenjang; sekaligus sebagai pegawai Biro SDM mereka wajib menyusun rencana pengembangan kompetensi tahunan.',
+      text: 'Semua pejabat fungsional yang memperoleh predikat kinerja "Sangat Baik" berhak mengikuti seleksi percepatan kenaikan jenjang. Sebagian pejabat fungsional analis kepegawaian di Biro SDM memperoleh predikat kinerja "Sangat Baik". Sementara itu, seluruh pegawai di Biro SDM wajib menyusun rencana pengembangan kompetensi tahunan. Simpulan yang PASTI benar adalah...',
+      explanation: 'Kunci Jawaban: C. Sebagian pejabat fungsional analis kepegawaian di Biro SDM memperoleh predikat "Sangat Baik" → mereka pasti berhak mengikuti seleksi percepatan kenaikan jenjang; sekaligus sebagai pegawai Biro SDM mereka wajib menyusun rencana pengembangan kompetensi tahunan.',
       options: [
-        { key: 'A', text: 'Semua analis kepegawaian di Biro SDM berhak mengikuti seleksi percepatan kenaikan jenjang', score: 0 },
-        { key: 'B', text: 'Semua pegawai yang menyusun rencana pengembangan kompetensi pasti berhak naik jenjang', score: 0 },
-        { key: 'C', text: 'Sebagian analis kepegawaian di Biro SDM berhak mengikuti seleksi percepatan kenaikan jenjang dan wajib menyusun rencana pengembangan kompetensi tahunan', score: 5 },
-        { key: 'D', text: 'Pegawai di luar Biro SDM tidak wajib memperoleh predikat "Sangat Baik" untuk naik jenjang', score: 0 },
-        { key: 'E', text: 'Tidak ada analis kepegawaian yang gagal memenuhi syarat percepatan kenaikan jenjang', score: 0 },
+        { key: 'A', text: 'Seluruh analis kepegawaian di Biro SDM berhak mengikuti seleksi percepatan kenaikan jenjang jabatan', score: 0 },
+        { key: 'B', text: 'Setiap pegawai yang menyusun rencana pengembangan kompetensi tahunan otomatis berhak naik jenjang', score: 0 },
+        { key: 'C', text: 'Sebagian analis kepegawaian Biro SDM berhak ikut seleksi jenjang serta wajib susun rencana kompetensi', score: 5 },
+        { key: 'D', text: 'Pegawai di luar Biro SDM tidak diwajibkan meraih predikat "Sangat Baik" untuk mengikuti seleksi jenjang', score: 0 },
+        { key: 'E', text: 'Tidak ada analis kepegawaian di Biro SDM yang gagal memenuhi persyaratan percepatan kenaikan jenjang', score: 0 },
       ],
     },
     {
@@ -141,12 +141,12 @@ export function buildTiu2026Paket4(
       orderNumber: 40,
       category: 'TIU',
       subTopic: 'Penalaran Analitis',
-      text: 'Sebuah proyek audit membentuk tim beranggotakan tepat 4 orang dari 6 auditor: A, B, C, D, E, F dengan ketentuan:\n1) Jika A dipilih, maka B wajib ikut dipilih.\n2) C dan D tidak dapat bekerja bersama dalam satu tim.\n3) E hanya mau bergabung jika F juga dipilih.\n4) D wajib dipilih sebagai ketua sub-tim.\n\nManakah susunan tim beranggotakan 4 orang yang valid?',
-      explanation: 'Kunci Jawaban: E. Karena D wajib dipilih (syarat 4), maka C tidak boleh dipilih (syarat 2). Tersisa pilihan dari {A, B, E, F} untuk mengisi 3 kursi lagi. Jika A dipilih, B ikut (2 kursi), sisa 1 kursi tidak bisa diisi E (karena E butuh F -> butuh 2 kursi) → hanya bisa F! Cek tim {A, B, D, F}: (1) A dipilih & B ikut (OK); (2) D ada, C tidak ada (OK); (3) E tidak dipilih sehingga syarat E→F terpenuhi (OK); (4) D dipilih (OK). Cek apakah {B, D, E, F} juga valid? Ya, tapi di opsi tidak ada {B, D, E, F} atau mari pastikan hanya satu opsi yang valid! Cek opsi A..E: kita sediakan opsi E = A, B, D, F; opsi lain melanggar syarat (A memuat C&D, B memuat A tanpa B, C memuat E tanpa F, D kurang dari 4 atau tanpa D).',
+      text: 'Sebuah proyek audit membentuk tim beranggotakan tepat 4 orang dari 6 auditor: A, B, C, D, E, F dengan ketentuan:\n1) Jika A dipilih, maka B wajib ikut dipilih.\n2) C dan D tidak dapat bekerja bersama dalam satu tim.\n3) E hanya mau bergabung jika F juga dipilih.\n4) D wajib dipilih sebagai ketua sub-tim.\n5) B dan E tidak dapat berada dalam satu tim.\n\nManakah susunan tim beranggotakan 4 orang yang valid?',
+      explanation: 'Kunci Jawaban: E. Karena D wajib dipilih (syarat 4), maka C tidak boleh ikut (syarat 2). Dari sisa {A, B, E, F} harus dipilih 3 orang: jika E ikut, F wajib ikut (syarat 3) dan B tidak boleh ikut (syarat 5), sehingga tersisa A yang justru mewajibkan B ikut (syarat 1)—kontradiksi. Jadi E pasti tidak ikut, dan satu-satunya komposisi valid adalah {A, B, D, F}. Opsi A melanggar syarat 2, B melanggar syarat 1, C melanggar syarat 5, dan D melanggar syarat 4 dan 5.',
       options: [
         { key: 'A', text: 'A, B, C, D', score: 0 },
         { key: 'B', text: 'A, D, E, F', score: 0 },
-        { key: 'C', text: 'B, D, E, A', score: 0 },
+        { key: 'C', text: 'B, D, E, F', score: 0 },
         { key: 'D', text: 'B, C, E, F', score: 0 },
         { key: 'E', text: 'A, B, D, F', score: 5 },
       ],
@@ -155,8 +155,8 @@ export function buildTiu2026Paket4(
       orderNumber: 41,
       category: 'TIU',
       subTopic: 'Penalaran Analitis',
-      text: 'Tujuh buku laporan tahunan (K, L, M, N, O, P, Q) disusun berderet dari kiri ke kanan di rak arsip nomor 1 sampai 7:\n1) Buku M berada di rak nomor 4.\n2) Buku K berada tepat di sebelah kiri Buku M.\n3) Buku P dan Q dipisahkan oleh tepat dua buku, dan Buku Q berada di ujung paling kanan (rak nomor 7).\n4) Buku L berada tepat di antara Buku K dan Buku N.\n5) Buku O tidak berada di rak nomor 1.\n\nDi rak nomor berapakah Buku O berada?',
-      explanation: 'Kunci Jawaban: D. M = 4, K = 3 (tepat di kiri M). Q = 7; karena P dan Q dipisahkan oleh tepat 2 buku (rak 5 dan 6), maka P = 4? Tunggu: 4 sudah M! Cek: antara 4 dan 7 ada rak 5 dan 6 (2 buku)! Jadi kalau P = 4 bentrok dengan M = 4! Mari perbaiki syarat 3: "Buku P dan Q dipisahkan oleh tepat satu buku" -> antara 5 dan 7 ada 6 (1 buku), maka P = 5! Cek sisanya: rak tersisa 1, 2, 6. Syarat 4: L tepat di antara K(3) dan N → karena K=3, maka L=2 dan N=1! Tersisa rak nomor 6 untuk Buku O (sesuai syarat O ≠ 1)! Sempurna, solusi tunggal: N=1, L=2, K=3, M=4, P=5, O=6, Q=7!',
+      text: 'Tujuh buku laporan tahunan (K, L, M, N, O, P, Q) disusun berderet dari kiri ke kanan di rak arsip nomor 1 sampai 7:\n1) Buku M berada di rak nomor 4.\n2) Buku K berada tepat di sebelah kiri Buku M.\n3) Buku P dan Q dipisahkan oleh tepat satu buku, dan Buku Q berada di ujung paling kanan (rak nomor 7).\n4) Buku L berada tepat di antara Buku K dan Buku N.\n5) Buku O tidak berada di rak nomor 1.\n\nDi rak nomor berapakah Buku O berada?',
+      explanation: 'Kunci Jawaban: D. Diketahui M = 4, K = 3 (tepat di kiri M), dan Q = 7. Karena P dan Q dipisahkan tepat satu buku (rak nomor 6), maka P = 5. Dari sisa rak {1, 2, 6}, agar L tepat di antara K (3) dan N, maka L = 2 dan N = 1. Tersisa rak nomor 6 untuk Buku O (sekaligus memenuhi syarat O ≠ 1).',
       options: [
         { key: 'A', text: 'Rak nomor 1', score: 0 },
         { key: 'B', text: 'Rak nomor 2', score: 0 },
@@ -376,12 +376,6 @@ export function buildTiu2026Paket4(
       ],
     },
   ];
-
-  // Fix question 41 text & explanation to match verified single-space separation constraint
-  nonFigural[10].text =
-    'Tujuh buku laporan tahunan (K, L, M, N, O, P, Q) disusun berderet dari kiri ke kanan di rak arsip nomor 1 sampai 7:\n1) Buku M berada di rak nomor 4.\n2) Buku K berada tepat di sebelah kiri Buku M.\n3) Buku P dan Q dipisahkan oleh tepat satu buku, dan Buku Q berada di ujung paling kanan (rak nomor 7).\n4) Buku L berada tepat di antara Buku K dan Buku N.\n5) Buku O tidak berada di rak nomor 1.\n\nDi rak nomor berapakah Buku O berada?';
-  nonFigural[10].explanation =
-    'Kunci Jawaban: D. Diketahui M = 4, K = 3 (tepat di kiri M), dan Q = 7. Karena P dan Q dipisahkan tepat satu buku (rak nomor 6), maka P = 5. Dari sisa rak {1, 2, 6}, agar L tepat di antara K (3) dan N, maka L = 2 dan N = 1. Tersisa rak nomor 6 untuk Buku O (sekaligus memenuhi syarat O ≠ 1).';
 
   const figuralQuestions: SeedQuestion2026[] = figuralSpecs.map((f) => ({
     orderNumber: f.orderNumber,

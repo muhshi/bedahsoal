@@ -59,6 +59,17 @@ describe('HomeTrackHub', () => {
       tryouts: [{ id: 't-classic', title: 'SKD Medium', durationMinutes: 100, totalQuestions: 110 }],
     },
     {
+      id: 'skd-drill-1',
+      title: 'Simulasi Mandiri TIU 60 Soal',
+      slug: 'simulasi-tiu-60-mastery',
+      description: 'Drill TIU.',
+      examType: 'SKD_CPNS',
+      price: 0,
+      promoPrice: null,
+      isFree: true,
+      tryouts: [{ id: 't-drill', title: 'TIU 60', durationMinutes: 60, totalQuestions: 60 }],
+    },
+    {
       id: 'lpdp-1',
       title: 'TBS Beasiswa LPDP',
       slug: 'tbs-beasiswa-lpdp',
@@ -93,7 +104,7 @@ describe('HomeTrackHub', () => {
     },
   ];
 
-  it('renders the 4 track entry cards linking to /katalog?track=...', () => {
+  it('renders the 3 focused SKD CPNS edition cards and hides non-CPNS tracks', () => {
     const html = renderToStaticMarkup(
       React.createElement(HomeTrackHub, {
         packages: mockPackages,
@@ -101,10 +112,48 @@ describe('HomeTrackHub', () => {
       })
     );
 
-    expect(html).toContain('/katalog?track=SKD_CPNS');
-    expect(html).toContain('/katalog?track=LPDP_TBS');
-    expect(html).toContain('/katalog?track=UTBK_SNBT');
-    expect(html).toContain('/katalog?track=MATH_OLYMPIAD');
+    expect(html).toContain('/katalog?track=SKD_CPNS&amp;edition=2026');
+    expect(html).toContain('/katalog?track=SKD_CPNS&amp;edition=CLASSIC');
+    expect(html).toContain('/katalog?track=SKD_CPNS&amp;edition=DRILL');
+    expect(html).toContain('01 / EDISI 2026');
+    expect(html).toContain('02 / SIMULASI PENUH');
+    expect(html).toContain('03 / DRILL SUBTES');
+    expect(html).toContain('Format 2026 KepmenPANRB');
+    expect(html).toContain('Arsip Simulasi 110 Butir');
+    expect(html).toContain('Latihan Intensif Subtes');
+    expect(html).toContain('3 Paket');
+    expect(html).toContain('330 Butir');
+
+    expect(html).not.toContain('/katalog?track=LPDP_TBS');
+    expect(html).not.toContain('/katalog?track=UTBK_SNBT');
+    expect(html).not.toContain('/katalog?track=MATH_OLYMPIAD');
+  });
+
+  it('hides price labels and renders GRATIS BETA with Mulai Ujian in free beta mode', () => {
+    const paidCpnsPackage: PackageData = {
+      id: 'skd-paid-1',
+      title: 'SKD CPNS 2026 Format Terbaru — Paket 4',
+      slug: 'skd-cpns-2026-kemenpan-4',
+      description: 'Paket berbayar saat normal, gratis saat beta.',
+      examType: 'SKD_CPNS',
+      price: 39000,
+      promoPrice: 29000,
+      isFree: false,
+      tryouts: [{ id: 't-26-4', title: 'SKD 2026 P4', durationMinutes: 100, totalQuestions: 110 }],
+    };
+
+    const html = renderToStaticMarkup(
+      React.createElement(HomeTrackHub, {
+        packages: [paidCpnsPackage],
+        userPackageIds: [],
+      })
+    );
+
+    expect(html).toContain('GRATIS BETA');
+    expect(html).toContain('Mulai Ujian');
+    expect(html).not.toContain('Biaya Akses');
+    expect(html).not.toContain('Rp ');
+    expect(html).not.toContain('Beli Paket');
   });
 
   it('shows only up to 3 featured packages on the homepage and omits classic clutter', () => {

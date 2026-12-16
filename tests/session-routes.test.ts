@@ -185,6 +185,7 @@ describe('Sessions API Routes', () => {
         userId: 'user-1',
         tryoutId: 'tryout-skd',
         status: 'IN_PROGRESS',
+        feedback: { id: 'fb-1' },
         startedAt: new Date('2026-11-22T08:00:00Z'),
         deadline: new Date(Date.now() + 60 * 60 * 1000),
         tryout: {
@@ -258,6 +259,7 @@ describe('Sessions API Routes', () => {
         userId: 'user-1',
         tryoutId: 'tryout-olympiad',
         status: 'IN_PROGRESS',
+        feedback: { id: 'fb-2' },
         startedAt: new Date('2026-11-22T08:00:00Z'),
         deadline: new Date(Date.now() + 60 * 60 * 1000),
         tryout: {

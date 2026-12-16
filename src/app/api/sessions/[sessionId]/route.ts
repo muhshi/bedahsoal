@@ -61,6 +61,9 @@ export async function GET(
             answeredAt: true,
           },
         },
+        feedback: {
+          select: { id: true },
+        },
       },
     });
 
@@ -91,14 +94,20 @@ export async function GET(
 
     // Check if session has already been completed
     if (session.status === 'COMPLETED') {
+      const hasFeedback = Boolean(session.feedback);
       return NextResponse.json(
         {
           error: 'Sesi ujian ini telah selesai dikerjakan',
           status: session.status,
           isCompleted: true,
-          totalScore: session.totalScore,
-          subtestScores: session.subtestScores,
-          isPassed: session.isPassed,
+          requiresFeedback: !hasFeedback,
+          ...(hasFeedback
+            ? {
+                totalScore: session.totalScore,
+                subtestScores: session.subtestScores,
+                isPassed: session.isPassed,
+              }
+            : {}),
           tryoutId: session.tryoutId,
           title: session.tryout?.title,
         },

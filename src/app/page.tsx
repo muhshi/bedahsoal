@@ -4,17 +4,28 @@ import { StartExamButton } from "@/components/exam/StartExamButton";
 import { UserNav } from "@/components/auth/UserNav";
 import { HomeTrackHub } from "@/components/catalog/HomeTrackHub";
 import { InteractiveDocketCard } from "@/components/home/InteractiveDocketCard";
+import { FOCUS_CPNS_ONLY, FREE_BETA_MODE } from "@/lib/catalog-config";
 import { fetchActiveCatalogData } from "@/lib/packages";
 
-const TICKER_ITEMS = [
-  "SKD CPNS 2026 — 110 butir (KepmenPANRB 674)",
-  "LPDP TBS — 40 butir",
-  "UTBK-SNBT — 45 butir",
-  "OSN Matematika — 25 butir",
-  "Timer server terauthorisasi",
-  "Pembahasan analitis per langkah",
-  "Zero answer leakage",
-];
+const TICKER_ITEMS = FOCUS_CPNS_ONLY
+  ? [
+      "SKD CPNS 2026 — 110 butir (KepmenPANRB 674)",
+      "TWK 30 · TIU 35 · TKP 45",
+      "Passing grade resmi BKN & tie-breaker",
+      "Drill Subtes TIU / TWK / TKP",
+      "Timer server terauthorisasi",
+      "Pembahasan analitis per langkah",
+      "Zero answer leakage",
+    ]
+  : [
+      "SKD CPNS 2026 — 110 butir (KepmenPANRB 674)",
+      "LPDP TBS — 40 butir",
+      "UTBK-SNBT — 45 butir",
+      "OSN Matematika — 25 butir",
+      "Timer server terauthorisasi",
+      "Pembahasan analitis per langkah",
+      "Zero answer leakage",
+    ];
 
 async function PackageList() {
   const { packages, userPackageIds } = await fetchActiveCatalogData();
@@ -63,7 +74,11 @@ export default function HomePage() {
               {/* Eyebrow Kicker */}
               <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-[#4b463d]">
                 <span className="w-2 h-2 bg-[#c4402a] flex-none" />
-                <span>Simulasi CBT · SKD / LPDP / UTBK / OSN</span>
+                <span>
+                  {FOCUS_CPNS_ONLY
+                    ? "Simulasi CBT · SKD CPNS 2026"
+                    : "Simulasi CBT · SKD / LPDP / UTBK / OSN"}
+                </span>
               </div>
 
               {/* Fraunces Headline */}
@@ -247,11 +262,17 @@ export default function HomePage() {
                 Pilihan Meja &amp; Latihan Terarah
               </h2>
               <p className="text-sm text-[#4b463d] mt-1.5 max-w-xl font-sans">
-                Pilih jalur ujian target Anda: SKD CPNS, Beasiswa LPDP, UTBK-SNBT, atau Olimpiade Sains.
+                {FOCUS_CPNS_ONLY
+                  ? "Pilih paket simulasi SKD CPNS 2026 (TWK, TIU, TKP) dan drill subtes sesuai standar KepmenPANRB."
+                  : "Pilih jalur ujian target Anda: SKD CPNS, Beasiswa LPDP, UTBK-SNBT, atau Olimpiade Sains."}
               </p>
             </div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#eae3d2] border border-[#b9ac91] font-mono text-[10px] font-semibold uppercase tracking-wider text-[#191713] self-start md:self-auto shadow-[2px_2px_0px_#ded4bf]">
-              <span>Masa Akses Selamanya per Paket</span>
+              <span>
+                {FREE_BETA_MODE
+                  ? "Akses Terbuka Selama Beta · Gratis"
+                  : "Masa Akses Selamanya per Paket"}
+              </span>
             </div>
           </div>
 
@@ -271,8 +292,8 @@ export default function HomePage() {
             Siap Menguji Kemampuanmu Hari Ini?
           </h2>
           <p className="text-[#ded4bf] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed font-sans">
-            Coba simulasi mandiri butir soal TIU sekarang juga langsung di browser. Rasakan navigasi instan
-            dan timer real-time tanpa biaya.
+            Coba simulasi penuh SKD CPNS 2026 (110 butir TWK, TIU, TKP) sekarang juga langsung di browser.
+            Rasakan navigasi instan dan timer server real-time tanpa biaya.
           </p>
           <div className="pt-2">
             <StartExamButton

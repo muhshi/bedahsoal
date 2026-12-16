@@ -13,6 +13,12 @@ vi.mock('@/lib/db', () => ({
     tryout: {
       findUnique: vi.fn(),
     },
+    package: {
+      findUnique: vi.fn(),
+    },
+    userPackage: {
+      findUnique: vi.fn(),
+    },
     examSession: {
       create: vi.fn(),
       count: vi.fn(),
@@ -140,5 +146,84 @@ describe('Session Lifecycle: POST /api/sessions/start', () => {
     const createArgs = vi.mocked(db.examSession.create).mock.calls[0][0] as any;
     expect(createArgs.data.attemptNumber).toBe(2);
     expect(createArgs.data.rankEligible).toBe(false);
+  });
+
+  it('allows starting a paid SKD tryout without purchase when FREE_BETA_MODE is active', async () => {
+    vi.mocked(db.tryout.findUnique).mockResolvedValueOnce({
+      id: 'tryout-skd-paid',
+      packageId: 'pkg-skd-paid',
+      examType: 'SKD_CPNS',
+      title: 'Simulasi SKD Berbayar',
+      durationMinutes: 100,
+      totalQuestions: 110,
+      isActive: true,
+    } as any);
+    vi.mocked(db.package.findUnique).mockResolvedValueOnce({
+      id: 'pkg-skd-paid',
+      isFree: false,
+      price: 29000,
+      isActive: true,
+    } as any);
+    vi.mocked(db.examSession.create).mockResolvedValueOnce({
+      id: 'session-free-beta',
+      tryoutId: 'tryout-skd-paid',
+      userId: 'user-1',
+      status: 'IN_PROGRESS',
+    } as any);
+
+    const req = new NextRequest('http://localhost:3000/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ tryoutId: 'tryout-skd-paid' }),
+    });
+
+    const res = await startSessionHandler(req);
+    expect(res.status).toBe(201);
+    expect(db.userPackage.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('returns 403 when package is inactive even under FREE_BETA_MODE', async () => {
+    vi.mocked(db.tryout.findUnique).mockResolvedValueOnce({
+      id: 'tryout-skd-inactive-pkg',
+      packageId: 'pkg-inactive',
+      examType: 'SKD_CPNS',
+      title: 'Simulasi Nonaktif',
+      durationMinutes: 100,
+      totalQuestions: 110,
+      isActive: true,
+    } as any);
+    vi.mocked(db.package.findUnique).mockResolvedValueOnce({
+      id: 'pkg-inactive',
+      isFree: false,
+      price: 29000,
+      isActive: false,
+    } as any);
+
+    const req = new NextRequest('http://localhost:3000/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ tryoutId: 'tryout-skd-inactive-pkg' }),
+    });
+
+    const res = await startSessionHandler(req);
+    expect(res.status).toBe(403);
+  });
+
+  it('returns 403 when starting a hidden non-CPNS track under FOCUS_CPNS_ONLY', async () => {
+    vi.mocked(db.tryout.findUnique).mockResolvedValueOnce({
+      id: 'tryout-tbs-lpdp',
+      examType: 'LPDP_TBS',
+      title: 'TBS LPDP',
+      durationMinutes: 60,
+      totalQuestions: 40,
+      isActive: true,
+    } as any);
+
+    const req = new NextRequest('http://localhost:3000/api/sessions/start', {
+      method: 'POST',
+      body: JSON.stringify({ tryoutId: 'tryout-tbs-lpdp' }),
+    });
+
+    const res = await startSessionHandler(req);
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toContain('SKD CPNS');
   });
 });

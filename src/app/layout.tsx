@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BedahSoal - Platform CBT Simulasi SKD CPNS, LPDP, Olimpiade & UTBK",
+  title: "BedahSoal - Platform CBT Simulasi SKD CPNS 2026",
   description:
     "Platform latihan soal & simulasi ujian CBT akurat, responsif tanpa reload, zero-leakage, dan offline-resilient dengan analisis kelemahan materi.",
 };

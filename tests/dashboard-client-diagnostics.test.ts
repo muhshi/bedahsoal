@@ -76,4 +76,19 @@ describe('DashboardClient diagnostics data contract & UI specifications', () => 
     expect(clientCode).not.toContain('dark:');
     expect(clientCode).not.toMatch(/rounded-(xl|2xl|3xl)/);
   });
+
+  it('enforces feedback gate UI, real rhythmDays heatmap, and SKD CPNS 2026 copy', () => {
+    const clientCode = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/dashboard/DashboardClient.tsx'),
+      'utf-8'
+    );
+
+    expect(clientCode).toContain('BUTUH FEEDBACK');
+    expect(clientCode).toContain('Terkunci');
+    expect(clientCode).toContain('Isi Feedback');
+    expect(clientCode).toContain('rhythmDays');
+    expect(clientCode).not.toContain('Rata-rata 1 sesi');
+    expect(clientCode).toContain('SKD CPNS 2026');
+    expect(clientCode).not.toContain('TBS LPDP');
+  });
 });

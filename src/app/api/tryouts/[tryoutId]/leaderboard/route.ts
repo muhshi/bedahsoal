@@ -33,7 +33,7 @@ export async function GET(
       return NextResponse.json({ error: 'Paket tryout tidak ditemukan' }, { status: 404 });
     }
 
-    // Ambil seluruh sesi ujian attempt 1 simulasi yang berhak masuk ranking
+    // Ambil seluruh sesi ujian attempt 1 simulasi yang berhak masuk ranking dan sudah mengisi feedback
     const completedSessions = await db.examSession.findMany({
       where: {
         tryoutId,
@@ -41,6 +41,7 @@ export async function GET(
         status: 'COMPLETED',
         attemptNumber: 1,
         rankEligible: true,
+        feedback: { isNot: null },
       },
       select: {
         id: true,

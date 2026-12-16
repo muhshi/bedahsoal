@@ -15,10 +15,16 @@ import { StartExamButton } from '@/components/exam/StartExamButton';
 import { CheckoutModal } from '@/components/payment/CheckoutModal';
 import { StampBadge } from '@/components/ui/StampBadge';
 import {
+  FOCUS_CPNS_ONLY,
+  FREE_BETA_MODE,
+  isTrackVisible,
+} from '@/lib/catalog-config';
+import {
   PackageData,
   CategoryTabMeta,
   CATEGORY_TABS,
   CATEGORIES,
+  getVisibleCategoryTabs,
   getCategoryMeta,
   EditionFilter,
   resolvePackageEdition,
@@ -67,9 +73,11 @@ export function CategorizedCatalog({
   initialFreeOnly = false,
   syncUrl = false,
 }: CategorizedCatalogProps) {
-  const [activeTab, setActiveTab] = useState<string>(initialTrack || 'ALL');
+  const safeInitialTrack =
+    initialTrack === 'ALL' || isTrackVisible(initialTrack) ? initialTrack : 'SKD_CPNS';
+  const [activeTab, setActiveTab] = useState<string>(safeInitialTrack || 'ALL');
   const [editionFilter, setEditionFilter] = useState<EditionFilter>(initialEdition || 'ALL');
-  const [freeOnly, setFreeOnly] = useState<boolean>(initialFreeOnly);
+  const [freeOnly, setFreeOnly] = useState<boolean>(FREE_BETA_MODE ? false : initialFreeOnly);
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery || '');
   const [viewMode, setViewMode] = useState<'cards' | 'ledger'>(initialView);
   const [selectedPackage, setSelectedPackage] = useState<PackageData | null>(null);
@@ -87,7 +95,7 @@ export function CategorizedCatalog({
     const params = new URLSearchParams();
     if (activeTab && activeTab !== 'ALL') params.set('track', activeTab);
     if (editionFilter !== 'ALL') params.set('edition', editionFilter);
-    if (freeOnly) params.set('free', '1');
+    if (!FREE_BETA_MODE && freeOnly) params.set('free', '1');
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (viewMode !== 'cards') params.set('view', viewMode);
     const qs = params.toString();
@@ -96,6 +104,7 @@ export function CategorizedCatalog({
   }, [syncUrl, activeTab, editionFilter, freeOnly, searchQuery, viewMode]);
 
   const checkIsOwned = (pkg: PackageData) => {
+    if (FREE_BETA_MODE) return true;
     if (pkg.isFree) return true;
     const effectivePrice = pkg.promoPrice ?? pkg.price;
     if (effectivePrice <= 0) return true;
@@ -105,25 +114,36 @@ export function CategorizedCatalog({
   const checkIsFreePackage = (pkg: PackageData) =>
     pkg.isFree || (pkg.promoPrice ?? pkg.price) <= 0;
 
+  const visibleTabs = getVisibleCategoryTabs();
+  const visiblePackages = packages.filter((pkg) =>
+    isTrackVisible(pkg.examType || 'SKD_CPNS')
+  );
+
   // Apply search + edition + free filters before tab grouping
-  const searchedPackages = filterPackagesBySearch(packages, searchQuery);
+  const searchedPackages = filterPackagesBySearch(visiblePackages, searchQuery);
   const editionPackages = filterPackagesByEdition(searchedPackages, editionFilter);
-  const refinedPackages = freeOnly
-    ? editionPackages.filter(checkIsFreePackage)
-    : editionPackages;
+  const refinedPackages =
+    !FREE_BETA_MODE && freeOnly
+      ? editionPackages.filter(checkIsFreePackage)
+      : editionPackages;
 
   const groupedPackages = groupPackagesByCategory(refinedPackages);
   const activeTabPackages = filterPackagesByCategory(refinedPackages, activeTab);
 
-  const categoryKeys = Object.keys(CATEGORIES);
+  const categoryKeys = visibleTabs.filter((tab) => tab.key !== 'ALL').map((tab) => tab.key);
   const displayedCategoryKeys =
     activeTab === 'ALL'
       ? categoryKeys.filter((k) => (groupedPackages[k]?.length || 0) > 0)
-      : [activeTab];
+      : categoryKeys.includes(activeTab)
+      ? [activeTab]
+      : [];
 
   const totalDisplayed = activeTabPackages.length;
   const hasActiveFilters =
-    Boolean(searchQuery.trim()) || editionFilter !== 'ALL' || freeOnly || activeTab !== 'ALL';
+    Boolean(searchQuery.trim()) ||
+    editionFilter !== 'ALL' ||
+    (!FREE_BETA_MODE && freeOnly) ||
+    activeTab !== 'ALL';
 
   const resetAllFilters = () => {
     setSearchQuery('');
@@ -169,11 +189,15 @@ export function CategorizedCatalog({
 
   return (
     <div className="space-y-8" id="katalog">
-      {/* Section Header: Empat Meja Ujian */}
+      {/* Section Header */}
       <div className="space-y-3 pb-6 border-b border-[#191713]">
         <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#7a7365]">
           <span className="inline-block w-2.5 h-2.5 bg-[#c4402a]" />
-          <span>EMPAT MEJA UJIAN &amp; LATIHAN TERARAH</span>
+          <span>
+            {FOCUS_CPNS_ONLY
+              ? 'SKD CPNS 2026 & LATIHAN TERARAH'
+              : 'EMPAT MEJA UJIAN & LATIHAN TERARAH'}
+          </span>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -181,12 +205,14 @@ export function CategorizedCatalog({
               Katalog Paket <span className="italic font-normal text-[#c4402a]">Ujian</span>
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#4b463d] max-w-xl mt-1.5 leading-relaxed">
-              Pilih meja ujian target Anda: SKD CPNS, Beasiswa LPDP, UTBK-SNBT, atau Olimpiade Sains dengan timer server, passing grade resmi, dan pembahasan analitis.
+              {FOCUS_CPNS_ONLY
+                ? 'Pilih paket simulasi SKD CPNS 2026 (TWK, TIU, TKP) dan drill subtes dengan timer server, passing grade resmi KepmenPANRB, serta pembahasan analitis.'
+                : 'Pilih meja ujian target Anda: SKD CPNS, Beasiswa LPDP, UTBK-SNBT, atau Olimpiade Sains dengan timer server, passing grade resmi, dan pembahasan analitis.'}
             </p>
           </div>
           <div className="font-mono text-xs text-[#7a7365] uppercase tracking-wider shrink-0">
             Menampilkan <span className="font-bold text-[#191713]">{totalDisplayed}</span> dari{' '}
-            <span className="font-bold text-[#191713]">{packages.length}</span> paket
+            <span className="font-bold text-[#191713]">{visiblePackages.length}</span> paket
           </div>
         </div>
       </div>
@@ -201,7 +227,11 @@ export function CategorizedCatalog({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari paket, topik, atau jenis ujian (cth: SKD, LPDP, Olimpiade)..."
+            placeholder={
+              FOCUS_CPNS_ONLY
+                ? 'Cari paket SKD CPNS, edisi 2026, atau drill subtes (cth: TIU, TWK, TKP)...'
+                : 'Cari paket, topik, atau jenis ujian (cth: SKD, LPDP, Olimpiade)...'
+            }
             aria-label="Cari paket ujian"
             className="w-full bg-transparent font-sans text-xs sm:text-sm text-[#191713] placeholder-[#7a7365] py-2.5 pr-3 focus:outline-none"
           />
@@ -227,7 +257,7 @@ export function CategorizedCatalog({
         role="tablist"
         aria-label="Filter Meja Ujian"
       >
-        {CATEGORY_TABS.map((tab) => {
+        {visibleTabs.map((tab) => {
           const isActive = activeTab === tab.key;
           const count =
             tab.key === 'ALL'
@@ -284,18 +314,20 @@ export function CategorizedCatalog({
             );
           })}
 
-          <button
-            type="button"
-            aria-pressed={freeOnly}
-            onClick={() => setFreeOnly((prev) => !prev)}
-            className={`px-2.5 py-1.5 border font-mono text-[10.5px] font-semibold uppercase tracking-wider transition cursor-pointer ${
-              freeOnly
-                ? 'border-[#2f5a44] bg-[#2f5a44] text-[#fbf8f0]'
-                : 'border-[#d2c8b2] bg-[#fbf8f0] text-[#2f5a44] hover:border-[#2f5a44]'
-            }`}
-          >
-            Hanya Gratis
-          </button>
+          {!FREE_BETA_MODE && (
+            <button
+              type="button"
+              aria-pressed={freeOnly}
+              onClick={() => setFreeOnly((prev) => !prev)}
+              className={`px-2.5 py-1.5 border font-mono text-[10.5px] font-semibold uppercase tracking-wider transition cursor-pointer ${
+                freeOnly
+                  ? 'border-[#2f5a44] bg-[#2f5a44] text-[#fbf8f0]'
+                  : 'border-[#d2c8b2] bg-[#fbf8f0] text-[#2f5a44] hover:border-[#2f5a44]'
+              }`}
+            >
+              Hanya Gratis
+            </button>
+          )}
         </div>
 
         {/* View Toggle */}
@@ -422,7 +454,9 @@ export function CategorizedCatalog({
                         <th className="py-3 px-4 w-14">No</th>
                         <th className="py-3 px-4">Paket &amp; Edisi</th>
                         <th className="py-3 px-4 whitespace-nowrap">Komposisi</th>
-                        <th className="py-3 px-4 whitespace-nowrap">Biaya</th>
+                        {!FREE_BETA_MODE && (
+                          <th className="py-3 px-4 whitespace-nowrap">Biaya</th>
+                        )}
                         <th className="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                       </tr>
                     </thead>
@@ -458,7 +492,11 @@ export function CategorizedCatalog({
                                 >
                                   {editionBadge.label}
                                 </span>
-                                {pkg.isFree ? (
+                                {FREE_BETA_MODE ? (
+                                  <span className="px-1.5 py-0.5 border border-[#2f5a44] font-mono text-[9px] font-bold uppercase text-[#2f5a44]">
+                                    GRATIS BETA
+                                  </span>
+                                ) : pkg.isFree ? (
                                   <span className="px-1.5 py-0.5 border border-[#2f5a44] font-mono text-[9px] font-bold uppercase text-[#2f5a44]">
                                     GRATIS
                                   </span>
@@ -482,24 +520,26 @@ export function CategorizedCatalog({
                               </span>{' '}
                               · {totalDuration}m
                             </td>
-                            <td className="py-3.5 px-4 whitespace-nowrap">
-                              {pkg.isFree ? (
-                                <span className="font-serif text-base font-bold text-[#2f5a44]">
-                                  Gratis
-                                </span>
-                              ) : (
-                                <div className="flex items-baseline gap-1.5">
-                                  <span className="font-serif text-base font-bold text-[#191713]">
-                                    Rp {effectivePrice.toLocaleString('id-ID')}
+                            {!FREE_BETA_MODE && (
+                              <td className="py-3.5 px-4 whitespace-nowrap">
+                                {pkg.isFree ? (
+                                  <span className="font-serif text-base font-bold text-[#2f5a44]">
+                                    Gratis
                                   </span>
-                                  {hasDiscount && (
-                                    <span className="font-mono text-[10px] text-[#7a7365] line-through">
-                                      Rp {pkg.price.toLocaleString('id-ID')}
+                                ) : (
+                                  <div className="flex items-baseline gap-1.5">
+                                    <span className="font-serif text-base font-bold text-[#191713]">
+                                      Rp {effectivePrice.toLocaleString('id-ID')}
                                     </span>
-                                  )}
-                                </div>
-                              )}
-                            </td>
+                                    {hasDiscount && (
+                                      <span className="font-mono text-[10px] text-[#7a7365] line-through">
+                                        Rp {pkg.price.toLocaleString('id-ID')}
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                              </td>
+                            )}
                             <td className="py-3.5 px-4 text-right">
                               {renderActionControl(pkg, true)}
                             </td>
@@ -550,7 +590,9 @@ export function CategorizedCatalog({
 
                             {/* Stamp Badge */}
                             <div className="shrink-0">
-                              {pkg.isFree ? (
+                              {FREE_BETA_MODE ? (
+                                <StampBadge label="GRATIS BETA" variant="green" rotate={-2} />
+                              ) : pkg.isFree ? (
                                 <StampBadge label="GRATIS" variant="green" rotate={-2} />
                               ) : isOwned ? (
                                 <StampBadge label="DIMILIKI" variant="green" rotate={-2} />
@@ -610,33 +652,42 @@ export function CategorizedCatalog({
                         </div>
 
                         {/* Card Footer: Price & CTA Action Button */}
-                        <div className="pt-4 mt-6 border-t border-[#191713] flex items-end justify-between gap-3 pl-1">
-                          <div>
-                            <span className="block font-mono text-[9px] font-semibold tracking-widest text-[#7a7365] uppercase">
-                              Biaya Akses
+                        {FREE_BETA_MODE ? (
+                          <div className="pt-4 mt-6 border-t border-[#191713] flex items-center justify-between gap-3 pl-1">
+                            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#2f5a44]">
+                              Akses Beta Terbuka
                             </span>
-                            <div className="flex items-baseline gap-1.5">
-                              {pkg.isFree ? (
-                                <span className="font-serif text-2xl font-bold text-[#2f5a44]">
-                                  Gratis
-                                </span>
-                              ) : (
-                                <>
-                                  <span className="font-serif text-2xl font-bold text-[#191713]">
-                                    Rp {effectivePrice.toLocaleString('id-ID')}
-                                  </span>
-                                  {hasDiscount && (
-                                    <span className="font-mono text-xs text-[#7a7365] line-through">
-                                      Rp {pkg.price.toLocaleString('id-ID')}
-                                    </span>
-                                  )}
-                                </>
-                              )}
-                            </div>
+                            <div>{renderActionControl(pkg, false)}</div>
                           </div>
+                        ) : (
+                          <div className="pt-4 mt-6 border-t border-[#191713] flex items-end justify-between gap-3 pl-1">
+                            <div>
+                              <span className="block font-mono text-[9px] font-semibold tracking-widest text-[#7a7365] uppercase">
+                                Biaya Akses
+                              </span>
+                              <div className="flex items-baseline gap-1.5">
+                                {pkg.isFree ? (
+                                  <span className="font-serif text-2xl font-bold text-[#2f5a44]">
+                                    Gratis
+                                  </span>
+                                ) : (
+                                  <>
+                                    <span className="font-serif text-2xl font-bold text-[#191713]">
+                                      Rp {effectivePrice.toLocaleString('id-ID')}
+                                    </span>
+                                    {hasDiscount && (
+                                      <span className="font-mono text-xs text-[#7a7365] line-through">
+                                        Rp {pkg.price.toLocaleString('id-ID')}
+                                      </span>
+                                    )}
+                                  </>
+                                )}
+                              </div>
+                            </div>
 
-                          <div>{renderActionControl(pkg, false)}</div>
-                        </div>
+                            <div>{renderActionControl(pkg, false)}</div>
+                          </div>
+                        )}
                       </article>
                     );
                   })}
@@ -648,15 +699,17 @@ export function CategorizedCatalog({
       </div>
 
       {/* Checkout Modal Integration */}
-      <CheckoutModal
-        key={selectedPackage?.id || 'checkout-modal'}
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        packageData={selectedPackage}
-        onPaymentSuccess={(packageId) => {
-          setOwnedPackageIds((prev) => new Set([...prev, packageId]));
-        }}
-      />
+      {!FREE_BETA_MODE && (
+        <CheckoutModal
+          key={selectedPackage?.id || 'checkout-modal'}
+          isOpen={isCheckoutOpen}
+          onClose={() => setIsCheckoutOpen(false)}
+          packageData={selectedPackage}
+          onPaymentSuccess={(packageId) => {
+            setOwnedPackageIds((prev) => new Set([...prev, packageId]));
+          }}
+        />
+      )}
     </div>
   );
 }

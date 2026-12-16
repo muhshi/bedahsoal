@@ -78,6 +78,9 @@ export async function POST(
           },
         },
         answers: true,
+        feedback: {
+          select: { id: true },
+        },
       },
     });
 
@@ -106,12 +109,23 @@ export async function POST(
       return NextResponse.json({ error: 'Akses ditolak' }, { status: 403 });
     }
 
-    // If session is already COMPLETED, return the saved scores idempotently
+    // If session is already COMPLETED, return the saved scores idempotently (only when feedback exists)
     if (session.status === 'COMPLETED') {
+      const hasFeedback = Boolean(session.feedback);
+      if (!hasFeedback) {
+        return NextResponse.json({
+          success: true,
+          message: 'Sesi ujian telah diselesaikan sebelumnya',
+          sessionId: session.id,
+          requiresFeedback: true,
+          submittedAt: session.submittedAt,
+        });
+      }
       return NextResponse.json({
         success: true,
         message: 'Sesi ujian telah diselesaikan sebelumnya',
         sessionId: session.id,
+        requiresFeedback: false,
         totalScore: session.totalScore,
         subtestScores: session.subtestScores,
         isPassed: session.isPassed,
@@ -349,9 +363,20 @@ export async function POST(
       });
     });
 
+    const hasFeedback = Boolean(session.feedback);
+    if (!hasFeedback) {
+      return NextResponse.json({
+        success: true,
+        sessionId: session.id,
+        requiresFeedback: true,
+        submittedAt: now.toISOString(),
+      });
+    }
+
     return NextResponse.json({
       success: true,
       sessionId: session.id,
+      requiresFeedback: false,
       totalScore: safeTotalScore,
       subtestScores: safeSubtestScores,
       isPassed: scoreResult.isPassed ?? false,

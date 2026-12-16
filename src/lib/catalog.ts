@@ -1,3 +1,5 @@
+import { isTrackVisible } from './catalog-config';
+
 export interface PackageData {
   id: string;
   title: string;
@@ -96,6 +98,10 @@ export const CATEGORIES: Record<string, CategoryTabMeta> = CATEGORY_TABS.reduce(
   },
   {} as Record<string, CategoryTabMeta>
 );
+
+export function getVisibleCategoryTabs(): CategoryTabMeta[] {
+  return CATEGORY_TABS.filter((tab) => tab.key === 'ALL' || isTrackVisible(tab.key));
+}
 
 export function getCategoryMeta(key: string): CategoryTabMeta {
   return (
@@ -226,18 +232,20 @@ export interface TrackSummary {
 
 export function summarizeCatalogTracks(packages: PackageData[]): TrackSummary[] {
   const grouped = groupPackagesByCategory(packages);
-  return CATEGORY_TABS.filter((tab) => tab.key !== 'ALL').map((meta) => {
-    const items = grouped[meta.key] || [];
-    const totalQuestions = items.reduce(
-      (sum, pkg) => sum + pkg.tryouts.reduce((tSum, t) => tSum + t.totalQuestions, 0),
-      0
-    );
-    const hasFree = items.some((pkg) => pkg.isFree || (pkg.promoPrice ?? pkg.price) <= 0);
-    return {
-      meta,
-      packageCount: items.length,
-      totalQuestions,
-      hasFree,
-    };
-  });
+  return getVisibleCategoryTabs()
+    .filter((tab) => tab.key !== 'ALL')
+    .map((meta) => {
+      const items = grouped[meta.key] || [];
+      const totalQuestions = items.reduce(
+        (sum, pkg) => sum + pkg.tryouts.reduce((tSum, t) => tSum + t.totalQuestions, 0),
+        0
+      );
+      const hasFree = items.some((pkg) => pkg.isFree || (pkg.promoPrice ?? pkg.price) <= 0);
+      return {
+        meta,
+        packageCount: items.length,
+        totalQuestions,
+        hasFree,
+      };
+    });
 }

@@ -32,6 +32,9 @@ async function DashboardContent() {
       db.examSession.findMany({
         where: { userId },
         include: {
+          feedback: {
+            select: { id: true },
+          },
           tryout: {
             select: {
               id: true,
@@ -50,6 +53,7 @@ async function DashboardContent() {
           examSession: {
             userId,
             status: 'COMPLETED',
+            feedback: { isNot: null },
           },
         },
         select: {
@@ -77,22 +81,46 @@ async function DashboardContent() {
   }
 
   const completedSessions = sessions.filter((s) => s.status === 'COMPLETED');
+  const unlockedSessions = completedSessions.filter((s) => Boolean(s.feedback));
   const stats = {
     total: sessions.length,
     completed: completedSessions.length,
-    passed: completedSessions.filter((s) => s.isPassed).length,
+    passed: unlockedSessions.filter((s) => s.isPassed).length,
     averageScore:
-      completedSessions.length > 0
+      unlockedSessions.length > 0
         ? Math.round(
-            completedSessions.reduce((acc, curr) => acc + curr.totalScore, 0) /
-              completedSessions.length
+            unlockedSessions.reduce((acc, curr) => acc + curr.totalScore, 0) /
+              unlockedSessions.length
           )
         : 0,
     highestScore:
-      completedSessions.length > 0
-        ? Math.max(...completedSessions.map((s) => s.totalScore))
+      unlockedSessions.length > 0
+        ? Math.max(...unlockedSessions.map((s) => s.totalScore))
         : 0,
   };
+
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+  const nowWib = new Date(Date.now() + WIB_OFFSET_MS);
+  const todayWibStart = Date.UTC(
+    nowWib.getUTCFullYear(),
+    nowWib.getUTCMonth(),
+    nowWib.getUTCDate()
+  );
+  const rhythmDays = Array.from({ length: 14 }, () => 0);
+
+  for (const s of sessions) {
+    const startedWib = new Date(new Date(s.startedAt).getTime() + WIB_OFFSET_MS);
+    const startedWibStart = Date.UTC(
+      startedWib.getUTCFullYear(),
+      startedWib.getUTCMonth(),
+      startedWib.getUTCDate()
+    );
+    const diffDays = Math.floor((todayWibStart - startedWibStart) / DAY_MS);
+    if (diffDays >= 0 && diffDays < 14) {
+      rhythmDays[13 - diffDays] += 1;
+    }
+  }
 
   const diagnosticInputs: AnswerDiagnosticInput[] = userAnswers.map((a) => {
     const maxScore =
@@ -111,18 +139,28 @@ async function DashboardContent() {
 
   const user = authSession!.user!;
 
-  const serializedSessions = sessions.map((s) => ({
-    ...s,
-    startedAt: s.startedAt.toISOString(),
-    finishedAt: s.finishedAt ? s.finishedAt.toISOString() : null,
-  }));
+  const serializedSessions = sessions.map((s) => {
+    const hasFeedback = Boolean(s.feedback);
+    const isLocked = s.status === 'COMPLETED' && !hasFeedback;
+    const endDate = s.submittedAt ?? s.finishedAt ?? null;
+    return {
+      ...s,
+      hasFeedback,
+      totalScore: isLocked ? null : s.totalScore,
+      subtestScores: isLocked ? null : s.subtestScores,
+      isPassed: isLocked ? false : s.isPassed,
+      startedAt: s.startedAt.toISOString(),
+      finishedAt: endDate ? new Date(endDate).toISOString() : null,
+    };
+  });
 
   return (
     <DashboardClient
       user={user}
       stats={stats}
       sessions={serializedSessions}
-      {...({ diagnostics } as any)}
+      diagnostics={diagnostics}
+      rhythmDays={rhythmDays}
     />
   );
 }

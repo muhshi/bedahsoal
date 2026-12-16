@@ -21,13 +21,14 @@ interface SessionItem {
   id: string;
   status: 'IN_PROGRESS' | 'COMPLETED' | 'EXPIRED';
   mode: string;
-  totalScore: number;
+  hasFeedback?: boolean;
+  totalScore: number | null;
   isPassed: boolean;
   startedAt: string;
   finishedAt: string | null;
-  scoreBknBreakdown: any;
-  scoreNegativeBreakdown: any;
-  subtestScores?: Record<string, number>;
+  scoreBknBreakdown?: any;
+  scoreNegativeBreakdown?: any;
+  subtestScores?: Record<string, number> | null;
   tryout: {
     id: string;
     title: string;
@@ -53,9 +54,16 @@ interface DashboardClientProps {
   };
   sessions: SessionItem[];
   diagnostics?: TopicDiagnostic[];
+  rhythmDays?: number[];
 }
 
-export function DashboardClient({ user, stats, sessions, diagnostics = [] }: DashboardClientProps) {
+export function DashboardClient({
+  user,
+  stats,
+  sessions,
+  diagnostics = [],
+  rhythmDays = [],
+}: DashboardClientProps) {
   const [filter, setFilter] = useState<'ALL' | 'COMPLETED' | 'IN_PROGRESS'>('ALL');
   const [leaderboardTarget, setLeaderboardTarget] = useState<{ tryoutId: string; title: string } | null>(null);
 
@@ -103,8 +111,11 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
     }
   };
 
-  // Completed sessions for stats calculation
-  const completedSessions = sessions.filter((s) => s.status === 'COMPLETED');
+  const normalizedRhythm =
+    rhythmDays.length === 14
+      ? rhythmDays
+      : Array.from({ length: 14 }, (_, idx) => rhythmDays[idx] ?? 0);
+  const recentTotal = normalizedRhythm.reduce((acc, n) => acc + n, 0);
 
   return (
     <div className="min-h-screen bg-[var(--paper,#f3efe3)] text-[var(--ink,#191713)] flex flex-col selection:bg-[#c4402a] selection:text-white">
@@ -323,6 +334,8 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
               <div className="divide-y divide-[#d2c8b2]">
                 {filteredSessions.map((session) => {
                   const isCompleted = session.status === 'COMPLETED';
+                  const isLocked =
+                    isCompleted && (session.hasFeedback === false || session.totalScore === null);
                   const examTypeLabel = formatExamType(session.tryout.examType);
 
                   return (
@@ -348,7 +361,9 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                       {/* Status */}
                       <div className="col-span-3 sm:col-span-3 flex justify-center sm:justify-start">
                         {isCompleted ? (
-                          session.isPassed ? (
+                          isLocked ? (
+                            <StampBadge label="BUTUH FEEDBACK" variant="amber" rotate={0} />
+                          ) : session.isPassed ? (
                             <StampBadge label="LULUS PG" variant="green" rotate={-1} />
                           ) : (
                             <StampBadge label="BELUM LULUS" variant="red" rotate={1} />
@@ -361,14 +376,20 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                       {/* Score */}
                       <div className="col-span-3 sm:col-span-2 text-right">
                         {isCompleted ? (
-                          <div>
-                            <span className="font-mono font-bold text-base sm:text-lg text-[#191713]">
-                              {session.totalScore}
+                          isLocked ? (
+                            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#b67a18]">
+                              Terkunci
                             </span>
-                            <span className="font-mono text-[9px] text-[#7a7365] block uppercase">
-                              Poin
-                            </span>
-                          </div>
+                          ) : (
+                            <div>
+                              <span className="font-mono font-bold text-base sm:text-lg text-[#191713]">
+                                {session.totalScore}
+                              </span>
+                              <span className="font-mono text-[9px] text-[#7a7365] block uppercase">
+                                Poin
+                              </span>
+                            </div>
+                          )
                         ) : (
                           <span className="font-mono text-xs text-[#7a7365]">—</span>
                         )}
@@ -376,7 +397,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
 
                       {/* Actions */}
                       <div className="col-span-12 sm:col-span-2 flex items-center justify-end gap-2 mt-3 sm:mt-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#d2c8b2]">
-                        {isCompleted && (
+                        {isCompleted && !isLocked && (
                           <button
                             type="button"
                             onClick={() =>
@@ -394,13 +415,23 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                         )}
 
                         {isCompleted ? (
-                          <Link
-                            href={`/exam/${session.id}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-[10px] font-semibold uppercase tracking-wider hover:bg-[#c4402a] hover:border-[#c4402a] transition"
-                          >
-                            <span>Bahas</span>
-                            <span aria-hidden="true">&rarr;</span>
-                          </Link>
+                          isLocked ? (
+                            <Link
+                              href={`/exam/${session.id}`}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#191713] bg-[#b67a18] text-[#f3efe3] font-mono text-[10px] font-semibold uppercase tracking-wider hover:bg-[#191713] transition"
+                            >
+                              <span>Isi Feedback</span>
+                              <span aria-hidden="true">&rarr;</span>
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/exam/${session.id}`}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-[10px] font-semibold uppercase tracking-wider hover:bg-[#c4402a] hover:border-[#c4402a] transition"
+                            >
+                              <span>Bahas</span>
+                              <span aria-hidden="true">&rarr;</span>
+                            </Link>
+                          )
                         ) : (
                           <Link
                             href={`/exam/${session.id}`}
@@ -522,7 +553,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                   </p>
                 </div>
                 <span className="font-mono text-[9px] uppercase tracking-wider text-[#2f5a44] bg-[#2f5a44]/10 border border-[#2f5a44] px-2 py-0.5 font-bold">
-                  Konsisten
+                  {recentTotal >= 7 ? 'Konsisten' : recentTotal > 0 ? 'Aktif' : 'Mulai'}
                 </span>
               </div>
 
@@ -533,7 +564,8 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                 </div>
                 {/* Heatmap Grid (14 cells) */}
                 <div className="grid grid-cols-7 gap-1.5" aria-label="Aktivitas 14 hari">
-                  {[2, 3, 1, 4, 3, 2, 0, 3, 4, 4, 3, 2, 4, 4].map((level, i) => {
+                  {normalizedRhythm.map((count, i) => {
+                    const level = Math.min(4, Math.max(0, count));
                     const colors = [
                       'bg-[#eae3d2]',
                       'bg-[#b9ac91]',
@@ -545,13 +577,15 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                       <span
                         key={i}
                         className={`aspect-square border border-[#191713] ${colors[level]}`}
-                        title={`Hari ke-${i + 1}: ${level > 0 ? `${level} sesi` : 'Istirahat'}`}
+                        title={`Hari ke-${i + 1}: ${count > 0 ? `${count} sesi` : 'Istirahat'}`}
                       />
                     );
                   })}
                 </div>
                 <div className="font-mono text-[9.5px] text-[#7a7365] pt-1">
-                  Rata-rata 1 sesi · 45 menit pengerjaan per hari
+                  {recentTotal === 0
+                    ? 'Belum ada aktivitas tryout dalam 14 hari terakhir'
+                    : `${recentTotal} sesi dalam 14 hari terakhir`}
                 </div>
               </div>
             </div>
@@ -562,7 +596,7 @@ export function DashboardClient({ user, stats, sessions, diagnostics = [] }: Das
                 Target Seleksi Nasional
               </div>
               <h3 className="font-serif text-2xl font-bold tracking-tight leading-tight">
-                SKD CPNS &amp; TBS LPDP <br />
+                SKD CPNS 2026 <br />
                 <em className="text-[#c4402a] not-italic font-normal">Fokus evaluasi logika.</em>
               </h3>
               <p className="font-sans text-xs text-[#d2c8b2] leading-relaxed">

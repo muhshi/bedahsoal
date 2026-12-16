@@ -8,6 +8,7 @@ import { QuestionPalette } from '@/components/exam/QuestionPalette';
 import { ExamSessionInitDTO, ExamReviewDTO } from '@/types/exam';
 import { ExamReviewViewer } from '@/components/exam/ExamReviewViewer';
 import { ExamStartConfirmation } from '@/components/exam/ExamStartConfirmation';
+import { ExamFeedbackGate } from '@/components/exam/ExamFeedbackGate';
 import { LoginModal } from '@/components/auth/LoginModal';
 import { StampBadge } from '@/components/ui/StampBadge';
 import { mergeAnswersByTimestamp } from '@/lib/answer-merge';
@@ -73,6 +74,8 @@ function ExamPlayer({ params }: ExamPageProps) {
   );
   const [isSavedLocally, setIsSavedLocally] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [requiresFeedback, setRequiresFeedback] = useState(false);
+  const [completedTitle, setCompletedTitle] = useState<string | undefined>(undefined);
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [reviewData, setReviewData] = useState<ExamReviewDTO | null>(null);
   const [isLoadingReview, setIsLoadingReview] = useState(false);
@@ -149,16 +152,23 @@ function ExamPlayer({ params }: ExamPageProps) {
           return;
         }
 
-        // If session has already been completed, show result and review options
+        // If session has already been completed, show feedback gate or result and review options
         if (data.isCompleted) {
           if (isMounted) {
             setSessionTryoutId(data.tryoutId || null);
-            setSubmitResult({
-              totalScore: data.totalScore ?? 0,
-              subtestScores: data.subtestScores,
-              isPassed: data.isPassed,
-            });
+            setCompletedTitle(data.title);
             setIsSubmitted(true);
+            if (data.requiresFeedback) {
+              setRequiresFeedback(true);
+              setSubmitResult(null);
+            } else {
+              setRequiresFeedback(false);
+              setSubmitResult({
+                totalScore: data.totalScore ?? 0,
+                subtestScores: data.subtestScores,
+                isPassed: data.isPassed,
+              });
+            }
             setIsLoading(false);
           }
           return;
@@ -382,8 +392,14 @@ function ExamPlayer({ params }: ExamPageProps) {
         throw new Error(data.error || 'Gagal menyerahkan ujian');
       }
 
-      setSubmitResult(data);
       setIsSubmitted(true);
+      if (data.requiresFeedback) {
+        setRequiresFeedback(true);
+        setSubmitResult(null);
+      } else {
+        setRequiresFeedback(false);
+        setSubmitResult(data);
+      }
     } catch (err: unknown) {
       setReviewError(err instanceof Error ? err.message : 'Terjadi kesalahan submit');
     } finally {
@@ -459,6 +475,20 @@ function ExamPlayer({ params }: ExamPageProps) {
           subtitle="Masuk menggunakan akun Anda untuk mengakses lembar ujian dan pembahasan sesi ini."
         />
       </div>
+    );
+  }
+
+  // Mandatory Feedback Gate before revealing score & review
+  if (isSubmitted && requiresFeedback) {
+    return (
+      <ExamFeedbackGate
+        sessionId={sessionId}
+        tryoutTitle={completedTitle || examMeta?.title}
+        onFeedbackSubmitted={(unlocked) => {
+          setSubmitResult(unlocked);
+          setRequiresFeedback(false);
+        }}
+      />
     );
   }
 
@@ -613,6 +643,28 @@ function ExamPlayer({ params }: ExamPageProps) {
           </div>
         </div>
       </div>
+
+      {reviewError && (
+        <div
+          role="alert"
+          className="border-b border-red-stamp bg-red-stamp/10 px-4 py-2.5"
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 font-mono text-[11px] text-red-stamp">
+            <span className="inline-flex items-center gap-2 font-semibold">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {reviewError}
+            </span>
+            <button
+              type="button"
+              onClick={() => setReviewError(null)}
+              aria-label="Tutup pesan kesalahan"
+              className="border border-red-stamp/40 px-2 py-0.5 text-[10px] uppercase hover:bg-red-stamp hover:text-paper cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 3. Main CBT layout */}
       <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-start gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:p-6">

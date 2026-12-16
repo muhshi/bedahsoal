@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
+import { FREE_BETA_MODE, isTrackVisible } from '@/lib/catalog-config';
 import { ExamMode } from '@prisma/client';
 
 export async function POST(request: NextRequest) {
@@ -45,6 +46,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (tryout.examType && !isTrackVisible(tryout.examType)) {
+      return NextResponse.json(
+        { error: 'Saat ini simulasi difokuskan khusus untuk jalur SKD CPNS.' },
+        { status: 403 }
+      );
+    }
+
     // 2. Require authenticated user before starting an exam session
     let userId: string | undefined;
     try {
@@ -68,14 +76,14 @@ export async function POST(request: NextRequest) {
         select: { id: true, isFree: true, price: true, isActive: true },
       });
 
-      if (pkg && (pkg.isActive === false || (!pkg.isFree && pkg.price > 0))) {
-        if (pkg.isActive === false) {
-          return NextResponse.json(
-            { error: 'Paket ini tidak tersedia' },
-            { status: 403 }
-          );
-        }
+      if (pkg && pkg.isActive === false) {
+        return NextResponse.json(
+          { error: 'Paket ini tidak tersedia' },
+          { status: 403 }
+        );
+      }
 
+      if (!FREE_BETA_MODE && pkg && !pkg.isFree && pkg.price > 0) {
         const entitlement = await db.userPackage.findUnique({
           where: {
             userId_packageId: { userId, packageId: pkg.id },

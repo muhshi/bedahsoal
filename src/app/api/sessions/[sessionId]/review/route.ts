@@ -34,6 +34,9 @@ export async function GET(
           },
         },
         answers: true,
+        feedback: {
+          select: { id: true },
+        },
       },
     });
 
@@ -66,6 +69,16 @@ export async function GET(
     if (session.status !== 'COMPLETED') {
       return NextResponse.json(
         { error: 'Pembahasan hanya dapat diakses setelah sesi ujian selesai dikerjakan' },
+        { status: 403 }
+      );
+    }
+
+    if (!session.feedback) {
+      return NextResponse.json(
+        {
+          error: 'Isi feedback singkat terlebih dahulu untuk membuka hasil dan pembahasan.',
+          requiresFeedback: true,
+        },
         { status: 403 }
       );
     }

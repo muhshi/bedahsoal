@@ -1,18 +1,18 @@
 ID,Kategori,Soal,Opsi A,Opsi B,Opsi C,Opsi D,Opsi E,Kunci,Pembahasan
-1,Kemampuan Verbal - Analogi Kata,INSULIN : PANKREAS = ...,Empedu : Hati,Adrenalin : Otak,Air Liur : Lambung,Glukosa : Ginjal,Hemoglobin : Paru-paru,A,"Hubungan: [Hormon/Zat] diproduksi oleh [Organ Tubuh]. Insulin dihasilkan pankreas, empedu dihasilkan hati."
-2,Kemampuan Verbal - Analogi Kata,APOTEKER : OBAT = ...,Dokter : Pasien,Montir : Kunci Pas,Koki : Restoran,Penulis : Buku,Sutradara : Aktor,D,"Hubungan: [Profesi] menghasilkan produk karya fisik [Objek]. Apoteker membuat obat, penulis membuat buku."
-3,Kemampuan Verbal - Analogi Kata,KERING : KEMARAU = ...,Hangat : Dingin,Banjir : Hujan,Gelap : Lampu,Badai : Angin,Siang : Malam,B,"Hubungan: [Kondisi lingkungan/akibat] terjadi pada saat [Fenomena cuaca/penyebab]. Kering akibat kemarau, banjir akibat hujan."
-4,Kemampuan Verbal - Analogi Kata,MIKROSKOP : BAKTERI = ...,Stetoskop : Denyut Nadi,Termometer : Udara,Teleskop : Bintang,Barometer : Tekanan,Kacamata : Wajah,C,"Hubungan: [Alat optik] untuk melihat [Objek yang tak tampak mata telanjang]. Mikroskop untuk melihat bakteri, teleskop untuk melihat bintang di kejauhan."
-5,Kemampuan Verbal - Analogi Kata,GIGI : KUNYAH = ...,Mata : Silau,Paru-paru : Bernapas,Tangan : Cincin,Hidung : Parfum,Telinga : Anting,B,"Hubungan: [Organ tubuh] dan [Fungsi biologis utamanya]. Gigi untuk mengunyah, paru-paru untuk bernapas."
-6,Kemampuan Verbal - Analogi Kata,SARUNG TANGAN : PETINJU = ...,Helm : Pengendara Motor,Sepatu : Pelari,Topi : Petani,Rompi : Polisi,Jubah : Hakim,A,"Hubungan: [Perlengkapan proteksi wajib] digunakan oleh [Subjek]. Sarung tangan melindungi petinju, helm melindungi pengendara motor."
-7,Kemampuan Verbal - Analogi Kata,HAUS : AIR = ...,Lapar : Makanan,Ngantuk : Begadang,Lelah : Kerja,Gelap : Malam,Kenyang : Nasi,A,"Hubungan: [Kondisi kekurangan fisik] membutuhkan [Asupan pemenuhan]. Haus butuh air, lapar butuh makanan."
-8,Kemampuan Verbal - Analogi Kata,MENDUNG : HUJAN = ...,Matahari : Panas,Senja : Gelap,Mendidih : Menguap,Angin : Debu,Api : Asap,C,"Hubungan: [Kondisi awal/pemicu fisik] sebelum terjadinya [Fase peristiwa lanjutan]. Mendung tanda akan hujan, cairan mendidih tanda akan menguap."
-9,Kemampuan Verbal - Analogi Kata,ANEMIA : ZAT BESI = ...,Rabun : Vitamin C,Gondok : Yodium,Sariawan : Kalsium,Osteoporosis : Vitamin A,Flu : Protein,B,"Hubungan: [Penyakit defisiensi] akibat kekurangan [Unsur/Zat nutrisi]. Anemia karena kurang zat besi, gondok karena kurang yodium."
-10,Kemampuan Verbal - Analogi Kata,KALENDER : TANGGAL = ...,Peta : Wilayah,Kamus : Kata,Jam : Detik,Termometer : Raksa,Buku : Sampul,C,"Hubungan: [Instrumen penunjuk waktu] dan [Satuan ukuran penunjuknya]. Kalender menunjukkan tanggal, jam menunjukkan detik/menit."
-11,Kemampuan Verbal - Silogisme,"Semua mamalia bernapas dengan paru-paru.
-Ikan paus adalah hewan mamalia.
+1,Kemampuan Verbal - Analogi Kata,HIPOTESIS : EKSPERIMEN : TEORI = ...,Gejala : Diagnosis : Pengobatan,Premis : Silogisme : Simpulan,Dakwaan : Persidangan : Keadilan,Anggaran : Audit : Transparansi,Naskah : Penyuntingan : Majalah,B,"Hubungan tiga konsep: [Asumsi awal] diuji melalui [Metode penalaran/pembuktian] untuk menghasilkan [Rumusan pengetahuan yang sah]. Hipotesis diuji lewat eksperimen menjadi teori, sebagaimana premis diolah lewat silogisme menjadi simpulan."
+2,Kemampuan Verbal - Analogi Kata,INFLASI : DAYA BELI : PENURUNAN = ...,Investasi : Pengangguran : Kenaikan,Literasi : Ketimpangan : Pelebaran,Korupsi : Wibawa : Kemerosotan,Reklamasi : Lahan Kritis : Penyusutan,Vaksinasi : Kekebalan : Penghambatan,C,Hubungan tiga konsep: [Fenomena negatif] mengakibatkan [Aspek publik] mengalami [Kemerosotan]. Inflasi menyebabkan daya beli mengalami penurunan; korupsi menyebabkan wibawa institusi mengalami kemerosotan.
+3,Kemampuan Verbal - Analogi Kata,ARSITEK : CETAK BIRU : GEDUNG = ...,Koreografer : Pencahayaan : Panggung,Komponis : Partitur : Simfoni,Jurnalis : Wawancara : Narasumber,Kurator : Ruang Pamer : Pengunjung,Penerbit : Percetakan : Pembaca,B,"Hubungan tiga konsep: [Kreator/Perancang] menyusun [Dokumen rancangan/notasi] untuk mewujudkan [Karya akhir]. Arsitek menyusun cetak biru untuk mewujudkan gedung, sebagaimana komponis menyusun partitur untuk mewujudkan simfoni."
+4,Kemampuan Verbal - Analogi Kata,ANATOMI : ORGAN : STRUKTUR = ...,Etimologi : Kata : Asal-usul,Kardiologi : Detak : Stetoskop,Botani : Serangga : Klasifikasi,Astronomi : Bintang : Teleskop,Sosiologi : Geografi : Wilayah,A,"Hubungan tiga konsep: [Cabang ilmu] mengkaji [Objek kajian] khususnya pada aspek [Sifat/Unsur kajiannya]. Anatomi mengkaji organ dari aspek strukturnya, sedangkan etimologi mengkaji kata dari aspek asal-usulnya."
+5,Kemampuan Verbal - Analogi Kata,PROLOG : KONFLIK : EPILOG = ...,Pendaftaran : Berkas : Kartu Ujian,Pembibitan : Panen : Pemupukan,Pemanasan : Pendinginan : Latihan,Inisiasi : Eskalasi : Resolusi,Pendaftaran : Pengumuman : Seleksi,D,"Hubungan urutan tiga fase dinamika alur: [Tahap pembuka] menuju [Tahap puncak/ketegangan] dan berakhir pada [Tahap penyelesaian]. Prolog menuju konflik lalu epilog, sejajar dengan inisiasi menuju eskalasi lalu resolusi."
+6,Kemampuan Verbal - Analogi Kalimat,"Kalimat manakah yang memiliki pola hubungan logis paling sepadan dengan kalimat: ""Semakin transparan proses pengadaan barang publik, semakin kecil peluang terjadinya praktik mark-up anggaran.""?","Meskipun jadwal pengawasan diperketat oleh inspektorat, beberapa unit tetap terlambat menyerahkan laporan.","Semakin tinggi literasi digital warga, semakin rendah kerentanan mereka terhadap penipuan daring.","Karena sistem layanan daring mengalami gangguan teknis, antrean loket tatap muka langsung memanjang.","Apabila seluruh berkas persyaratan telah diverifikasi petugas, pemohon berhak menerima kartu antrean.","Selain memperbarui perangkat lunak server, tim teknis juga melatih operator lapangan di tiap kecamatan.",B,"Pola korelasi berbanding terbalik: Semakin [faktor positif A], semakin rendah/kecil [risiko negatif B]. Naiknya literasi digital menurunkan kerentanan penipuan daring, sejajar dengan transparansi pengadaan yang memperkecil peluang mark-up anggaran."
+7,Kemampuan Verbal - Analogi Kalimat,"Perhatikan kalimat: ""Kendati curah hujan ekstrem merusak sebagian jalur distribusi, pasokan bahan pokok tetap aman karena pemerintah daerah menyiapkan lumbung cadangan."" Kalimat dengan pola konsesif-kausal yang setara adalah...","Walaupun anggaran dipangkas, kualitas layanan tetap terjaga karena alur kerja sudah didigitalisasi.","Jika anggaran perjalanan dinas dipangkas oleh pemerintah pusat, seluruh unit kerja wajib segera menyesuaikan target.","Karena jalan utama menuju kawasan pelabuhan terendam banjir rob, arus pengiriman barang tertunda hingga dua hari.","Selain menambah jumlah loket pelayanan terpadu, dinas perizinan juga memperpanjang jam operasional hingga sore hari.","Setelah tim auditor memeriksa seluruh bukti transaksi proyek, kepala dinas segera menyusun rencana tindak lanjut.",A,"Pola kalimat sumber: [Kendati/Walaupun ada hambatan eksternal], [hasil utama tetap terjaga] karena [mitigasi telah disiapkan]. Opsi A memiliki relasi konsesif + kausal mitigasi yang tepat sama."
+8,Kemampuan Verbal - Analogi Kalimat,"Hubungan logis dalam kalimat: ""Peningkatan kapasitas server bukan bertujuan meniadakan layanan tatap muka, melainkan mempercepat antrean pengajuan berkas."" sepadan dengan kalimat...","Pembentukan tim pengawas internal hanya bertujuan mencari kesalahan staf, bukan memperbaiki tata kelola arsip.","Apabila sistem antrean daring telah beroperasi penuh, warga lanjut usia tetap dapat dibantu oleh petugas loket.",Penambahan armada bus kota dilakukan setelah survei menunjukkan lonjakan penumpang pada jam berangkat kerja.,"Meskipun tarif parkir kawasan pusat kota dinaikkan, volume kendaraan pribadi belum menunjukkan penurunan berarti.","Pembangunan jalur sepeda bukan untuk melarang mobil pribadi, melainkan mengurangi kemacetan kota.",E,"Pola korektif-fungsional: [Kebijakan X] bukan bertujuan [melarang/meniadakan Y], melainkan [mencapai perbaikan Z]. Opsi E memuat struktur negasi tujuan diikuti tujuan sebenarnya yang identik."
+9,Kemampuan Verbal - Analogi Kalimat,"Perhatikan pola relasi kalimat berikut: ""Dokter meresepkan antibiotik hanya setelah hasil uji laboratorium memastikan adanya infeksi bakteri."" Pola syarat mutlak yang setara terdapat pada kalimat...",Panitia mencairkan dana hibah penelitian apabila proposal telah disetujui penilai dan disertai pakta integritas.,Bendahara mencairkan dana bantuan hanya setelah dokumen verifikasi lapangan dinyatakan lengkap.,Seluruh peserta seleksi kompetensi dasar diwajibkan mencetak kartu ujian sebelum memasuki ruang tes.,Kepala bidang menyetujui pengajuan cuti pegawai sepanjang tidak bertepatan dengan masa audit tahunan.,Tim penyidik menetapkan status tersangka setelah mengumpulkan keterangan para saksi dan barang bukti.,B,Kalimat sumber menekankan syarat mutlak temporal (hanya setelah [bukti objektif dipastikan]). Opsi B menggunakan relasi syarat mutlak yang sama: pencairan dana hanya dilakukan setelah verifikasi dokumen dinyatakan lengkap.
+10,Kemampuan Verbal - Analogi Kalimat,"Kalimat ""Ketidaktepatan penentuan sasaran bantuan sosial kerap berakar pada data kependudukan yang belum dimutakhirkan di tingkat kelurahan."" memiliki hubungan makna yang setara dengan kalimat...",Kelancaran pelaksanaan rapat koordinasi nasional sangat bergantung pada kesiapan jaringan internet di gedung utama.,Peningkatan kualitas pelayanan rumah sakit daerah terus diupayakan melalui penambahan dokter spesialis anak.,Kegagalan panen di hilir kerap dipicu oleh saluran irigasi yang lama tidak diperbaiki.,"Meskipun pemerintah daerah sudah membagikan bibit unggul, petani tetap mengalami kendala pemasaran hasil.",Ketidaksiapan infrastruktur teknologi desa dapat diatasi dengan pelatihan rutin bagi seluruh perangkat desa.,C,Pola kausal masalah: [Kegagalan/ketidaktepatan output] dipicu oleh [kelalaian pemeliharaan/pembaruan faktor hulu]. Ketidaktepatan sasaran akibat data belum dimutakhirkan sejajar dengan kegagalan panen akibat saluran irigasi lama tidak diperbaiki.
+11,Kemampuan Verbal - Silogisme,"Semua pegawai yang memperoleh tunjangan kinerja penuh wajib memenuhi capaian SKP tahunan.
+Sebagian pegawai yang bertugas di unit arsip tidak memenuhi capaian SKP tahunan.
 
-Kesimpulan yang sah adalah...",Ikan paus bernapas dengan insang saat menyelam.,Ikan paus bernapas dengan paru-paru.,Semua hewan yang bernapas dengan paru-paru adalah ikan paus.,Sebagian ikan paus bukan mamalia.,Hewan laut bernapas dengan paru-paru.,B,Modus Ponens: Semua A adalah B. C adalah A. Kesimpulan: C adalah B. Ikan paus bernapas dengan paru-paru.
+Kesimpulan yang paling tepat adalah...",Semua pegawai yang bertugas di unit arsip pasti tidak memperoleh tunjangan kinerja penuh.,Sebagian pegawai unit arsip tidak menerima tunjangan kinerja penuh.,Semua pegawai yang memenuhi capaian SKP tahunan berasal dari unit arsip.,Sebagian pegawai unit arsip yang memenuhi SKP tetap tidak mendapat tunjangan.,Tidak ada pegawai unit arsip yang berhasil memenuhi capaian SKP tahunan.,B,Modus Tollens parsial: Tunjangan penuh -> Penuhi SKP. Sebagian pegawai unit arsip tidak memenuhi SKP -> sebagian pegawai unit arsip tidak menerima tunjangan kinerja penuh.
 12,Kemampuan Verbal - Silogisme,"Semua siswa yang lulus tes CPNS adalah pekerja keras.
 Sebagian warga desa Makmur lulus tes CPNS.
 
@@ -21,10 +21,10 @@ Kesimpulan yang sah adalah...",Semua warga desa Makmur adalah pekerja keras.,Seb
 Saat ini biaya produksi pabrik tidak meningkat.
 
 Kesimpulan yang tepat adalah...",Harga BBM tidak naik dan tarif dasar listrik tidak naik.,Harga BBM tidak naik atau tarif dasar listrik tidak naik.,"Harga BBM naik, namun tarif dasar listrik turun.","Tarif dasar listrik naik, namun harga BBM turun.",Pabrik mendapatkan subsidi dari pemerintah.,A,Modus Tollens: (p ∨ q) → r. Diketahui ~r. Maka ~(p ∨ q) ≡ ~p ∧ ~q (Hukum De Morgan). BBM tidak naik DAN listrik tidak naik.
-14,Kemampuan Verbal - Silogisme,"Semua peserta tes yang memperoleh nilai di atas passing grade berhak mengikuti SKB.
-Sebagian peserta yang berhak mengikuti SKB memiliki sertifikat pendidik.
+14,Kemampuan Verbal - Silogisme,"Semua peserta tes yang memenuhi passing grade berhak mengikuti tahap SKB.
+Sebagian pemilik sertifikat pendidik tidak berhak mengikuti tahap SKB.
 
-Kesimpulan yang sah adalah...",Semua pemilik sertifikat pendidik lulus passing grade.,Sebagian peserta yang memperoleh nilai di atas passing grade memiliki sertifikat pendidik.,Semua peserta yang memiliki sertifikat pendidik pasti lulus SKD.,Peserta yang tidak memiliki sertifikat pendidik tidak lulus passing grade.,Tidak ada kesimpulan yang benar.,B,Semua A adalah B. Sebagian B adalah C. Kesimpulan: Sebagian A adalah C.
+Kesimpulan yang sah adalah...",Semua peserta berhak mengikuti tahap SKB apabila memiliki sertifikat pendidik.,Sebagian pemilik sertifikat pendidik tidak memenuhi passing grade.,Semua peserta yang tidak memiliki sertifikat pendidik pasti gagal SKD.,Peserta yang memenuhi passing grade pasti memiliki sertifikat pendidik.,Tidak ada pemilik sertifikat pendidik yang berhak mengikuti tahap SKB.,B,Modus Tollens parsial: Memenuhi passing grade -> Berhak ikut SKB. Sebagian pemilik sertifikat pendidik tidak berhak ikut SKB -> sebagian pemilik sertifikat pendidik tidak memenuhi passing grade.
 15,Kemampuan Verbal - Silogisme,"Jika cuaca buruk, maka penerbangan ditunda.
 Jika penerbangan ditunda, maka penumpang menginap di hotel bandara.
 Hari ini cuaca sangat buruk.
@@ -33,7 +33,7 @@ Kesimpulan yang sah adalah...",Penumpang menginap di hotel bandara.,Penerbangan 
 16,Kemampuan Verbal - Silogisme,"Semua atlet profesional menjaga pola makan ketat.
 Budi bukan atlet profesional.
 
-Kesimpulan yang paling tepat adalah...",Budi tidak menjaga pola makan ketat.,Budi menjaga pola makan santai.,Tidak dapat ditarik kesimpulan pasti mengenai pola makan Budi.,Semua yang menjaga pola makan ketat adalah atlet profesional.,Budi adalah mantan atlet.,C,Kesesatan Denying the Antecedent: 'Semua A adalah B' tidak berarti 'Bukan A pasti bukan B'. Non-atlet bisa saja tetap menjaga pola makan ketat. Kesimpulan tidak dapat ditentukan.
+Kesimpulan yang paling tepat adalah...",Budi dipastikan tidak pernah menjaga pola makan yang ketat setiap hari.,Budi selalu menjalani pola makan santai tanpa aturan gizi khusus.,Pola makan Budi tidak dapat disimpulkan secara pasti.,Semua orang yang menjaga pola makan ketat pasti atlet profesional.,Budi merupakan mantan atlet yang sudah pensiun dari kompetisi.,C,Kesesatan Denying the Antecedent: 'Semua A adalah B' tidak berarti 'Bukan A pasti bukan B'. Non-atlet bisa saja tetap menjaga pola makan ketat. Kesimpulan tidak dapat ditentukan.
 17,Kemampuan Verbal - Silogisme,"Semua anggota klub catur pandai matematika.
 Beberapa mahasiswa teknik adalah anggota klub catur.
 
@@ -60,7 +60,7 @@ Siapakah yang menempati posisi juara kedua (tercepat kedua)?",Ardi,Danu,Rian,Bay
 • Fisika diuji setelah Matematika.
 • Biologi diuji pada hari terakhir (Jumat).
 
-Mapel apa yang diuji pada hari Rabu?",Matematika,Fisika,Kimia,Biologi,Sejarah,A,"Senin: Sejarah, Jumat: Biologi. Sisa hari: Selasa, Rabu, Kamis untuk Kimia, Matematika, Fisika. Urutan: Kimia (Selasa), Matematika (Rabu), Fisika (Kamis)."
+Pasangan mapel apa yang diuji pada hari Selasa dan Rabu secara berurutan?",Kimia dan Matematika,Matematika dan Fisika,Fisika dan Matematika,Sejarah dan Biologi,Biologi dan Sejarah,A,"Senin: Sejarah, Jumat: Biologi. Sisa hari: Selasa, Rabu, Kamis untuk Kimia, Matematika, Fisika. Urutan: Kimia (Selasa), Matematika (Rabu), Fisika (Kamis). Maka Selasa dan Rabu adalah Kimia dan Matematika."
 22,Kemampuan Verbal - Penalaran Analitis,"Empat orang sahabat (A, B, C, D) duduk di meja bundar dengan 4 kursi berhadapan:
 • A duduk berhadapan dengan C.
 • B duduk di sebelah kanan A.
@@ -74,12 +74,11 @@ Di manakah posisi duduk D?",Di sebelah kanan C,Di sebelah kanan B,Berhadapan den
 
 Siapakah yang memiliki tinggi badan tertinggi kedua?",Hendra,Fajar,Raka,Gilang,Ilham,B,Urutan tinggi: Hendra > Fajar > Raka > Gilang > Ilham. Tertinggi kedua adalah Fajar.
 24,Kemampuan Verbal - Penalaran Analitis,"Enam buku (A, B, C, D, E, F) ditata berjejer di rak dari kiri ke kanan:
-• Buku C berada di paling kiri.
-• Buku B berada di antara D dan E.
-• Buku A berada di sebelah kanan E.
-• Buku F berada di paling kanan.
+• Buku C berada di paling kiri dan buku F berada di paling kanan.
+• Buku D berada tepat di sebelah kiri buku B.
+• Buku E berada tepat di antara buku B dan buku A.
 
-Buku manakah yang berada tepat di urutan ke-2 dari kiri?",B,D,E,A,F,B,"Posisi 1: C, Posisi 6: F. Di antara C dan F ada D, B, E, A. Polanya: C - D - B - E - A - F. Urutan ke-2 adalah D."
+Buku manakah yang berada tepat di urutan ke-2 dari kiri?",B,D,E,A,F,B,"Posisi 1: C, Posisi 6: F. Karena D tepat di kiri B dan E tepat di antara B dan A, susunan tunggalnya adalah C - D - B - E - A - F. Urutan ke-2 adalah D."
 25,Kemampuan Verbal - Penalaran Analitis,"Syarat kelulusan beasiswa:
 1. IPK minimal 3.25
 2. TOEFL minimal 500
@@ -129,7 +128,7 @@ Data peserta: Rian (IPK 3.40, TOEFL 520, tanpa organisasi); Sinta (IPK 3.50, TOE
 1,  4,  9,  16,  25,  36,  ...",42,45,48,49,54,D,"Deret bilangan kuadrat: 1², 2², 3², 4², 5², 6², maka 7² = 49."
 45,Kemampuan Numerik - Deret Huruf,"Tentukan huruf selanjutnya dari deret berikut:
 
-A,  C,  E,  G,  ...",H,I,J,K,L,B,"Lompat 1 huruf (huruf ganjil): A(1), C(3), E(5), G(7), maka urutan ke-9 adalah I."
+C,  F,  J,  O,  ...",T,U,V,W,X,B,Pola pertambahan indeks alfabet bertingkat: C(3) +3 = F(6); F(6) +4 = J(10); J(10) +5 = O(15); maka O(15) +6 = U(21).
 46,Kemampuan Numerik - Deret Huruf,"Tentukan huruf selanjutnya dari deret berikut:
 
 B,  D,  G,  K,  ...",M,N,O,P,Q,D,Pola pertambahan indeks alfabet: B(2) +2 = D(4); D(4) +3 = G(7); G(7) +4 = K(11); K(11) +5 = P(16). Jawabannya P.
@@ -142,10 +141,10 @@ y = 1/10 - 1/15
 
 Hubungan x dan y yang tepat adalah...",x > y,x < y,x = y,2x = y,Hubungan tidak dapat ditentukan,B,"x = (4 - 3)/60 = 1/60. y = (3 - 2)/30 = 1/30 = 2/60. Karena 1/60 < 2/60, maka x < y."
 49,Kemampuan Numerik - Perbandingan Kuantitatif,"Diketahui:
-x = 16,67% dari 240
+x = 16 2/3% dari 240
 y = 1/6 dari 240
 
-Hubungan x dan y yang tepat adalah...",x > y,x < y,x = y,x = 2y,Hubungan tidak dapat ditentukan,C,"16,67% nilainya ekuivalen dengan 1/6. Karena 1/6 × 240 = 40 pada kedua sisi, maka x = y."
+Hubungan x dan y yang tepat adalah...",x > y,x < y,x = y,x = 2y,Hubungan tidak dapat ditentukan,C,"16 2/3% nilainya tepat sama dengan 1/6. Karena 1/6 × 240 = 40 pada kedua sisi, maka x = y."
 50,Kemampuan Numerik - Perbandingan Kuantitatif,"Diketahui:
 x = volume kubus dengan rusuk 4 cm
 y = volume balok berukuran 8 cm × 4 cm × 2 cm

@@ -15,12 +15,13 @@ export async function GET() {
       );
     }
 
-    // Retrieve answers from completed exam sessions
+    // Retrieve answers from completed exam sessions that have submitted feedback
     const answers = await db.examAnswer.findMany({
       where: {
         examSession: {
           userId,
           status: 'COMPLETED',
+          feedback: { isNot: null },
         },
       },
       select: {

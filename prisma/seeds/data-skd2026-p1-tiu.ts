@@ -11,11 +11,11 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
       text: 'Dalam evaluasi tiga tahun terakhir di Dinas Kependudukan Kecamatan Maju, setiap bulan yang menerapkan layanan jemput bola ke desa terpencil mencatat kenaikan pencetakan KTP-el rata-rata 42%, sedangkan bulan tanpa layanan jemput bola hanya naik 6%. Pada bulan Juli dan Agustus tahun ini, layanan jemput bola diperluas ke seluruh 18 desa di kecamatan tersebut. Simpulan induktif yang paling kuat didukung oleh data tersebut adalah...',
       explanation: 'Kunci Jawaban: C. Penalaran induktif menarik generalisasi atau prediksi yang paling didukung pola empiris sebelumnya. Karena setiap penerapan jemput bola mendorong lonjakan pencetakan KTP-el jauh lebih tinggi dibanding bulan tanpa jemput bola, perluasan ke seluruh 18 desa pada Juli–Agustus sangat mungkin menghasilkan peningkatan pencetakan KTP-el yang signifikan.',
       options: [
-        { key: 'A', text: 'Seluruh penduduk Kecamatan Maju dipastikan sudah memiliki KTP-el pada akhir Agustus', score: 0 },
-        { key: 'B', text: 'Layanan kantor kecamatan secara fisik tidak lagi dibutuhkan warga mulai September', score: 0 },
-        { key: 'C', text: 'Jumlah pencetakan KTP-el pada bulan Juli dan Agustus kemungkinan besar meningkat jauh lebih tinggi dibanding bulan tanpa jemput bola', score: 5 },
-        { key: 'D', text: 'Biaya operasional dinas pasti turun drastis karena seluruh petugas turun ke lapangan', score: 0 },
-        { key: 'E', text: 'Kenaikan 6% pada bulan biasa disebabkan oleh gangguan jaringan internet desa', score: 0 },
+        { key: 'A', text: 'Seluruh penduduk Kecamatan Maju dipastikan telah memiliki KTP-el paling lambat pada akhir Agustus nanti', score: 0 },
+        { key: 'B', text: 'Layanan administrasi kependudukan di kantor kecamatan secara fisik tidak lagi dibutuhkan mulai September', score: 0 },
+        { key: 'C', text: 'Pencetakan KTP-el pada Juli dan Agustus berpeluang naik jauh melampaui bulan tanpa jemput bola', score: 5 },
+        { key: 'D', text: 'Biaya operasional dinas dipastikan turun drastis karena seluruh petugas administrasi turun ke lapangan', score: 0 },
+        { key: 'E', text: 'Kenaikan rata-rata 6% pada bulan biasa semata-mata disebabkan oleh gangguan jaringan internet di desa', score: 0 },
       ],
     },
     {
@@ -25,11 +25,11 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
       text: 'Pengamatan terhadap 50 kedai kopi di sebuah kota menunjukkan pola berikut: 46 kedai yang menyediakan ruang kerja tenang dengan stopkontak di setiap meja mengalami kenaikan pelanggan mahasiswa dan pekerja lepas sebesar 35%, sementara 4 kedai tanpa fasilitas tersebut omzetnya stagnan. Generalisasi induktif yang paling tepat dan tidak berlebihan adalah...',
       explanation: 'Kunci Jawaban: B. Dalam penalaran induktif, simpulan tidak boleh melompat ke klaim mutlak ("pasti bangkrut", "seluruh kedai"). Fakta mendukung adanya kecenderungan kuat (korelasi positif) antara ketersediaan ruang kerja tenang berstopkontak dengan peningkatan pelanggan segmen mahasiswa dan pekerja lepas.',
       options: [
-        { key: 'A', text: 'Kedai kopi yang tidak menyediakan stopkontak pasti akan gulung tikar dalam satu tahun', score: 0 },
-        { key: 'B', text: 'Ketersediaan ruang kerja tenang dengan stopkontak cenderung berbanding lurus dengan peningkatan pelanggan mahasiswa dan pekerja lepas', score: 5 },
-        { key: 'C', text: 'Semua mahasiswa hanya datang ke kedai kopi untuk mencari aliran listrik gratis', score: 0 },
-        { key: 'D', text: 'Kualitas rasa kopi sama sekali tidak berpengaruh terhadap keputusan pelanggan memilih kedai', score: 0 },
-        { key: 'E', text: 'Keempat kedai yang stagnan pasti memiliki harga jual kopi lebih mahal', score: 0 },
+        { key: 'A', text: 'Kedai kopi yang tidak menyediakan fasilitas stopkontak dipastikan akan gulung tikar dalam waktu satu tahun', score: 0 },
+        { key: 'B', text: 'Ruang kerja tenang berstopkontak cenderung meningkatkan kunjungan mahasiswa dan pekerja lepas', score: 5 },
+        { key: 'C', text: 'Seluruh mahasiswa datang ke kedai kopi semata-mata untuk mencari koneksi dan aliran listrik gratis', score: 0 },
+        { key: 'D', text: 'Kualitas cita rasa kopi sama sekali tidak memengaruhi keputusan konsumen dalam memilih kedai kopi', score: 0 },
+        { key: 'E', text: 'Keempat kedai yang omzetnya stagnan dipastikan menetapkan harga jual minuman jauh lebih mahal', score: 0 },
       ],
     },
     {
@@ -39,11 +39,11 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
       text: 'Sebuah rumah sakit mencatat bahwa tingkat infeksi pascaoperasi menurun dari 4,8% menjadi 1,1% setelah tiga kebijakan dijalankan bersamaan: sterilisasi ruang berlapis sinar UV, audit kepatuhan cuci tangan perawat, dan pembatasan jumlah penjenguk. Jika rumah sakit lain hanya meniru pembatasan jumlah penjenguk tanpa dua kebijakan lainnya, kesimpulan induktif yang paling logis adalah...',
       explanation: 'Kunci Jawaban: D. Karena penurunan 4,8% ke 1,1% diamati ketika ketiga intervensi dilakukan bersamaan, mengadopsi hanya satu komponen tidak menjamin hasil penurunan sebesar 1,1% secara otomatis karena kontribusi faktor lain belum terisolasi.',
       options: [
-        { key: 'A', text: 'Tingkat infeksi di rumah sakit lain tersebut pasti langsung turun menjadi tepat 1,1%', score: 0 },
-        { key: 'B', text: 'Sterilisasi sinar UV terbukti tidak memiliki pengaruh apa pun terhadap infeksi', score: 0 },
-        { key: 'C', text: 'Pembatasan penjenguk selalu menjadi satu-satunya faktor penentu kesembuhan pasien', score: 0 },
-        { key: 'D', text: 'Belum dapat dipastikan penurunan infeksinya akan menyamai 1,1% karena efek ketiga kebijakan belum dipisahkan secara tersendiri', score: 5 },
-        { key: 'E', text: 'Rumah sakit lain tersebut akan mengalami kenaikan tingkat infeksi hingga di atas 4,8%', score: 0 },
+        { key: 'A', text: 'Tingkat infeksi pascaoperasi di rumah sakit lain tersebut pasti langsung turun menjadi tepat 1,1%', score: 0 },
+        { key: 'B', text: 'Sterilisasi ruangan dengan sinar UV terbukti tidak memiliki pengaruh apa pun terhadap pencegahan infeksi', score: 0 },
+        { key: 'C', text: 'Pembatasan jumlah penjenguk selalu menjadi satu-satunya faktor penentu kesembuhan pasien pascaoperasi', score: 0 },
+        { key: 'D', text: 'Penurunan infeksi belum tentu menyamai 1,1% karena kontribusi tiap kebijakan belum terisolasi', score: 5 },
+        { key: 'E', text: 'Rumah sakit lain tersebut justru akan mengalami lonjakan tingkat infeksi hingga jauh di atas 4,8%', score: 0 },
       ],
     },
     {
@@ -53,11 +53,11 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
       text: 'Data lima kali penyelenggaraan pelatihan pegawai menunjukkan bahwa peserta yang menyelesaikan modul pra-kelas daring memperoleh skor uji kompetensi akhir rata-rata 87, sedangkan peserta yang tidak mengerjakan modul pra-kelas memperoleh rata-rata 71. Pernyataan berikut yang melemahkan klaim bahwa "modul pra-kelas secara langsung menyebabkan skor tinggi" adalah...',
       explanation: 'Kunci Jawaban: E. Dalam penalaran induktif kausal, adanya variabel perancu (confounding variable) seperti motivasi dan disiplin belajar yang sudah tinggi sejak awal pada kelompok peserta tertentu melemahkan klaim hubungan sebab-akibat langsung.',
       options: [
-        { key: 'A', text: 'Modul pra-kelas dirancang oleh instruktur bersertifikat nasional', score: 0 },
-        { key: 'B', text: 'Durasi uji kompetensi akhir sama untuk seluruh peserta pelatihan', score: 0 },
-        { key: 'C', text: 'Skor kelulusan minimum pelatihan ditetapkan sebesar 75', score: 0 },
-        { key: 'D', text: 'Jumlah soal dalam uji kompetensi akhir selalu 50 butir pilihan ganda', score: 0 },
-        { key: 'E', text: 'Peserta yang mengerjakan modul pra-kelas umumnya memang memiliki motivasi belajar dan pengalaman dasar yang sudah tinggi sebelum pelatihan dimulai', score: 5 },
+        { key: 'A', text: 'Modul pra-kelas daring tersebut disusun oleh tim instruktur senior bersertifikat kompetensi nasional', score: 0 },
+        { key: 'B', text: 'Durasi pengerjaan uji kompetensi akhir ditetapkan sama persis bagi seluruh peserta pelatihan pegawai', score: 0 },
+        { key: 'C', text: 'Batas skor kelulusan minimum dalam uji kompetensi pelatihan pegawai tersebut ditetapkan sebesar 75', score: 0 },
+        { key: 'D', text: 'Jumlah butir soal dalam uji kompetensi akhir selalu terdiri atas lima puluh soal pilihan ganda', score: 0 },
+        { key: 'E', text: 'Peserta modul pra-kelas sejak awal memang bermotivasi dan berpengalaman dasar lebih tinggi', score: 5 },
       ],
     },
 
@@ -97,11 +97,11 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
       text: 'Semua laporan kinerja bulanan yang disetujui Inspektorat memuat lampiran bukti dukung lengkap. Beberapa laporan dari Unit Pengadaan memiliki lampiran bukti dukung lengkap, namun belum ditandatangani kepala unit. Simpulan yang tepat adalah...',
       explanation: 'Kunci Jawaban: B. Premis 1 hanya menyatakan "Semua A → B" (disetujui Inspektorat → lampiran lengkap), bukan sebaliknya (lampiran lengkap → disetujui Inspektorat). Jadi laporan Unit Pengadaan dengan lampiran lengkap mungkin saja sudah atau belum disetujui Inspektorat, sehingga belum tentu seluruh laporan tersebut disetujui Inspektorat.',
       options: [
-        { key: 'A', text: 'Semua laporan Unit Pengadaan yang lampirannya lengkap pasti disetujui Inspektorat', score: 0 },
-        { key: 'B', text: 'Laporan Unit Pengadaan yang memiliki lampiran lengkap belum tentu disetujui oleh Inspektorat', score: 5 },
-        { key: 'C', text: 'Tidak ada laporan Unit Pengadaan yang diperiksa oleh Inspektorat', score: 0 },
-        { key: 'D', text: 'Semua laporan yang ditandatangani kepala unit pasti ditolak Inspektorat', score: 0 },
-        { key: 'E', text: 'Semua laporan Inspektorat tidak memerlukan tanda tangan kepala unit', score: 0 },
+        { key: 'A', text: 'Semua laporan Unit Pengadaan yang lampirannya lengkap dipastikan sudah disetujui oleh Inspektorat', score: 0 },
+        { key: 'B', text: 'Laporan Unit Pengadaan berlampiran lengkap belum tentu disetujui oleh pihak Inspektorat', score: 5 },
+        { key: 'C', text: 'Tidak ada satu pun laporan kinerja dari Unit Pengadaan yang pernah diperiksa oleh Inspektorat', score: 0 },
+        { key: 'D', text: 'Semua laporan kinerja yang telah ditandatangani kepala unit pasti ditolak oleh Inspektorat', score: 0 },
+        { key: 'E', text: 'Seluruh laporan yang diperiksa Inspektorat tidak memerlukan tanda tangan dari kepala unit', score: 0 },
       ],
     },
     {
@@ -344,8 +344,8 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
       orderNumber: 54,
       category: 'TIU',
       subTopic: 'Soal Cerita',
-      text: 'Sebuah koperasi pegawai membeli 40 rim kertas HVS dengan total harga Rp2.000.000. Kertas tersebut dijual kembali secara eceran dengan keuntungan 25% dari harga beli. Namun, 4 rim rusak terkena rembesan air hujan sehingga tidak dapat dijual. Agar target keuntungan bersih 25% atas total modal awal tetap tercapai dari sisa rim yang layak jual, harga jual per rim yang baru harus sebesar...',
-      explanation: 'Kunci Jawaban: D. Total modal $= \\text{Rp}2.000.000$. Target pendapatan dengan untung 25% $= 1{,}25 \\times 2.000.000 = \\text{Rp}2.500.000$. Sisa rim layak jual $= 40 - 4 = 36$ rim? Tunggu: $2.500.000 / 36$ bukan bilangan bulat! Cek angka agar bulat rapi: jika yang rusak 0? Tidak, kalau 40 rim modal Rp1.800.000 (atau 36 rim terjual dari 40 rim: target Rp2.250.000 -> 2.250.000 / 36 = Rp62.500!). Mari gunakan total harga Rp1.800.000 agar pas Rp62.500 per rim! ($1{,}25 \\times 1.800.000 = 2.250.000$, dibagi $36 = \\text{Rp}62.500$).',
+      text: 'Sebuah koperasi pegawai membeli 40 rim kertas HVS dengan total harga Rp1.800.000. Namun, 4 rim rusak terkena rembesan air hujan sehingga tidak dapat dijual. Agar target keuntungan bersih 25% atas total modal awal tetap tercapai dari sisa rim yang layak jual, harga jual per rim harus ditetapkan sebesar...',
+      explanation: 'Kunci Jawaban: D. Total modal $= \\text{Rp}1.800.000$. Target total penerimaan untuk untung 25% $= 125\\% \\times \\text{Rp}1.800.000 = \\text{Rp}2.250.000$. Sisa kertas yang layak jual $= 40 - 4 = 36$ rim. Harga jual per rim $= \\frac{2.250.000}{36} = \\text{Rp}62.500$.',
       options: [
         { key: 'A', text: 'Rp56.250', score: 0 },
         { key: 'B', text: 'Rp58.000', score: 0 },
@@ -380,11 +380,6 @@ export function buildTiu2026Paket1(figuralSpecs: FiguralQuestionSpec[]): SeedQue
     'Enam berkas proyek (P, Q, R, S, T, U) harus diaudit secara berurutan dari urutan ke-1 hingga ke-6 dengan aturan:\n1) Berkas P diaudit setelah S, tetapi sebelum R.\n2) Berkas T diaudit tepat sebelum Q.\n3) Berkas U diaudit pada urutan terakhir (ke-6).\n4) Berkas S berada pada urutan ke-3.\n\nBerkas manakah yang PASTI berada pada urutan ke-1?';
   nonFigural[9].explanation =
     'Kunci Jawaban: D. Diketahui S = 3 dan U = 6. Karena P dan R berada setelah S (3), keduanya harus menempati urutan 4 dan 5 (P = 4, R = 5). Tersisa urutan ke-1 dan ke-2 yang wajib diisi pasangan berurutan T tepat sebelum Q (T = 1, Q = 2). Jadi urutan ke-1 pasti Berkas T.';
-
-  nonFigural[15].text =
-    'Sebuah koperasi pegawai membeli 40 rim kertas HVS dengan total harga Rp1.800.000. Namun, 4 rim rusak terkena rembesan air hujan sehingga tidak dapat dijual. Agar target keuntungan bersih 25% atas total modal awal tetap tercapai dari sisa rim yang layak jual, harga jual per rim harus ditetapkan sebesar...';
-  nonFigural[15].explanation =
-    'Kunci Jawaban: D. Total modal $= \\text{Rp}1.800.000$. Target total penerimaan untuk untung 25% $= 125\\% \\times \\text{Rp}1.800.000 = \\text{Rp}2.250.000$. Sisa kertas yang layak jual $= 40 - 4 = 36$ rim. Harga jual per rim $= \\frac{2.250.000}{36} = \\text{Rp}62.500$.';
 
   const figuralQuestions: SeedQuestion2026[] = figuralSpecs.map((f) => ({
     orderNumber: f.orderNumber,

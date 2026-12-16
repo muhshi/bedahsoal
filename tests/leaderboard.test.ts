@@ -163,6 +163,7 @@ describe('Leaderboard Engine & Privacy (Official BKN Tie-Breaker)', () => {
         status: 'COMPLETED',
         attemptNumber: 1,
         rankEligible: true,
+        feedback: { isNot: null },
       });
 
       const data = await res.json();

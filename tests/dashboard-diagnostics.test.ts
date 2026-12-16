@@ -1,4 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { db } from '@/lib/db';
 
 vi.mock('@/lib/db', () => ({
   db: {
@@ -26,9 +27,20 @@ vi.mock('@/auth', () => ({
 import { GET } from '../src/app/api/user/diagnostics/route';
 
 describe('GET /api/user/diagnostics', () => {
-  it('returns 200 with diagnostics array', async () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('returns 200 with diagnostics array and enforces feedback gate in query', async () => {
     const res = await GET();
     expect(res.status).toBe(200);
+
+    const findManyArgs = vi.mocked(db.examAnswer.findMany).mock.calls[0][0] as any;
+    expect(findManyArgs.where.examSession).toMatchObject({
+      userId: 'test-user-1',
+      status: 'COMPLETED',
+      feedback: { isNot: null },
+    });
 
     const json = await res.json();
     expect(json).toHaveProperty('success', true);

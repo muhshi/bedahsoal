@@ -437,16 +437,18 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
     });
   });
 
-  describe('10. Psychometric Anti-Bias Guards (Calibrated SKD Packages)', () => {
+  describe('10. Psychometric Anti-Bias Guards (All SKD Packages)', () => {
     it.each([
       'skd-cpns-2026-prediksi-1',
       'skd-cpns-2026-prediksi-2',
       'skd-cpns-2026-hots-3',
+      'skd-cpns-2026-kemenpan-4',
+      'skd-cpns-medium-110',
       'skd-cpns-hard-110',
       'skd-cpns-akbar-paket-2',
       'skd-cpns-mastery-110',
     ])(
-      'ensures "%s" eliminates option-length cues in TWK and TKP',
+      'ensures "%s" eliminates strict option-length cues in TWK, TIU, and TKP',
       async (slug) => {
         const pkg = await prisma.package.findUnique({
           where: { slug },
@@ -465,22 +467,50 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
         expect(pkg).not.toBeNull();
         const qs = pkg!.tryouts[0].questions;
 
+        const countStrictlyLongestBest = (items: typeof qs) =>
+          items.filter((q) => {
+            const sorted = [...q.options].sort((a, b) => b.score - a.score);
+            const bestLen = sorted[0].text.trim().length;
+            const othersMaxLen = Math.max(...sorted.slice(1).map((o) => o.text.trim().length));
+            return bestLen > othersMaxLen;
+          }).length;
+
         const twk = qs.filter((q) => q.category === 'TWK');
-        const twkLongestBest = twk.filter((q) => {
-          const best = q.options.reduce((a, b) => (b.score > a.score ? b : a));
-          const longest = q.options.reduce((a, b) => (b.text.length > a.text.length ? b : a));
-          return best.id === longest.id;
-        }).length;
-        expect(twkLongestBest).toBeLessThanOrEqual(10);
+        expect(countStrictlyLongestBest(twk)).toBeLessThanOrEqual(7);
+
+        const tiu = qs.filter((q) => q.category === 'TIU');
+        expect(countStrictlyLongestBest(tiu)).toBeLessThanOrEqual(6);
 
         const tkp = qs.filter((q) => q.category === 'TKP');
-        const tkpLongestBest = tkp.filter((q) => {
-          const best = q.options.reduce((a, b) => (b.score > a.score ? b : a));
-          const longest = q.options.reduce((a, b) => (b.text.length > a.text.length ? b : a));
-          return best.id === longest.id;
-        }).length;
-        expect(tkpLongestBest).toBeLessThanOrEqual(14);
+        expect(countStrictlyLongestBest(tkp)).toBeLessThanOrEqual(11);
       }
     );
+
+    it('ensures "simulasi-tiu-60-mastery" eliminates strict option-length cues', async () => {
+      const pkg = await prisma.package.findUnique({
+        where: { slug: 'simulasi-tiu-60-mastery' },
+        include: {
+          tryouts: {
+            include: {
+              questions: {
+                orderBy: { orderNumber: 'asc' },
+                include: { options: { orderBy: { key: 'asc' } } },
+              },
+            },
+          },
+        },
+      });
+
+      expect(pkg).not.toBeNull();
+      const qs = pkg!.tryouts[0].questions;
+      const strictlyLongestBest = qs.filter((q) => {
+        const sorted = [...q.options].sort((a, b) => b.score - a.score);
+        const bestLen = sorted[0].text.trim().length;
+        const othersMaxLen = Math.max(...sorted.slice(1).map((o) => o.text.trim().length));
+        return bestLen > othersMaxLen;
+      }).length;
+
+      expect(strictlyLongestBest).toBeLessThanOrEqual(10);
+    });
   });
 });
