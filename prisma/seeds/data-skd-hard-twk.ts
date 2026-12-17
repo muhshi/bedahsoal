@@ -226,15 +226,15 @@ export const twkQuestionsHard: SeedQuestion[] = [
     orderNumber: 15,
     category: 'TWK',
     subTopic: 'Bela Negara',
-    text: 'Pasal 30 Ayat (3) dan Ayat (4) UUD NRI 1945 secara eksplisit membedakan tugas konstitusional TNI dan Polri. Pemisahan peran keduanya setelah reformasi bertujuan menegaskan bahwa...',
+    text: 'Ketika terjadi konflik sosial berskala besar yang mengancam objek vital nasional sekaligus mengganggu ketertiban warga sipil, pemerintah daerah meminta dukungan aparat keamanan. Berdasarkan prinsip pemisahan kewenangan Pasal 30 Ayat (3) dan (4) UUD NRI 1945 serta UU TNI, tata kelola pengerahan aparat yang sesuai konstitusi adalah...',
     explanation:
-      'Kunci Jawaban: E. Berdasarkan Pasal 30 Ayat (3) dan (4) UUD 1945: TNI bertugas mempertahankan, melindungi, dan memelihara keutuhan dan kedaulatan negara (alat pertahanan negara), sedangkan Polri sebagai alat negara yang menjaga keamanan dan ketertiban masyarakat bertugas melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum.',
+      'Kunci Jawaban: E. Sesuai Pasal 30 Ayat (3) dan (4) UUD NRI 1945, penanganan keamanan dan ketertiban masyarakat sipil berada pada domain utama Polri, sementara keterlibatan TNI dalam Operasi Militer Selain Perang (OMSP) untuk perbantuan hanya dapat dilakukan berdasarkan keputusan politik negara guna menjaga supremasi sipil dan batas kewenangan konstitusional.',
     options: [
-      { key: 'A', text: 'TNI menangani penyidikan kejahatan lintas negara di wilayah sipil, sedangkan Polri berfokus pada pengamanan perbatasan darat', score: 0 },
-      { key: 'B', text: 'Polri berada di bawah koordinasi operasional Panglima TNI saat melaksanakan penegakan hukum ketertiban umum di daerah rawan', score: 0 },
-      { key: 'C', text: 'Pemisahan fungsi berarti kedua institusi dilarang melaksanakan operasi bantuan kemanusiaan secara terpadu saat bencana alam', score: 0 },
-      { key: 'D', text: 'Kedua institusi berbagi kewenangan peradilan pidana umum sekaligus menjaga pertahanan militer dari ancaman agresi eksternal', score: 0 },
-      { key: 'E', text: 'TNI berfokus menjaga keutuhan dan kedaulatan negara, sedangkan Polri menjaga keamanan, ketertiban, dan penegakan hukum sipil', score: 5 },
+      { key: 'A', text: 'Kepala daerah langsung mengambil alih komando operasional TNI dan Polri secara bersamaan demi efektivitas lapangan', score: 0 },
+      { key: 'B', text: 'TNI langsung mengambil alih penyidikan pidana terhadap pelaku kerusuhan sipil tanpa menunggu keputusan politik negara', score: 0 },
+      { key: 'C', text: 'Polri menarik seluruh personelnya dari lokasi konflik agar penanganan sepenuhnya diselesaikan melalui pendekatan militer', score: 0 },
+      { key: 'D', text: 'Kedua institusi dilarang berkoordinasi dalam situasi apa pun karena pemisahan fungsi meniadakan mekanisme perbantuan', score: 0 },
+      { key: 'E', text: 'Polri memimpin penegakan hukum ketertiban sipil, sementara perbantuan TNI berjalan atas dasar keputusan politik negara', score: 5 },
     ],
   },
   {

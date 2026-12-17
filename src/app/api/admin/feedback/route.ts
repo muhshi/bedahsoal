@@ -59,7 +59,10 @@ export async function GET(_request: NextRequest) {
     });
 
     const total = feedbacks.length;
-    const avgUiFlowRating = computeAverage(feedbacks.map((f) => f.uiFlowRating));
+    const uiFlowRatings = feedbacks
+      .map((f) => f.uiFlowRating)
+      .filter((v): v is number => typeof v === 'number');
+    const avgUiFlowRating = computeAverage(uiFlowRatings);
     const avgDifficultyRating = computeAverage(feedbacks.map((f) => f.difficultyRating));
 
     const items = feedbacks.map((fb) => ({

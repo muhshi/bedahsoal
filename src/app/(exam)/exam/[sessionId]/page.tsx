@@ -75,6 +75,7 @@ function ExamPlayer({ params }: ExamPageProps) {
   const [isSavedLocally, setIsSavedLocally] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [requiresFeedback, setRequiresFeedback] = useState(false);
+  const [hasRatedUiFlow, setHasRatedUiFlow] = useState(false);
   const [completedTitle, setCompletedTitle] = useState<string | undefined>(undefined);
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [reviewData, setReviewData] = useState<ExamReviewDTO | null>(null);
@@ -160,6 +161,7 @@ function ExamPlayer({ params }: ExamPageProps) {
             setIsSubmitted(true);
             if (data.requiresFeedback) {
               setRequiresFeedback(true);
+              setHasRatedUiFlow(Boolean(data.hasRatedUiFlow));
               setSubmitResult(null);
             } else {
               setRequiresFeedback(false);
@@ -395,6 +397,7 @@ function ExamPlayer({ params }: ExamPageProps) {
       setIsSubmitted(true);
       if (data.requiresFeedback) {
         setRequiresFeedback(true);
+        setHasRatedUiFlow(Boolean(data.hasRatedUiFlow));
         setSubmitResult(null);
       } else {
         setRequiresFeedback(false);
@@ -484,6 +487,7 @@ function ExamPlayer({ params }: ExamPageProps) {
       <ExamFeedbackGate
         sessionId={sessionId}
         tryoutTitle={completedTitle || examMeta?.title}
+        hasRatedUiFlow={hasRatedUiFlow}
         onFeedbackSubmitted={(unlocked) => {
           setSubmitResult(unlocked);
           setRequiresFeedback(false);

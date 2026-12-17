@@ -80,6 +80,7 @@ export function CategorizedCatalog({
   const [freeOnly, setFreeOnly] = useState<boolean>(FREE_BETA_MODE ? false : initialFreeOnly);
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery || '');
   const [viewMode, setViewMode] = useState<'cards' | 'ledger'>(initialView);
+  const [examMode, setExamMode] = useState<'SIMULASI' | 'LATIHAN'>('SIMULASI');
   const [selectedPackage, setSelectedPackage] = useState<PackageData | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [ownedPackageIds, setOwnedPackageIds] = useState<Set<string>>(() => {
@@ -158,11 +159,12 @@ export function CategorizedCatalog({
       return (
         <StartExamButton
           tryoutId={pkg.tryouts[0]?.id || 'tryout-tiu-60'}
-          label="Mulai Ujian"
+          mode={examMode}
+          label={examMode === 'LATIHAN' ? 'Mulai Latihan' : 'Mulai Ujian'}
           className={
             compact
-              ? 'inline-flex items-center justify-center gap-1 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider bg-[#191713] text-[#fbf8f0] hover:bg-[#23415c] border border-[#191713] transition cursor-pointer whitespace-nowrap'
-              : 'inline-flex items-center justify-center gap-1.5 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-[#191713] text-[#fbf8f0] hover:bg-[#23415c] active:translate-y-0.5 border border-[#191713] shadow-paper transition cursor-pointer'
+              ? 'inline-flex items-center justify-center gap-1 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider bg-ink text-paper hover:bg-blue-ink border border-ink transition cursor-pointer whitespace-nowrap'
+              : 'inline-flex items-center justify-center gap-1.5 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-ink text-paper hover:bg-red-stamp active:translate-y-0.5 border border-ink shadow-paper transition cursor-pointer'
           }
         />
       );
@@ -290,6 +292,53 @@ export function CategorizedCatalog({
             </button>
           );
         })}
+      </div>
+
+      {/* Exam Mode Selector (Simulasi Resmi vs Mode Latihan) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-line-strong bg-white px-4 py-3">
+        <div className="space-y-0.5">
+          <p className="font-sans text-xs font-semibold text-ink">
+            Mode Pengerjaan:{' '}
+            <span className="text-red-stamp">
+              {examMode === 'SIMULASI' ? 'Simulasi Resmi BKN' : 'Mode Latihan Interaktif'}
+            </span>
+          </p>
+          <p className="font-sans text-xs text-ink-2">
+            {examMode === 'SIMULASI'
+              ? 'Timer ketat, kunci terkunci selama ujian, percobaan ke-1 masuk Peringkat Nasional.'
+              : 'Bisa cek kunci & pembahasan langsung tiap soal setelah menjawab (tidak masuk peringkat).'}
+          </p>
+        </div>
+        <div
+          className="inline-flex shrink-0 border border-line-strong bg-paper p-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider"
+          role="group"
+          aria-label="Pilih mode pengerjaan ujian"
+        >
+          <button
+            type="button"
+            aria-pressed={examMode === 'SIMULASI'}
+            onClick={() => setExamMode('SIMULASI')}
+            className={`cursor-pointer px-3 py-1.5 transition ${
+              examMode === 'SIMULASI'
+                ? 'bg-ink text-paper'
+                : 'text-ink-2 hover:text-ink'
+            }`}
+          >
+            Simulasi
+          </button>
+          <button
+            type="button"
+            aria-pressed={examMode === 'LATIHAN'}
+            onClick={() => setExamMode('LATIHAN')}
+            className={`cursor-pointer px-3 py-1.5 transition ${
+              examMode === 'LATIHAN'
+                ? 'bg-green-stamp text-paper'
+                : 'text-ink-2 hover:text-ink'
+            }`}
+          >
+            Latihan
+          </button>
+        </div>
       </div>
 
       {/* Sub-filters (Edition & Free) + View Switcher (Kartu / Indeks Ringkas) */}
@@ -566,23 +615,17 @@ export function CategorizedCatalog({
                     return (
                       <article
                         key={pkg.id}
-                        className="relative flex flex-col justify-between bg-[#fbf8f0] border border-[#191713] p-5 sm:p-6 shadow-paper shadow-paper-hover transition-all duration-150 group"
+                        className="relative flex flex-col justify-between editorial-card editorial-card-hover p-5 sm:p-6 group"
                       >
-                        {/* Left accent line for track color */}
-                        <div
-                          className="absolute left-0 top-0 bottom-0 w-1.5"
-                          style={{ backgroundColor: meta.accentColor }}
-                        />
-
-                        <div className="space-y-4 pl-1">
+                        <div className="space-y-4">
                           {/* Top Metadata Row: Index, Category Tag, Edition & Stamp Badge */}
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-mono text-[10px] font-bold tracking-wider text-[#7a7365]">
+                              <span className="font-mono text-[10.5px] font-semibold tracking-wider text-ink-3 tabular-nums">
                                 {cardIndexNumber} / {meta.shortName}
                               </span>
                               <span
-                                className={`font-mono text-[9px] font-bold tracking-wider uppercase px-1.5 py-0.5 border ${editionBadge.toneClass}`}
+                                className={`font-mono text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 border ${editionBadge.toneClass}`}
                               >
                                 {editionBadge.label}
                               </span>
@@ -605,19 +648,19 @@ export function CategorizedCatalog({
                           </div>
 
                           {/* Title */}
-                          <h4 className="font-serif text-xl font-bold text-[#191713] leading-snug group-hover:text-[#c4402a] transition-colors">
+                          <h4 className="font-serif text-xl font-bold text-ink leading-snug group-hover:text-red-stamp transition-colors">
                             {pkg.title}
                           </h4>
 
                           {/* Description */}
-                          <p className="font-sans text-xs text-[#4b463d] line-clamp-3 leading-relaxed">
+                          <p className="font-sans text-xs sm:text-[13px] text-ink-2 line-clamp-3 leading-relaxed">
                             {pkg.description ||
                               'Paket simulasi komprehensif lengkap dengan timer server, passing grade resmi, dan pembahasan mendalam.'}
                           </p>
 
                           {/* Question Count & Duration Pill */}
-                          <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px]">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#eae3d2] border border-[#d2c8b2] text-[#191713] font-bold tracking-wide">
+                          <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px] tabular-nums">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-paper border border-line text-ink font-semibold tracking-wide">
                               <Clock className="w-3.5 h-3.5 text-[#7a7365]" />
                               <span>{totalDuration} MENIT</span>
                             </span>

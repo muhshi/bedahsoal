@@ -12,7 +12,7 @@ export interface UnlockedExamResult {
 }
 
 export interface ExamFeedbackInput {
-  uiFlowRating: number;
+  uiFlowRating?: number | null;
   difficultyRating: number;
   suggestion: string;
 }
@@ -20,6 +20,7 @@ export interface ExamFeedbackInput {
 interface ExamFeedbackGateProps {
   sessionId: string;
   tryoutTitle?: string;
+  hasRatedUiFlow?: boolean;
   onFeedbackSubmitted: (result: UnlockedExamResult) => void;
 }
 
@@ -40,17 +41,25 @@ const DIFFICULTY_LABELS = [
 ];
 
 export function validateExamFeedback(
-  uiFlowRating: number,
+  uiFlowRating: number | null | undefined,
   difficultyRating: number,
-  suggestion: string
+  suggestion: string,
+  hasRatedUiFlow = false
 ): string | null {
-  if (!Number.isInteger(uiFlowRating) || uiFlowRating < 1 || uiFlowRating > 5) {
-    return 'Pilih penilaian tampilan & alur aplikasi terlebih dahulu (1–5).';
+  if (!hasRatedUiFlow) {
+    if (
+      typeof uiFlowRating !== 'number' ||
+      !Number.isInteger(uiFlowRating) ||
+      uiFlowRating < 1 ||
+      uiFlowRating > 5
+    ) {
+      return 'Pilih penilaian tampilan & alur aplikasi terlebih dahulu (1–5).';
+    }
   }
   if (!Number.isInteger(difficultyRating) || difficultyRating < 1 || difficultyRating > 5) {
     return 'Pilih penilaian tingkat kesulitan soal terlebih dahulu (1–5).';
   }
-  if (suggestion.trim().length < 10) {
+  if (!hasRatedUiFlow && suggestion.trim().length < 10) {
     return 'Mohon isi saran/masukan minimal 10 karakter agar kami bisa memperbaiki platform.';
   }
   return null;
@@ -60,14 +69,18 @@ export async function submitExamFeedback(
   sessionId: string,
   input: ExamFeedbackInput
 ): Promise<UnlockedExamResult> {
+  const payload: Record<string, unknown> = {
+    ...(typeof input.uiFlowRating === 'number' && input.uiFlowRating >= 1
+      ? { uiFlowRating: input.uiFlowRating }
+      : {}),
+    difficultyRating: input.difficultyRating,
+    suggestion: input.suggestion.trim(),
+  };
+
   const res = await fetch(`/api/sessions/${sessionId}/feedback`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      uiFlowRating: input.uiFlowRating,
-      difficultyRating: input.difficultyRating,
-      suggestion: input.suggestion.trim(),
-    }),
+    body: JSON.stringify(payload),
   });
 
   let data: Record<string, unknown> = {};
@@ -99,6 +112,7 @@ export async function submitExamFeedback(
 export function ExamFeedbackGate({
   sessionId,
   tryoutTitle,
+  hasRatedUiFlow = false,
   onFeedbackSubmitted,
 }: ExamFeedbackGateProps) {
   const [uiFlowRating, setUiFlowRating] = useState<number>(0);
@@ -111,7 +125,12 @@ export function ExamFeedbackGate({
     e.preventDefault();
     setError(null);
 
-    const validationError = validateExamFeedback(uiFlowRating, difficultyRating, suggestion);
+    const validationError = validateExamFeedback(
+      hasRatedUiFlow ? null : uiFlowRating,
+      difficultyRating,
+      suggestion,
+      hasRatedUiFlow
+    );
     if (validationError) {
       setError(validationError);
       return;
@@ -120,7 +139,7 @@ export function ExamFeedbackGate({
     try {
       setSubmitting(true);
       const unlockedResult = await submitExamFeedback(sessionId, {
-        uiFlowRating,
+        uiFlowRating: hasRatedUiFlow ? null : uiFlowRating,
         difficultyRating,
         suggestion,
       });
@@ -158,37 +177,45 @@ export function ExamFeedbackGate({
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-          {/* 1. Tampilan & Flow Aplikasi */}
-          <fieldset className="space-y-2.5">
-            <legend className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-ink">
-              1. Bagaimana Tampilan &amp; Alur Pengerjaan Aplikasi?
-            </legend>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
-              {UI_FLOW_LABELS.map((item) => {
-                const active = uiFlowRating === item.value;
-                return (
-                  <button
-                    key={item.value}
-                    type="button"
-                    onClick={() => setUiFlowRating(item.value)}
-                    aria-pressed={active}
-                    className={`cursor-pointer border px-2.5 py-2.5 text-left font-mono text-[10px] font-semibold transition sm:text-center ${
-                      active
-                        ? 'border-ink bg-ink text-paper shadow-[2px_2px_0px_#c4402a]'
-                        : 'border-line-strong bg-paper text-ink-2 hover:border-ink hover:bg-paper-2'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+          {hasRatedUiFlow ? (
+            <div className="border border-green-stamp/40 bg-green-stamp/5 px-4 py-3 font-sans text-xs text-green-stamp">
+              Penilaian tampilan &amp; alur aplikasi sudah tercatat sebelumnya. Kali ini cukup beri nilai singkat untuk kualitas soal paket ini.
             </div>
-          </fieldset>
+          ) : (
+            /* 1. Tampilan & Flow Aplikasi (hanya ditanyakan sekali per user) */
+            <fieldset className="space-y-2.5">
+              <legend className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+                1. Bagaimana Tampilan &amp; Alur Pengerjaan Aplikasi?
+              </legend>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+                {UI_FLOW_LABELS.map((item) => {
+                  const active = uiFlowRating === item.value;
+                  return (
+                    <button
+                      key={item.value}
+                      type="button"
+                      onClick={() => setUiFlowRating(item.value)}
+                      aria-pressed={active}
+                      className={`cursor-pointer border px-2.5 py-2.5 text-left font-mono text-[10.5px] font-semibold transition sm:text-center ${
+                        active
+                          ? 'border-ink bg-ink text-paper shadow-[2px_2px_0px_#c4402a]'
+                          : 'border-line-strong bg-paper text-ink-2 hover:border-ink hover:bg-paper-2'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
 
           {/* 2. Kesulitan Soal */}
           <fieldset className="space-y-2.5">
-            <legend className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-ink">
-              2. Bagaimana Tingkat Kesulitan Soal Dibanding Ekspektasi CPNS?
+            <legend className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+              {hasRatedUiFlow
+                ? '1. Bagaimana Tingkat Kesulitan Soal Paket Ini Dibanding Ekspektasi CPNS?'
+                : '2. Bagaimana Tingkat Kesulitan Soal Dibanding Ekspektasi CPNS?'}
             </legend>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
               {DIFFICULTY_LABELS.map((item) => {
@@ -199,7 +226,7 @@ export function ExamFeedbackGate({
                     type="button"
                     onClick={() => setDifficultyRating(item.value)}
                     aria-pressed={active}
-                    className={`cursor-pointer border px-2.5 py-2.5 text-left font-mono text-[10px] font-semibold transition sm:text-center ${
+                    className={`cursor-pointer border px-2.5 py-2.5 text-left font-mono text-[10.5px] font-semibold transition sm:text-center ${
                       active
                         ? 'border-ink bg-ink text-paper shadow-[2px_2px_0px_#c4402a]'
                         : 'border-line-strong bg-paper text-ink-2 hover:border-ink hover:bg-paper-2'
@@ -216,20 +243,26 @@ export function ExamFeedbackGate({
           <div className="space-y-2">
             <label
               htmlFor="feedback-suggestion"
-              className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-ink"
+              className="block font-mono text-[11px] font-bold uppercase tracking-wider text-ink"
             >
-              3. Saran Perbaikan (Tampilan, Alur, Bug, atau Kualitas Soal)
+              {hasRatedUiFlow
+                ? '2. Catatan Khusus Soal Paket Ini (Opsional)'
+                : '3. Saran Perbaikan (Tampilan, Alur, Bug, atau Kualitas Soal)'}
             </label>
             <textarea
               id="feedback-suggestion"
-              rows={4}
+              rows={hasRatedUiFlow ? 3 : 4}
               value={suggestion}
               onChange={(e) => setSuggestion(e.target.value)}
-              placeholder="Contoh: Navigasi soal nyaman di HP, tapi soal TIU nomor tertentu terasa kurang jelas gambarnya / waktu terlalu mepet..."
-              className="w-full border border-ink bg-paper p-3.5 font-sans text-xs text-ink placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-ink/20 sm:text-sm"
+              placeholder={
+                hasRatedUiFlow
+                  ? 'Opsional: tulis jika ada nomor soal terasa ambigu, terlalu mudah/sulit, atau ada saran pembahasan...'
+                  : 'Contoh: Navigasi soal nyaman di HP, tapi soal TIU nomor tertentu terasa kurang jelas gambarnya / waktu terlalu mepet...'
+              }
+              className="w-full border border-line-strong bg-paper p-3.5 font-sans text-xs text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15 sm:text-sm"
             />
-            <div className="flex justify-between font-mono text-[9.5px] text-ink-3">
-              <span>Minimal 10 karakter</span>
+            <div className="flex justify-between font-mono text-[10px] text-ink-3">
+              <span>{hasRatedUiFlow ? 'Opsional — boleh langsung buka hasil' : 'Minimal 10 karakter'}</span>
               <span>{suggestion.trim().length} karakter</span>
             </div>
           </div>

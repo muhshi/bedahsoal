@@ -29,11 +29,17 @@ export async function POST(
       return NextResponse.json({ error: 'Format body request tidak valid' }, { status: 400 });
     }
 
-    const uiFlowRating = parseRating(body.uiFlowRating);
+    const rawUiFlow = body.uiFlowRating;
+    const hasUiFlowInput =
+      rawUiFlow !== undefined && rawUiFlow !== null && rawUiFlow !== '' && rawUiFlow !== 0;
+    const uiFlowRating = hasUiFlowInput ? parseRating(rawUiFlow) : null;
     const difficultyRating = parseRating(body.difficultyRating);
     const suggestion = typeof body.suggestion === 'string' ? body.suggestion.trim() : '';
 
-    if (!Number.isInteger(uiFlowRating) || uiFlowRating < 1 || uiFlowRating > 5) {
+    if (
+      hasUiFlowInput &&
+      (!Number.isInteger(uiFlowRating) || (uiFlowRating as number) < 1 || (uiFlowRating as number) > 5)
+    ) {
       return NextResponse.json(
         { error: 'Penilaian tampilan & alur aplikasi wajib diisi (skala 1–5).' },
         { status: 400 }
@@ -47,16 +53,16 @@ export async function POST(
       );
     }
 
-    if (suggestion.length < 10) {
+    if (suggestion.length > MAX_SUGGESTION_LENGTH) {
       return NextResponse.json(
-        { error: 'Mohon tulis saran atau masukan minimal 10 karakter sebelum melihat hasil.' },
+        { error: `Saran atau masukan maksimal ${MAX_SUGGESTION_LENGTH} karakter.` },
         { status: 400 }
       );
     }
 
-    if (suggestion.length > MAX_SUGGESTION_LENGTH) {
+    if (hasUiFlowInput && suggestion.length < 10) {
       return NextResponse.json(
-        { error: `Saran atau masukan maksimal ${MAX_SUGGESTION_LENGTH} karakter.` },
+        { error: 'Mohon tulis saran atau masukan minimal 10 karakter sebelum melihat hasil.' },
         { status: 400 }
       );
     }
@@ -101,6 +107,31 @@ export async function POST(
         { error: 'Feedback hanya dapat dikirim setelah ujian diselesaikan.' },
         { status: 403 }
       );
+    }
+
+    // Check if user has previously rated UI/flow so repeat sessions are lighter
+    let hasRatedUiFlow = false;
+    if (typeof db.examFeedback?.findFirst === 'function') {
+      const priorUi = await db.examFeedback.findFirst({
+        where: { userId: authenticatedUserId, uiFlowRating: { not: null } },
+        select: { id: true },
+      });
+      hasRatedUiFlow = Boolean(priorUi);
+    }
+
+    if (!hasRatedUiFlow) {
+      if (uiFlowRating === null) {
+        return NextResponse.json(
+          { error: 'Penilaian tampilan & alur aplikasi wajib diisi (skala 1–5).' },
+          { status: 400 }
+        );
+      }
+      if (suggestion.length < 10) {
+        return NextResponse.json(
+          { error: 'Mohon tulis saran atau masukan minimal 10 karakter sebelum melihat hasil.' },
+          { status: 400 }
+        );
+      }
     }
 
     await db.examFeedback.upsert({

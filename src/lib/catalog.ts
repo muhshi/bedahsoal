@@ -154,8 +154,8 @@ export function getEditionBadgeMeta(edition: PackageEdition): {
       };
     case 'CLASSIC':
       return {
-        label: 'ARSIP KLASIK',
-        toneClass: 'border-[#b9ac91] bg-[#eae3d2] text-[#4b463d]',
+        label: 'FORMAT 2026 · LEVEL',
+        toneClass: 'border-line-strong bg-paper-2 text-ink-2',
       };
     case 'STANDARD':
     default:

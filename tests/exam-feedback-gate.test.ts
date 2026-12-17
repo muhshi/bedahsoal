@@ -82,6 +82,24 @@ describe('ExamFeedbackGate UI', () => {
     });
   });
 
+  it('hides UI/flow rating and makes suggestion optional when user already rated UI previously', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(ExamFeedbackGate, {
+        sessionId: 'sess-2',
+        tryoutTitle: 'SKD CPNS 2026 Paket 2',
+        hasRatedUiFlow: true,
+        onFeedbackSubmitted: vi.fn(),
+      })
+    );
+
+    expect(html).not.toContain('Bagaimana Tampilan &amp; Alur Pengerjaan Aplikasi?');
+    expect(html).toContain('Tingkat Kesulitan Soal Paket Ini');
+    expect(html).toContain('Opsional');
+
+    expect(validateExamFeedback(null, 0, '', true)).toContain('kesulitan');
+    expect(validateExamFeedback(null, 4, '', true)).toBeNull();
+  });
+
   it('surfaces server error messages cleanly when feedback submission fails', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({
       ok: false,

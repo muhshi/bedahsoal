@@ -3,6 +3,8 @@ import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
 import { seedAllMultiExams } from './seeds';
+import { generateExtendedFiguralSpecs } from './seeds/figural-svg-extended';
+import { upgradeTiu60To2026 } from './seeds/skd-2026-upgrades';
 
 const prisma = new PrismaClient();
 
@@ -26,11 +28,16 @@ async function main() {
   // 2. Create or update Default Package
   const pkg = await prisma.package.upsert({
     where: { slug: 'simulasi-tiu-60-mastery' },
-    update: {},
+    update: {
+      title: 'Simulasi Mandiri TIU 60 Soal Format 2026 (Induktif, Numerik, Figural)',
+      description:
+        'Paket drill intensif 60 butir soal TIU Format Terbaru 2026 (KepmenPANRB 674/2026): Penalaran Induktif, Kecukupan Data, Silogisme, Analitis, Numerik Cepat, dan 10 soal Figural visual SVG lengkap dengan pembahasan.',
+    },
     create: {
-      title: 'Simulasi Mandiri TIU 60 Soal (Verbal, Numerik, Figural)',
+      title: 'Simulasi Mandiri TIU 60 Soal Format 2026 (Induktif, Numerik, Figural)',
       slug: 'simulasi-tiu-60-mastery',
-      description: 'Paket simulasi lengkap 60 butir soal TIU mencakup Analogi, Silogisme, Analitis, Deret, Berhitung, dan Soal Cerita beserta pembahasan mendalam.',
+      description:
+        'Paket drill intensif 60 butir soal TIU Format Terbaru 2026 (KepmenPANRB 674/2026): Penalaran Induktif, Kecukupan Data, Silogisme, Analitis, Numerik Cepat, dan 10 soal Figural visual SVG lengkap dengan pembahasan.',
       price: 0,
       isFree: true,
       isActive: true,
@@ -68,69 +75,57 @@ async function main() {
     trim: true,
   }) as Array<Record<string, string>>;
 
-  console.log(`📖 Found ${records.length} questions in CSV. Importing to database...`);
+  console.log(`📖 Found ${records.length} questions in CSV. Upgrading to TIU Format 2026 (Induktif + Kecukupan Data + 10 SVG Figural)...`);
+  const extendedFigural = generateExtendedFiguralSpecs();
+  const upgradedTiu60 = upgradeTiu60To2026(records, extendedFigural.tiu60);
 
   let count = 0;
-  for (const row of records) {
-    const orderNumber = parseInt(row.ID, 10);
-    const subTopic = row.Kategori || 'TIU';
-    const questionText = row.Soal;
-    const explanation = row.Pembahasan;
-    const correctKey = (row.Kunci || 'A').toUpperCase().trim();
-
+  for (const item of upgradedTiu60) {
     // Upsert Question
     const question = await prisma.question.upsert({
       where: {
         tryoutId_orderNumber: {
           tryoutId: tryout.id,
-          orderNumber,
+          orderNumber: item.orderNumber,
         },
       },
       update: {
         category: 'TIU',
-        subTopic,
-        text: questionText,
-        explanation,
+        subTopic: item.subTopic,
+        text: item.text,
+        imageUrl: item.imageUrl ?? null,
+        explanation: item.explanation,
       },
       create: {
         tryoutId: tryout.id,
-        orderNumber,
+        orderNumber: item.orderNumber,
         category: 'TIU',
-        subTopic,
-        text: questionText,
-        explanation,
+        subTopic: item.subTopic,
+        text: item.text,
+        imageUrl: item.imageUrl ?? null,
+        explanation: item.explanation,
       },
     });
 
-    // Create Options A, B, C, D, E
-    const optionMap: Record<string, string> = {
-      A: row['Opsi A'],
-      B: row['Opsi B'],
-      C: row['Opsi C'],
-      D: row['Opsi D'],
-      E: row['Opsi E'],
-    };
-
-    for (const [key, text] of Object.entries(optionMap)) {
-      if (!text) continue;
-      const score = key === correctKey ? 5 : 0;
-
+    for (const opt of item.options) {
       await prisma.option.upsert({
         where: {
           questionId_key: {
             questionId: question.id,
-            key,
+            key: opt.key,
           },
         },
         update: {
-          text,
-          score,
+          text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
+          score: opt.score,
         },
         create: {
           questionId: question.id,
-          key,
-          text,
-          score,
+          key: opt.key,
+          text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
+          score: opt.score,
         },
       });
     }

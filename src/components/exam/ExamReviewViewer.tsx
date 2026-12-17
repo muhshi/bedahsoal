@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ExamReviewDTO, QuestionReviewDTO } from '@/types/exam';
 import { MathRenderer } from '@/components/exam/MathRenderer';
@@ -13,6 +13,10 @@ import {
   Trophy,
   RotateCcw,
   BookOpen,
+  Bookmark,
+  Flag,
+  Send,
+  Loader2,
 } from 'lucide-react';
 import { LeaderboardView } from '@/components/leaderboard/LeaderboardView';
 import { StampBadge } from '@/components/ui/StampBadge';
@@ -54,6 +58,85 @@ export function ExamReviewViewer({ review, onRetakeExam }: ExamReviewViewerProps
   const [isDrillMode, setIsDrillMode] = useState(false);
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const [drillSolved, setDrillSolved] = useState<Set<string>>(new Set());
+  const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
+  const [bookmarkBusyId, setBookmarkBusyId] = useState<string | null>(null);
+  const [isReportOpen, setIsReportOpen] = useState(false);
+  const [reportCategory, setReportCategory] = useState('TYPO');
+  const [reportNote, setReportNote] = useState('');
+  const [reportSubmitting, setReportSubmitting] = useState(false);
+  const [reportFeedback, setReportFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/user/bookmarks')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data?.items) return;
+        setBookmarkedIds(new Set(data.items.map((item: { questionId: string }) => item.questionId)));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleBookmark = async (questionId: string) => {
+    if (bookmarkBusyId) return;
+    setBookmarkBusyId(questionId);
+    try {
+      const res = await fetch('/api/user/bookmarks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ questionId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setBookmarkedIds((prev) => {
+          const next = new Set(prev);
+          if (data.bookmarked) next.add(questionId);
+          else next.delete(questionId);
+          return next;
+        });
+      }
+    } finally {
+      setBookmarkBusyId(null);
+    }
+  };
+
+  const handleSubmitReport = async (questionId: string, e: React.FormEvent) => {
+    e.preventDefault();
+    if (reportNote.trim().length < 5) {
+      setReportFeedback({ type: 'err', text: 'Tuliskan detail laporan minimal 5 karakter.' });
+      return;
+    }
+    setReportSubmitting(true);
+    setReportFeedback(null);
+    try {
+      const res = await fetch(`/api/questions/${questionId}/report`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: reportCategory,
+          note: reportNote.trim(),
+          examSessionId: review.sessionId,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Gagal mengirim laporan soal.');
+      }
+      setReportNote('');
+      setReportFeedback({ type: 'ok', text: 'Laporan soal terkirim. Terima kasih telah membantu evaluasi!' });
+      setTimeout(() => setIsReportOpen(false), 1200);
+    } catch (err) {
+      setReportFeedback({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Gagal mengirim laporan soal.',
+      });
+    } finally {
+      setReportSubmitting(false);
+    }
+  };
 
   const remedialQuestions = useMemo(() => {
     return getRemedialQuestions(review.questions);
@@ -369,26 +452,55 @@ export function ExamReviewViewer({ review, onRetakeExam }: ExamReviewViewerProps
 
             {/* Active Question Box */}
             {activeQuestion ? (
-              <div className="border border-[#191713] bg-[#fbf8f0] p-6 sm:p-8 shadow-paper space-y-6">
+              <div className="editorial-card p-6 sm:p-8 space-y-6">
                 {/* Question Header */}
-                <div className="flex items-center justify-between flex-wrap gap-2 pb-4 border-b border-[#d2c8b2]">
+                <div className="flex items-center justify-between flex-wrap gap-2 pb-4 border-b border-line">
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 border border-[#191713] bg-[#eae3d2] text-[#191713] font-mono font-bold flex items-center justify-center text-sm shadow-[1px_1px_0px_#b9ac91]">
+                    <span className="w-8 h-8 border border-line-strong bg-paper text-ink font-mono font-bold flex items-center justify-center text-sm tabular-nums">
                       {activeQuestion.orderNumber}
                     </span>
                     <div className="font-mono text-xs">
-                      <span className="font-bold text-[#191713] uppercase tracking-wider">
+                      <span className="font-bold text-ink uppercase tracking-wider">
                         {activeQuestion.category}
                       </span>
                       {activeQuestion.subTopic && (
-                        <span className="text-[#7a7365] ml-1.5">
+                        <span className="text-ink-3 ml-1.5">
                           · {activeQuestion.subTopic}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleBookmark(activeQuestion.id)}
+                      disabled={bookmarkBusyId === activeQuestion.id}
+                      aria-pressed={bookmarkedIds.has(activeQuestion.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border font-mono text-[10.5px] font-semibold uppercase tracking-wider transition cursor-pointer ${
+                        bookmarkedIds.has(activeQuestion.id)
+                          ? 'border-ink bg-ink text-paper'
+                          : 'border-line-strong bg-white text-ink-2 hover:border-ink hover:text-ink'
+                      }`}
+                    >
+                      <Bookmark
+                        className={`w-3.5 h-3.5 ${bookmarkedIds.has(activeQuestion.id) ? 'fill-current' : ''}`}
+                      />
+                      <span>{bookmarkedIds.has(activeQuestion.id) ? 'Tersimpan' : 'Simpan'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsReportOpen((v) => !v);
+                        setReportFeedback(null);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-line-strong bg-white text-ink-2 hover:border-red-stamp hover:text-red-stamp font-mono text-[10.5px] font-semibold uppercase tracking-wider transition cursor-pointer"
+                    >
+                      <Flag className="w-3.5 h-3.5" />
+                      <span>Lapor Soal</span>
+                    </button>
+
                     {isDrillMode ? (
                       drillSolved.has(activeQuestion.id) ? (
                         <StampBadge label="REMEDIAL TUNTAS" variant="green" rotate={0} />
@@ -416,8 +528,77 @@ export function ExamReviewViewer({ review, onRetakeExam }: ExamReviewViewerProps
                   </div>
                 </div>
 
+                {/* Inline Lapor Soal Form */}
+                {isReportOpen && (
+                  <form
+                    onSubmit={(e) => handleSubmitReport(activeQuestion.id, e)}
+                    className="border border-line-strong bg-paper p-4 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+                        Laporkan Masalah pada Soal No. {activeQuestion.orderNumber}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setIsReportOpen(false)}
+                        className="text-ink-3 hover:text-ink cursor-pointer"
+                        aria-label="Tutup form laporan"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <select
+                        value={reportCategory}
+                        onChange={(e) => setReportCategory(e.target.value)}
+                        aria-label="Kategori masalah soal"
+                        className="border border-line-strong bg-white px-3 py-2 font-sans text-xs text-ink focus:border-ink focus:outline-none"
+                      >
+                        <option value="TYPO">Typo / Kesalahan Bahasa</option>
+                        <option value="WRONG_KEY">Kunci Jawaban Keliru / Ambigu</option>
+                        <option value="UNCLEAR_EXPLANATION">Pembahasan Kurang Jelas</option>
+                        <option value="BROKEN_MEDIA">Gambar / Rumus Tidak Tampil</option>
+                        <option value="OTHER">Masukan Kualitas Soal Lainnya</option>
+                      </select>
+
+                      <button
+                        type="submit"
+                        disabled={reportSubmitting}
+                        className="inline-flex items-center justify-center gap-1.5 border border-ink bg-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-paper hover:bg-red-stamp hover:border-red-stamp transition cursor-pointer disabled:opacity-60"
+                      >
+                        {reportSubmitting ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Send className="w-3.5 h-3.5" />
+                        )}
+                        <span>Kirim Laporan</span>
+                      </button>
+                    </div>
+
+                    <textarea
+                      rows={2}
+                      value={reportNote}
+                      onChange={(e) => setReportNote(e.target.value)}
+                      placeholder="Jelaskan singkat bagian mana yang perlu diperbaiki..."
+                      className="w-full border border-line-strong bg-white p-2.5 font-sans text-xs text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
+                    />
+
+                    {reportFeedback && (
+                      <p
+                        role="status"
+                        className={`font-sans text-xs font-medium ${
+                          reportFeedback.type === 'ok' ? 'text-green-stamp' : 'text-red-stamp'
+                        }`}
+                      >
+                        {reportFeedback.text}
+                      </p>
+                    )}
+                  </form>
+                )}
+
                 {/* Question Stem (Text & KaTeX) */}
-                <div className="text-base sm:text-lg leading-relaxed text-[#191713] font-sans">
+                <div className="max-w-[68ch] text-base sm:text-[17px] leading-[1.7] text-ink font-sans">
                   <MathRenderer content={activeQuestion.text} />
                 </div>
 

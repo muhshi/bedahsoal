@@ -95,12 +95,21 @@ export async function GET(
     // Check if session has already been completed
     if (session.status === 'COMPLETED') {
       const hasFeedback = Boolean(session.feedback);
+      let hasRatedUiFlow = false;
+      if (!hasFeedback && typeof db.examFeedback?.findFirst === 'function') {
+        const priorUi = await db.examFeedback.findFirst({
+          where: { userId: authenticatedUserId, uiFlowRating: { not: null } },
+          select: { id: true },
+        });
+        hasRatedUiFlow = Boolean(priorUi);
+      }
       return NextResponse.json(
         {
           error: 'Sesi ujian ini telah selesai dikerjakan',
           status: session.status,
           isCompleted: true,
           requiresFeedback: !hasFeedback,
+          ...(!hasFeedback ? { hasRatedUiFlow } : {}),
           ...(hasFeedback
             ? {
                 totalScore: session.totalScore,

@@ -26,9 +26,10 @@ async function DashboardContent() {
 
   let sessions: any[] = [];
   let userAnswers: any[] = [];
+  let savedBookmarks: any[] = [];
 
   try {
-    const [fetchedSessions, fetchedAnswers] = await Promise.all([
+    const [fetchedSessions, fetchedAnswers, fetchedBookmarks] = await Promise.all([
       db.examSession.findMany({
         where: { userId },
         include: {
@@ -72,10 +73,35 @@ async function DashboardContent() {
         },
         take: 500,
       }),
+      typeof db.bookmark?.findMany === 'function'
+        ? db.bookmark.findMany({
+            where: { userId },
+            orderBy: { createdAt: 'desc' },
+            take: 25,
+            include: {
+              question: {
+                select: {
+                  id: true,
+                  orderNumber: true,
+                  category: true,
+                  subTopic: true,
+                  text: true,
+                  explanation: true,
+                  tryout: {
+                    select: {
+                      title: true,
+                    },
+                  },
+                },
+              },
+            },
+          })
+        : Promise.resolve([]),
     ]);
 
     sessions = fetchedSessions;
     userAnswers = fetchedAnswers;
+    savedBookmarks = fetchedBookmarks;
   } catch (err) {
     console.error('Failed to load dashboard data:', err);
   }
@@ -154,6 +180,18 @@ async function DashboardContent() {
     };
   });
 
+  const serializedBookmarks = savedBookmarks.map((b) => ({
+    id: b.id,
+    questionId: b.questionId,
+    orderNumber: b.question.orderNumber,
+    category: b.question.category,
+    subTopic: b.question.subTopic,
+    text: b.question.text,
+    explanation: b.question.explanation,
+    tryoutTitle: b.question.tryout?.title ?? 'Paket Ujian',
+    createdAt: b.createdAt instanceof Date ? b.createdAt.toISOString() : String(b.createdAt),
+  }));
+
   return (
     <DashboardClient
       user={user}
@@ -161,6 +199,7 @@ async function DashboardContent() {
       sessions={serializedSessions}
       diagnostics={diagnostics}
       rhythmDays={rhythmDays}
+      bookmarks={serializedBookmarks}
     />
   );
 }

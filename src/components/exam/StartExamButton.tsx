@@ -7,6 +7,7 @@ import { LoginModal } from '@/components/auth/LoginModal';
 
 interface StartExamButtonProps {
   tryoutId: string;
+  mode?: 'SIMULASI' | 'LATIHAN';
   label?: string;
   className?: string;
   icon?: React.ReactNode;
@@ -14,6 +15,7 @@ interface StartExamButtonProps {
 
 export function StartExamButton({
   tryoutId,
+  mode = 'SIMULASI',
   label = 'Mulai Kerjakan',
   className = '',
   icon,
@@ -41,7 +43,7 @@ export function StartExamButton({
       const res = await fetch('/api/sessions/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tryoutId }),
+        body: JSON.stringify({ tryoutId, mode }),
       });
 
       const data = await res.json();

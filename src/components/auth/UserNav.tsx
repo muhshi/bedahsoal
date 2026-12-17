@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import Link from 'next/link';
-import { LogOut, LayoutDashboard, BookOpen, ChevronDown, Menu, X } from 'lucide-react';
+import { LogOut, LayoutDashboard, BookOpen, ChevronDown, Menu, X, ShieldCheck } from 'lucide-react';
 import { LoginModal } from './LoginModal';
 import { StartExamButton } from '@/components/exam/StartExamButton';
 
@@ -207,6 +207,16 @@ export function UserNav({
                 <BookOpen className="w-3.5 h-3.5 text-[#4b463d]" />
                 <span>Katalog Tryout</span>
               </Link>
+              {(user as { role?: string }).role === 'ADMIN' && (
+                <Link
+                  href="/admin"
+                  onClick={() => setIsDropdownOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-mono tracking-wide text-red-stamp font-semibold hover:bg-paper-2 transition-colors"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-red-stamp" />
+                  <span>Panel Admin</span>
+                </Link>
+              )}
             </div>
 
             <div className="border-t border-[#d2c8b2] pt-1 mt-1">
@@ -242,34 +252,34 @@ export function UserNav({
   return (
     <>
       <header
-        className={`sticky top-0 z-60 w-full bg-[#f3efe3]/95 backdrop-blur-md border-b border-[#d2c8b2] transition-all ${className}`}
+        className={`sticky top-0 z-60 w-full bg-paper/95 backdrop-blur-md border-b border-line transition-colors ${className}`}
       >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand Link with [B] Serif Brand Mark & 'Ruang Bedah Ujian' Kicker */}
         <Link href="/" className="inline-flex items-center gap-3 min-w-0 group" aria-label="BedahSoal, Beranda">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 flex-none bg-[#191713] text-[#f3efe3] flex items-center justify-center font-serif text-lg font-bold relative border border-[#191713] shadow-[2px_2px_0px_#b9ac91] group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] transition-transform">
+          <div className="w-9 h-9 flex-none bg-ink text-paper flex items-center justify-center font-serif text-base font-bold relative border border-ink group-hover:bg-red-stamp group-hover:border-red-stamp transition-colors">
             <span className="relative z-10 font-serif font-bold tracking-tighter">[B]</span>
-            <span className="absolute inset-[3px] border border-[#f3efe3]/30 pointer-events-none" />
+            <span className="absolute inset-[3px] border border-paper/30 pointer-events-none" />
           </div>
           <div className="flex flex-col min-w-0">
-            <div className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#191713] leading-none">
-              Bedah<em className="text-[#c4402a] not-italic font-normal">Soal</em>
+            <div className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink leading-none">
+              Bedah<em className="text-red-stamp not-italic font-normal">Soal</em>
             </div>
-            <div className="font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.18em] text-[#7a7365] mt-1 whitespace-nowrap">
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3 mt-0.5 whitespace-nowrap">
               Ruang Bedah Ujian
             </div>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 font-mono text-[10.5px] font-medium tracking-[0.1em] uppercase text-[#4b463d]">
+        <nav className="hidden md:flex items-center gap-1 font-sans text-sm font-medium text-ink-2">
           <Link
             href="/"
             onClick={() => setCurrentTab('home')}
-            className={`px-3 py-2 border-b-2 transition-colors ${
+            className={`px-3.5 py-2 border-b-2 transition-colors ${
               currentTab === 'home'
-                ? 'border-b-[#c4402a] text-[#191713] font-semibold'
-                : 'border-b-transparent hover:text-[#191713]'
+                ? 'border-b-red-stamp text-ink font-semibold'
+                : 'border-b-transparent hover:text-ink'
             }`}
           >
             Beranda
@@ -277,10 +287,10 @@ export function UserNav({
           <Link
             href="/katalog"
             onClick={() => setCurrentTab('catalog')}
-            className={`px-3 py-2 border-b-2 transition-colors ${
+            className={`px-3.5 py-2 border-b-2 transition-colors ${
               currentTab === 'catalog'
-                ? 'border-b-[#c4402a] text-[#191713] font-semibold'
-                : 'border-b-transparent hover:text-[#191713]'
+                ? 'border-b-red-stamp text-ink font-semibold'
+                : 'border-b-transparent hover:text-ink'
             }`}
           >
             Katalog
@@ -288,10 +298,10 @@ export function UserNav({
           <Link
             href="/dashboard"
             onClick={() => setCurrentTab('dashboard')}
-            className={`px-3 py-2 border-b-2 transition-colors ${
+            className={`px-3.5 py-2 border-b-2 transition-colors ${
               currentTab === 'dashboard'
-                ? 'border-b-[#c4402a] text-[#191713] font-semibold'
-                : 'border-b-transparent hover:text-[#191713]'
+                ? 'border-b-red-stamp text-ink font-semibold'
+                : 'border-b-transparent hover:text-ink'
             }`}
           >
             Rapor
@@ -299,10 +309,10 @@ export function UserNav({
           <Link
             href="/#keunggulan"
             onClick={() => setCurrentTab('principles')}
-            className={`px-3 py-2 border-b-2 transition-colors ${
+            className={`px-3.5 py-2 border-b-2 transition-colors ${
               currentTab === 'principles'
-                ? 'border-b-[#c4402a] text-[#191713] font-semibold'
-                : 'border-b-transparent hover:text-[#191713]'
+                ? 'border-b-red-stamp text-ink font-semibold'
+                : 'border-b-transparent hover:text-ink'
             }`}
           >
             Prinsip Ujian
@@ -314,10 +324,10 @@ export function UserNav({
           {session?.user && (
             <Link
               href="/dashboard"
-              className={`inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:px-3.5 border border-[#191713] font-mono text-[10.5px] font-semibold tracking-[0.1em] uppercase transition-all shadow-[2px_2px_0px_#d2c8b2] hover:translate-x-[-1px] hover:translate-y-[-1px] ${
+              className={`inline-flex items-center justify-center gap-1.5 h-9 px-3.5 border font-sans text-xs font-semibold transition-colors ${
                 currentTab === 'dashboard'
-                  ? 'bg-[#c4402a] text-[#f3efe3] border-[#c4402a]'
-                  : 'bg-[#fbf8f0] text-[#191713] hover:bg-[#eae3d2]'
+                  ? 'bg-red-stamp text-paper border-red-stamp'
+                  : 'bg-white text-ink border-line-strong hover:border-ink hover:bg-paper-2'
               }`}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
@@ -328,7 +338,7 @@ export function UserNav({
           <StartExamButton
             tryoutId="tryout-skd-2026-prediksi-1"
             label="Mulai"
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 h-9 px-3.5 border border-[#191713] bg-[#191713] text-[#f3efe3] font-mono text-[10.5px] font-semibold tracking-[0.1em] uppercase hover:bg-[#c4402a] hover:border-[#c4402a] transition-all shadow-[2px_2px_0px_#d2c8b2] hover:translate-x-[-1px] hover:translate-y-[-1px]"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 h-9 px-4 border border-ink bg-ink text-paper font-sans text-xs font-semibold hover:bg-red-stamp hover:border-red-stamp transition-colors"
             icon={<span aria-hidden="true">&rarr;</span>}
           />
 
@@ -338,7 +348,7 @@ export function UserNav({
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 border border-[#b9ac91] bg-[#fbf8f0] text-[#191713] hover:bg-[#eae3d2] transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 border border-line-strong bg-white text-ink hover:border-ink transition-colors"
             aria-label="Toggle navigation menu"
             aria-expanded={isMobileMenuOpen}
           >

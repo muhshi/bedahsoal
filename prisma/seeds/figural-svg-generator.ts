@@ -16,10 +16,10 @@ export interface FiguralQuestionSpec {
   }>;
 }
 
-type ShapeKind = 'circle' | 'triangle' | 'square' | 'diamond' | 'pentagon' | 'hexagon' | 'star' | 'cross';
-type FillKind = 'solid' | 'outline' | 'striped';
+export type ShapeKind = 'circle' | 'triangle' | 'square' | 'diamond' | 'pentagon' | 'hexagon' | 'star' | 'cross';
+export type FillKind = 'solid' | 'outline' | 'striped';
 
-interface CellGlyph {
+export interface CellGlyph {
   shape: ShapeKind;
   fill?: FillKind;
   rotate?: number; // degrees
@@ -180,7 +180,7 @@ function drawGlyph(glyph: CellGlyph, cx: number, cy: number, size: number, idPre
   return inner;
 }
 
-function renderMatrixStemSvg(cells: Array<CellGlyph | null>, idPrefix: string): string {
+export function renderMatrixStemSvg(cells: Array<CellGlyph | null>, idPrefix: string): string {
   // 3x3 matrix, cell[8] is null => '?'
   const cellSize = 96;
   const gap = 8;
@@ -207,7 +207,7 @@ function renderMatrixStemSvg(cells: Array<CellGlyph | null>, idPrefix: string): 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${defsBlock(idPrefix)}${body}</svg>`;
 }
 
-function renderSerialStemSvg(frames: CellGlyph[], idPrefix: string): string {
+export function renderSerialStemSvg(frames: CellGlyph[], idPrefix: string): string {
   // 4 frames + 1 '?' frame horizontally
   const cellSize = 84;
   const gap = 10;
@@ -232,7 +232,7 @@ function renderSerialStemSvg(frames: CellGlyph[], idPrefix: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${defsBlock(idPrefix)}${body}</svg>`;
 }
 
-function renderAnalogyStemSvg(a: CellGlyph, b: CellGlyph, c: CellGlyph, idPrefix: string): string {
+export function renderAnalogyStemSvg(a: CellGlyph, b: CellGlyph, c: CellGlyph, idPrefix: string): string {
   // [A] -> [B]   ::   [C] -> [?]
   const cellSize = 86;
   const pad = 14;
@@ -271,7 +271,7 @@ function renderAnalogyStemSvg(a: CellGlyph, b: CellGlyph, c: CellGlyph, idPrefix
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${defsBlock(idPrefix)}${body}</svg>`;
 }
 
-function renderOptionSvg(glyph: CellGlyph, idPrefix: string): string {
+export function renderOptionSvg(glyph: CellGlyph, idPrefix: string): string {
   const size = 96;
   const body = `<rect width="${size}" height="${size}" fill="#ffffff" stroke="${INK}" stroke-width="2" />` +
     drawGlyph(glyph, size / 2, size / 2, size, idPrefix);

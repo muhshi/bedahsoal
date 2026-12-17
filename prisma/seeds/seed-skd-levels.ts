@@ -1,11 +1,13 @@
 import { PrismaClient } from '@prisma/client';
-import { SeedQuestion } from './data-skd2-twk';
+import { SeedQuestion2026 } from './data-skd2026-p1-twk';
 import { twkQuestionsMedium } from './data-skd-medium-twk';
 import { tiuQuestionsMedium } from './data-skd-medium-tiu';
 import { tkpQuestionsMedium } from './data-skd-medium-tkp';
 import { twkQuestionsHard } from './data-skd-hard-twk';
 import { tiuQuestionsHard } from './data-skd-hard-tiu';
 import { tkpQuestionsHard } from './data-skd-hard-tkp';
+import { generateExtendedFiguralSpecs } from './figural-svg-extended';
+import { upgradeClassicSkdTo2026 } from './skd-2026-upgrades';
 
 interface SkdPackageSpec {
   packageSlug: string;
@@ -14,10 +16,10 @@ interface SkdPackageSpec {
   price: number;
   tryoutId: string;
   tryoutTitle: string;
-  questions: SeedQuestion[];
+  questions: SeedQuestion2026[];
 }
 
-function validateSkdQuestions(questions: SeedQuestion[], label: string): void {
+function validateSkdQuestions(questions: SeedQuestion2026[], label: string): void {
   if (questions.length !== 110) {
     throw new Error(`[${label}] Jumlah butir soal harus 110, ditemukan: ${questions.length}`);
   }
@@ -137,6 +139,7 @@ async function seedSingleSkdLevel(
         subTopic: q.subTopic,
         questionType: q.questionType || 'MULTIPLE_CHOICE',
         text: q.text,
+        imageUrl: q.imageUrl ?? null,
         explanation: q.explanation,
       },
       create: {
@@ -146,6 +149,7 @@ async function seedSingleSkdLevel(
         subTopic: q.subTopic,
         questionType: q.questionType || 'MULTIPLE_CHOICE',
         text: q.text,
+        imageUrl: q.imageUrl ?? null,
         explanation: q.explanation,
       },
     });
@@ -160,12 +164,14 @@ async function seedSingleSkdLevel(
         },
         update: {
           text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
           score: opt.score,
         },
         create: {
           questionId: question.id,
           key: opt.key,
           text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
           score: opt.score,
         },
       });
@@ -193,14 +199,27 @@ export async function seedSkdLevels(prisma: PrismaClient) {
     },
   });
 
-  const mediumQuestions = [...twkQuestionsMedium, ...tiuQuestionsMedium, ...tkpQuestionsMedium];
-  const hardQuestions = [...twkQuestionsHard, ...tiuQuestionsHard, ...tkpQuestionsHard];
+  const extendedFigural = generateExtendedFiguralSpecs();
+  const mediumQuestions = upgradeClassicSkdTo2026(
+    'medium',
+    twkQuestionsMedium,
+    tiuQuestionsMedium,
+    tkpQuestionsMedium,
+    extendedFigural.medium
+  );
+  const hardQuestions = upgradeClassicSkdTo2026(
+    'hard',
+    twkQuestionsHard,
+    tiuQuestionsHard,
+    tkpQuestionsHard,
+    extendedFigural.hard
+  );
 
   const mediumResult = await seedSingleSkdLevel(prisma, pgCpns.id, {
     packageSlug: 'skd-cpns-medium-110',
-    packageTitle: 'Simulasi SKD CPNS 110 Butir - Level Medium (TWK, TIU, TKP)',
+    packageTitle: 'Simulasi SKD CPNS 110 Butir - Level Medium (Format 2026)',
     packageDescription:
-      'Paket simulasi SKD CPNS tingkat menengah (Level Medium) berisi 110 butir soal baru standar BKN: 30 TWK analitis kasus konstitusi & EYD V, 35 TIU penalaran berlapis & hitung cepat aljabar, serta 45 TKP dilema layanan publik skala 1-5.',
+      'Paket simulasi SKD CPNS Level Medium berformat terbaru KepmenPANRB 674/2026: 30 TWK analitis Empat Konsensus Kebangsaan & EYD V, 35 TIU Penalaran Induktif, Kecukupan Data & 10 Figural SVG, serta 45 TKP skala 1-5.',
     price: 29000,
     tryoutId: 'tryout-skd-medium-110',
     tryoutTitle: 'Simulasi SKD CPNS 2026 - Level Medium (110 Butir)',
@@ -209,9 +228,9 @@ export async function seedSkdLevels(prisma: PrismaClient) {
 
   const hardResult = await seedSingleSkdLevel(prisma, pgCpns.id, {
     packageSlug: 'skd-cpns-hard-110',
-    packageTitle: 'Simulasi SKD CPNS 110 Butir - Level Hard HOTS (TWK, TIU, TKP)',
+    packageTitle: 'Simulasi SKD CPNS 110 Butir - Level Hard HOTS (Format 2026)',
     packageDescription:
-      'Paket simulasi SKD CPNS tingkat lanjut (Level Hard HOTS) berisi 110 butir soal menantang standar BKN: 30 TWK penalaran hukum tata negara & wacana kritis, 35 TIU logika majemuk, analitis kompleks & aritmetika bertingkat, serta 45 TKP krisis birokrasi dan anti-radikalisme skala 1-5.',
+      'Paket simulasi SKD CPNS Level Hard HOTS berformat terbaru KepmenPANRB 674/2026: 30 TWK penalaran konstitusi & Empat Konsensus Kebangsaan, 35 TIU Penalaran Induktif kritis, Kecukupan Data, Kuantitatif HOTS & 10 Figural SVG, serta 45 TKP krisis birokrasi.',
     price: 39000,
     tryoutId: 'tryout-skd-hard-110',
     tryoutTitle: 'Simulasi SKD CPNS 2026 - Level Hard HOTS (110 Butir)',

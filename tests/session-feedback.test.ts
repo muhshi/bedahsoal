@@ -10,7 +10,7 @@ vi.mock('@/auth', () => ({ auth: vi.fn() }));
 vi.mock('@/lib/db', () => ({
   db: {
     examSession: { findUnique: vi.fn(), update: vi.fn() },
-    examFeedback: { upsert: vi.fn() },
+    examFeedback: { upsert: vi.fn(), findFirst: vi.fn() },
     examAnswer: { upsert: vi.fn() },
     $transaction: vi.fn(async (cb: any) => cb(db)),
   },
@@ -248,5 +248,40 @@ describe('Mandatory Feedback Gate', () => {
       params: Promise.resolve({ sessionId: 'sess-active' }),
     });
     expect(inProgressRes.status).toBe(403);
+  });
+
+  it('POST /feedback allows omitting uiFlowRating and suggestion when user already rated UI previously', async () => {
+    vi.mocked(db.examSession.findUnique).mockResolvedValueOnce({
+      id: 'sess-repeat',
+      userId: 'user-1',
+      status: 'COMPLETED',
+      totalScore: 420,
+      subtestScores: { TWK: 120, TIU: 130, TKP: 170 },
+      isPassed: true,
+      submittedAt: new Date('2026-12-17T10:00:00Z'),
+    } as any);
+    vi.mocked(db.examFeedback.findFirst).mockResolvedValueOnce({ id: 'prior-fb' } as any);
+    vi.mocked(db.examFeedback.upsert).mockResolvedValueOnce({ id: 'fb-repeat' } as any);
+
+    const repeatReq = new NextRequest('http://localhost:3000/api/sessions/sess-repeat/feedback', {
+      method: 'POST',
+      body: JSON.stringify({ difficultyRating: 4, suggestion: '' }),
+    });
+    const res = await postFeedbackHandler(repeatReq, {
+      params: Promise.resolve({ sessionId: 'sess-repeat' }),
+    });
+    const body = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(body.totalScore).toBe(420);
+    expect(db.examFeedback.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({
+          uiFlowRating: null,
+          difficultyRating: 4,
+          suggestion: '',
+        }),
+      })
+    );
   });
 });

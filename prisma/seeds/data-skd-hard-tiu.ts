@@ -463,15 +463,15 @@ export const tiuQuestionsHard: SeedQuestion[] = [
     orderNumber: 60,
     category: 'TIU',
     subTopic: 'Perbandingan Kuantitatif',
-    text: 'Sebuah kerucut dan sebuah tabung memiliki panjang jari-jari alas yang sama, yaitu $r = 7\\text{ cm}$. Tinggi kerucut adalah $18\\text{ cm}$ sedangkan tinggi tabung adalah $6\\text{ cm}$. Jika $P$ menyatakan volume kerucut dan $Q$ menyatakan volume tabung, manakah hubungan yang benar?',
+    text: 'Sebuah tabung tertutup berjari-jari $r$ dan tinggi $t$ mengalami perubahan ukuran: jari-jarinya diperbesar $25\\%$ dan tingginya diperkecil $36\\%$. Jika $P$ menyatakan volume tabung mula-mula, $Q$ menyatakan volume tabung setelah perubahan, dan $R = 0{,}95P$, manakah urutan yang benar?',
     explanation:
-      'Kunci Jawaban: C. Volume kerucut $P = \\frac{1}{3} \\pi r^2 t_k = \\frac{1}{3} \\pi (7^2)(18) = 6 \\pi (49) = 294\\pi\\text{ cm}^3$. Volume tabung $Q = \\pi r^2 t_t = \\pi (7^2)(6) = 294\\pi\\text{ cm}^3$. Jadi $P = Q$.',
+      'Kunci Jawaban: C. Volume baru $Q = \\pi (1{,}25r)^2 (0{,}64t) = \\pi (\\frac{25}{16} r^2)(\\frac{16}{25} t) = \\pi r^2 t = P$. Karena $P = Q$ dan $R = 0{,}95P < P$, maka hubungan yang tepat adalah $R < P = Q$.',
     options: [
-      { key: 'A', text: '$P > Q$', score: 0 },
-      { key: 'B', text: '$P < Q$', score: 0 },
-      { key: 'C', text: '$P = Q$', score: 5 },
-      { key: 'D', text: '$3P = Q$', score: 0 },
-      { key: 'E', text: '$P = 3Q$', score: 0 },
+      { key: 'A', text: '$Q < R < P$', score: 0 },
+      { key: 'B', text: '$R < Q < P$', score: 0 },
+      { key: 'C', text: '$R < P = Q$', score: 5 },
+      { key: 'D', text: '$P < Q < R$', score: 0 },
+      { key: 'E', text: '$R = Q < P$', score: 0 },
     ],
   },
   {

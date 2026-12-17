@@ -2,14 +2,23 @@ import { PrismaClient } from '@prisma/client';
 import { twkQuestionsPaket2 } from './data-skd2-twk';
 import { tiuQuestionsPaket2 } from './data-skd2-tiu';
 import { tkpQuestionsPaket2 } from './data-skd2-tkp';
+import { generateExtendedFiguralSpecs } from './figural-svg-extended';
+import { upgradeClassicSkdTo2026 } from './skd-2026-upgrades';
 
 export async function seedSkdPaket2(prisma: PrismaClient) {
-  console.log('🚀 Memulai Seeding Paket Tryout Akbar SKD CPNS 2026 Paket 2...');
+  console.log('🚀 Memulai Seeding Paket Tryout Akbar SKD CPNS 2026 Paket 2 (Format 2026)...');
 
   // ========================================================
   // 1. Validasi Integritas Data Bank Soal
   // ========================================================
-  const allQuestions = [...twkQuestionsPaket2, ...tiuQuestionsPaket2, ...tkpQuestionsPaket2];
+  const extendedFigural = generateExtendedFiguralSpecs();
+  const allQuestions = upgradeClassicSkdTo2026(
+    'skd2',
+    twkQuestionsPaket2,
+    tiuQuestionsPaket2,
+    tkpQuestionsPaket2,
+    extendedFigural.skd2
+  );
 
   if (allQuestions.length !== 110) {
     throw new Error(`Jumlah butir soal tidak valid! Diharapkan 110, ditemukan: ${allQuestions.length}`);
@@ -96,7 +105,8 @@ export async function seedSkdPaket2(prisma: PrismaClient) {
       promoPrice: 19000,
       isFree: false,
       isActive: true,
-      description: 'Paket Tryout Akbar SKD CPNS 2026 Paket 2 dengan 110 butir soal komprehensif berstandar BKN dan KepmenPANRB terbaru. Mencakup 30 soal TWK (Nasionalisme, Bela Negara, Integritas, Pilar Negara, Bahasa Indonesia), 35 soal TIU (Analogi, Silogisme, Analitis, Deret, Berhitung, Kuantitatif, Soal Cerita), dan 45 soal TKP skala 1-5 (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti Radikalisme) dilengkapi pembahasan mendalam dan scoring passing grade simultan.',
+      description:
+        'Paket Tryout Akbar SKD CPNS 2026 Paket 2 berformat terbaru KepmenPANRB 674/2026: 30 soal TWK (Nasionalisme, Bela Negara, Integritas, Empat Konsensus Kebangsaan, Bahasa Indonesia), 35 soal TIU (Penalaran Induktif, Silogisme, Analitis, Numerik, Kecukupan Data, dan 10 Figural SVG Matriks/Serial/Analogi), dan 45 soal TKP skala 1-5.',
     },
     create: {
       title: 'Paket Tryout Akbar SKD CPNS 2026 (TWK, TIU, TKP) Paket 2',
@@ -106,7 +116,8 @@ export async function seedSkdPaket2(prisma: PrismaClient) {
       promoPrice: 19000,
       isFree: false,
       isActive: true,
-      description: 'Paket Tryout Akbar SKD CPNS 2026 Paket 2 dengan 110 butir soal komprehensif berstandar BKN dan KepmenPANRB terbaru. Mencakup 30 soal TWK (Nasionalisme, Bela Negara, Integritas, Pilar Negara, Bahasa Indonesia), 35 soal TIU (Analogi, Silogisme, Analitis, Deret, Berhitung, Kuantitatif, Soal Cerita), dan 45 soal TKP skala 1-5 (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti Radikalisme) dilengkapi pembahasan mendalam dan scoring passing grade simultan.',
+      description:
+        'Paket Tryout Akbar SKD CPNS 2026 Paket 2 berformat terbaru KepmenPANRB 674/2026: 30 soal TWK (Nasionalisme, Bela Negara, Integritas, Empat Konsensus Kebangsaan, Bahasa Indonesia), 35 soal TIU (Penalaran Induktif, Silogisme, Analitis, Numerik, Kecukupan Data, dan 10 Figural SVG Matriks/Serial/Analogi), dan 45 soal TKP skala 1-5.',
     },
   });
   console.log(`✅ Package '${pkg.title}' siap (ID: ${pkg.id}).`);
@@ -168,6 +179,7 @@ export async function seedSkdPaket2(prisma: PrismaClient) {
         subTopic: q.subTopic,
         questionType: q.questionType || 'MULTIPLE_CHOICE',
         text: q.text,
+        imageUrl: q.imageUrl ?? null,
         explanation: q.explanation,
       },
       create: {
@@ -177,6 +189,7 @@ export async function seedSkdPaket2(prisma: PrismaClient) {
         subTopic: q.subTopic,
         questionType: q.questionType || 'MULTIPLE_CHOICE',
         text: q.text,
+        imageUrl: q.imageUrl ?? null,
         explanation: q.explanation,
       },
     });
@@ -191,12 +204,14 @@ export async function seedSkdPaket2(prisma: PrismaClient) {
         },
         update: {
           text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
           score: opt.score,
         },
         create: {
           questionId: question.id,
           key: opt.key,
           text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
           score: opt.score,
         },
       });

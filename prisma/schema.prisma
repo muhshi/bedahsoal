@@ -37,6 +37,12 @@ enum ExamStatus {
   EXPIRED
 }
 
+enum QuestionReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
 model User {
   id            String         @id @default(cuid())
   email         String         @unique
@@ -54,9 +60,10 @@ model User {
   userPackages  UserPackage[]
   transactions  Transaction[]
   examSessions  ExamSession[]
-  bookmarks     Bookmark[]
-  auditLogs     AuditLog[]
-  examFeedbacks ExamFeedback[]
+  bookmarks       Bookmark[]
+  auditLogs       AuditLog[]
+  examFeedbacks   ExamFeedback[]
+  questionReports QuestionReport[]
 
   @@map("users")
 }
@@ -210,6 +217,7 @@ model Question {
   options             Option[]
   examAnswers         ExamAnswer[]
   bookmarks           Bookmark[]
+  questionReports     QuestionReport[]
 
   @@unique([tryoutId, orderNumber])
   @@index([category])
@@ -300,13 +308,32 @@ model ExamFeedback {
   id               String      @id @default(cuid())
   examSessionId    String      @unique
   userId           String
-  uiFlowRating     Int         // 1-5: Tampilan & alur aplikasi
+  uiFlowRating     Int?        // 1-5: Tampilan & alur aplikasi (asked once per user)
   difficultyRating Int         // 1-5: Kesulitan soal (1=Terlalu Mudah .. 5=Terlalu Sulit)
-  suggestion       String      @db.Text
+  suggestion       String      @default("") @db.Text
   createdAt        DateTime    @default(now())
 
   examSession      ExamSession @relation(fields: [examSessionId], references: [id], onDelete: Cascade)
   user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("exam_feedbacks")
+}
+
+model QuestionReport {
+  id            String               @id @default(cuid())
+  questionId    String
+  userId        String
+  examSessionId String?
+  category      String               // TYPO, WRONG_KEY, UNCLEAR_EXPLANATION, BROKEN_MEDIA, OTHER
+  note          String               @db.Text
+  status        QuestionReportStatus @default(OPEN)
+  createdAt     DateTime             @default(now())
+  resolvedAt    DateTime?
+
+  question      Question             @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([questionId])
+  @@map("question_reports")
 }

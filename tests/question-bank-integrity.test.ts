@@ -359,6 +359,10 @@ describe('Question Bank Integrity & Multi-Exam Verification', () => {
       'skd-cpns-2026-prediksi-2',
       'skd-cpns-2026-hots-3',
       'skd-cpns-2026-kemenpan-4',
+      'skd-cpns-mastery-110',
+      'skd-cpns-akbar-paket-2',
+      'skd-cpns-medium-110',
+      'skd-cpns-hard-110',
     ])(
       'verifies "%s" follows 2026 format: Empat Konsensus Kebangsaan, Penalaran Induktif, Kecukupan Data, and SVG Figural Matrix/Series/Analogy',
       async (slug) => {

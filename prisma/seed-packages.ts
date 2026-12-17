@@ -2,6 +2,8 @@ import { PrismaClient } from '@prisma/client';
 import { twkQuestionsPaket1 } from './seeds/data-skd1-twk';
 import { tiuQuestionsPaket1 } from './seeds/data-skd1-tiu';
 import { tkpQuestionsPaket1 } from './seeds/data-skd1-tkp';
+import { generateExtendedFiguralSpecs } from './seeds/figural-svg-extended';
+import { upgradeClassicSkdTo2026 } from './seeds/skd-2026-upgrades';
 
 let prisma = new PrismaClient();
 
@@ -59,11 +61,16 @@ export async function seedMultiExamPackages(prismaClient?: PrismaClient) {
   // ========================================================
   const pkgSkd = await prisma.package.upsert({
     where: { slug: 'skd-cpns-mastery-110' },
-    update: { isActive: true },
+    update: {
+      isActive: true,
+      description:
+        'Simulasi terlengkap 110 butir soal Format Terbaru 2026 (KepmenPANRB 674/2026): TWK (30 soal termasuk Empat Konsensus Kebangsaan), TIU (35 soal dengan Penalaran Induktif, Kecukupan Data, dan 10 Figural SVG Matriks/Serial/Analogi), serta TKP (45 soal skala 1-5).',
+    },
     create: {
       title: 'Mastery Simulasi SKD CPNS 110 Butir (TWK, TIU, TKP)',
       slug: 'skd-cpns-mastery-110',
-      description: 'Simulasi terlengkap 110 butir soal standar resmi KepmenPANRB: TWK (30 soal), TIU (35 soal), dan TKP (45 soal skala 1-5) lengkap dengan perhitungan Passing Grade simultan & tie-breaker resmi BKN.',
+      description:
+        'Simulasi terlengkap 110 butir soal Format Terbaru 2026 (KepmenPANRB 674/2026): TWK (30 soal termasuk Empat Konsensus Kebangsaan), TIU (35 soal dengan Penalaran Induktif, Kecukupan Data, dan 10 Figural SVG Matriks/Serial/Analogi), serta TKP (45 soal skala 1-5).',
       examType: 'SKD_CPNS',
       price: 19000,
       promoPrice: 0,
@@ -92,9 +99,16 @@ export async function seedMultiExamPackages(prismaClient?: PrismaClient) {
     },
   });
 
-  // Seed 110 Questions for SKD (30 TWK, 35 TIU, 45 TKP)
-  console.log('📝 Memvalidasi dan menyiapkan 110 butir soal SKD CPNS Paket 1...');
-  const skdQuestions = [...twkQuestionsPaket1, ...tiuQuestionsPaket1, ...tkpQuestionsPaket1];
+  // Seed 110 Questions for SKD (Format 2026: 30 TWK, 35 TIU w/ Induktif + Kecukupan Data + 10 SVG Figural, 45 TKP)
+  console.log('📝 Memvalidasi dan menyiapkan 110 butir soal SKD CPNS Paket 1 (Format 2026)...');
+  const extendedFigural = generateExtendedFiguralSpecs();
+  const skdQuestions = upgradeClassicSkdTo2026(
+    'skd1',
+    twkQuestionsPaket1,
+    tiuQuestionsPaket1,
+    tkpQuestionsPaket1,
+    extendedFigural.skd1
+  );
 
   if (skdQuestions.length !== 110) {
     throw new Error(`Jumlah soal SKD Paket 1 harus 110, ditemukan: ${skdQuestions.length}`);
@@ -134,6 +148,7 @@ export async function seedMultiExamPackages(prismaClient?: PrismaClient) {
         category: q.category,
         subTopic: q.subTopic,
         text: q.text,
+        imageUrl: q.imageUrl ?? null,
         explanation: q.explanation,
       },
       create: {
@@ -143,6 +158,7 @@ export async function seedMultiExamPackages(prismaClient?: PrismaClient) {
         subTopic: q.subTopic,
         questionType: 'MULTIPLE_CHOICE',
         text: q.text,
+        imageUrl: q.imageUrl ?? null,
         explanation: q.explanation,
       },
     });
@@ -157,12 +173,14 @@ export async function seedMultiExamPackages(prismaClient?: PrismaClient) {
         },
         update: {
           text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
           score: opt.score,
         },
         create: {
           questionId: question.id,
           key: opt.key,
           text: opt.text,
+          imageUrl: opt.imageUrl ?? null,
           score: opt.score,
         },
       });

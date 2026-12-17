@@ -113,11 +113,20 @@ export async function POST(
     if (session.status === 'COMPLETED') {
       const hasFeedback = Boolean(session.feedback);
       if (!hasFeedback) {
+        let hasRatedUiFlow = false;
+        if (typeof db.examFeedback?.findFirst === 'function') {
+          const priorUi = await db.examFeedback.findFirst({
+            where: { userId: authenticatedUserId, uiFlowRating: { not: null } },
+            select: { id: true },
+          });
+          hasRatedUiFlow = Boolean(priorUi);
+        }
         return NextResponse.json({
           success: true,
           message: 'Sesi ujian telah diselesaikan sebelumnya',
           sessionId: session.id,
           requiresFeedback: true,
+          hasRatedUiFlow,
           submittedAt: session.submittedAt,
         });
       }
@@ -365,10 +374,19 @@ export async function POST(
 
     const hasFeedback = Boolean(session.feedback);
     if (!hasFeedback) {
+      let hasRatedUiFlow = false;
+      if (typeof db.examFeedback?.findFirst === 'function') {
+        const priorUi = await db.examFeedback.findFirst({
+          where: { userId: authenticatedUserId, uiFlowRating: { not: null } },
+          select: { id: true },
+        });
+        hasRatedUiFlow = Boolean(priorUi);
+      }
       return NextResponse.json({
         success: true,
         sessionId: session.id,
         requiresFeedback: true,
+        hasRatedUiFlow,
         submittedAt: now.toISOString(),
       });
     }
