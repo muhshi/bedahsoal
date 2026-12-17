@@ -11,10 +11,14 @@ export interface UserNavProps {
   /** If true, only renders the auth button / user dropdown without the outer header */
   compact?: boolean;
   className?: string;
-  activeTab?: 'home' | 'catalog' | 'dashboard' | 'exam' | 'principles';
+  activeTab?: 'home' | 'catalog' | 'dashboard' | 'exam' | 'principles' | 'admin';
 }
 
-export function resolveActiveNav(pathname: string, hash: string): 'home' | 'catalog' | 'dashboard' | 'principles' {
+export function resolveActiveNav(
+  pathname: string,
+  hash: string
+): 'home' | 'catalog' | 'dashboard' | 'principles' | 'admin' {
+  if (pathname.startsWith('/admin')) return 'admin';
   if (pathname.startsWith('/dashboard')) return 'dashboard';
   if (pathname.startsWith('/katalog')) return 'catalog';
   if (pathname === '/' || pathname === '') {
@@ -43,7 +47,8 @@ export function UserNav({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [currentTab, setCurrentTab] = useState<'home' | 'catalog' | 'dashboard' | 'exam' | 'principles'>(activeTab);
+  const [currentTab, setCurrentTab] = useState<'home' | 'catalog' | 'dashboard' | 'exam' | 'principles' | 'admin'>(activeTab);
+  const isAdmin = (session?.user as { role?: string } | undefined)?.role === 'ADMIN';
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Sync state if activeTab prop changes
@@ -317,6 +322,20 @@ export function UserNav({
           >
             Prinsip Ujian
           </Link>
+          {isAdmin && (
+            <Link
+              href="/admin"
+              onClick={() => setCurrentTab('admin')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 border-b-2 transition-colors ${
+                currentTab === 'admin'
+                  ? 'border-b-red-stamp text-red-stamp font-semibold'
+                  : 'border-b-transparent text-red-stamp/90 hover:text-red-stamp'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Admin</span>
+            </Link>
+          )}
         </nav>
 
         {/* Action Buttons & Auth */}
@@ -408,6 +427,19 @@ export function UserNav({
           >
             Prinsip Ujian
           </Link>
+          {isAdmin && (
+            <Link
+              href="/admin"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setCurrentTab('admin');
+              }}
+              className={`flex items-center gap-2 py-2.5 px-3 border-b border-line text-red-stamp font-bold`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Panel Admin &amp; Analitik</span>
+            </Link>
+          )}
           <div className="px-3 py-2.5 text-[#c4402a] font-bold">
             <StartExamButton
               tryoutId="tryout-tiu-60"

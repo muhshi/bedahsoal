@@ -214,7 +214,7 @@ export function AdminDashboardClient({
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
-      <UserNav />
+      <UserNav activeTab="admin" />
 
       <div className="border-b border-line bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">

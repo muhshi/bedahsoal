@@ -60,12 +60,25 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user) {
-        if (token.id) {
-          session.user.id = token.id as string;
-        } else if (token.sub) {
-          session.user.id = token.sub;
+        const resolvedId = (token.id as string) || token.sub || "";
+        if (resolvedId) {
+          session.user.id = resolvedId;
         }
-        (session.user as any).role = token.role || "USER";
+        let resolvedRole = (token.role as string) || "USER";
+        if (resolvedId) {
+          try {
+            const freshUser = await db.user.findUnique({
+              where: { id: resolvedId },
+              select: { role: true },
+            });
+            if (freshUser?.role) {
+              resolvedRole = freshUser.role;
+            }
+          } catch {
+            // Keep token role fallback if DB lookup fails
+          }
+        }
+        (session.user as any).role = resolvedRole;
       }
       return session;
     },
