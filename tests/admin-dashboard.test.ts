@@ -10,7 +10,7 @@ vi.mock('@/auth', () => ({ auth: vi.fn() }));
 vi.mock('@/lib/db', () => ({
   db: {
     user: { findUnique: vi.fn(), count: vi.fn() },
-    examSession: { count: vi.fn() },
+    examSession: { count: vi.fn(), findMany: vi.fn() },
     question: { count: vi.fn() },
     questionReport: {
       count: vi.fn(),
@@ -18,7 +18,9 @@ vi.mock('@/lib/db', () => ({
       findUnique: vi.fn(),
       update: vi.fn(),
     },
-    examFeedback: { findMany: vi.fn() },
+    examFeedback: { findMany: vi.fn(), count: vi.fn() },
+    examAnswer: { findMany: vi.fn() },
+    pageView: { findMany: vi.fn() },
     package: { findMany: vi.fn() },
     transaction: { findMany: vi.fn() },
     auditLog: { create: vi.fn() },
@@ -41,7 +43,7 @@ describe('Admin Dashboard APIs', () => {
   it('returns aggregated platform metrics and package stats for ADMIN', async () => {
     vi.mocked(auth).mockResolvedValueOnce({ user: { id: 'admin-1' } } as any);
     vi.mocked(db.user.findUnique).mockResolvedValueOnce({ id: 'admin-1', role: 'ADMIN' } as any);
-    vi.mocked(db.user.count).mockResolvedValueOnce(42);
+    vi.mocked(db.user.count).mockResolvedValue(42);
     vi.mocked(db.examSession.count)
       .mockResolvedValueOnce(20)
       .mockResolvedValueOnce(12);
@@ -51,6 +53,34 @@ describe('Admin Dashboard APIs', () => {
       { uiFlowRating: 5, difficultyRating: 4, examSession: { tryoutId: 't-1' } },
       { uiFlowRating: null, difficultyRating: 3, examSession: { tryoutId: 't-1' } },
     ] as any);
+    vi.mocked(db.examFeedback.count).mockResolvedValueOnce(2);
+    vi.mocked(db.pageView.findMany).mockResolvedValueOnce([
+      {
+        path: '/',
+        referrer: 'Threads',
+        visitorHash: 'v1',
+        deviceType: 'MOBILE',
+        createdAt: new Date(),
+      },
+      {
+        path: '/katalog',
+        referrer: 'Threads',
+        visitorHash: 'v1',
+        deviceType: 'MOBILE',
+        createdAt: new Date(),
+      },
+    ] as any);
+    vi.mocked(db.examSession.findMany).mockResolvedValueOnce([
+      {
+        id: 's-1',
+        userId: 'u-1',
+        mode: 'SIMULASI',
+        status: 'COMPLETED',
+        deadline: new Date(),
+        subtestScores: { TWK: 100, TIU: 120, TKP: 180 },
+      },
+    ] as any);
+    vi.mocked(db.examAnswer.findMany).mockResolvedValueOnce([] as any);
     vi.mocked(db.package.findMany).mockResolvedValueOnce([
       {
         id: 'p-1',
@@ -78,6 +108,14 @@ describe('Admin Dashboard APIs', () => {
     expect(body.metrics.openReports).toBe(3);
     expect(body.packages[0].totalSessions).toBe(14);
     expect(body.packages[0].avgDifficulty).toBe(3.5);
+    expect(body.analytics.traffic.viewsToday).toBe(2);
+    expect(body.analytics.traffic.visitorsToday).toBe(1);
+    expect(body.analytics.traffic.topSources[0]).toEqual({
+      label: 'Threads',
+      count: 2,
+      percentage: 100,
+    });
+    expect(body.analytics.cbt.avgTwkScore).toBe(100);
   });
 
   it('lists and resolves question reports for ADMIN', async () => {

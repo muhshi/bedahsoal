@@ -337,3 +337,18 @@ model QuestionReport {
   @@index([questionId])
   @@map("question_reports")
 }
+
+model PageView {
+  id          String   @id @default(cuid())
+  path        String
+  referrer    String   @default("Direct")
+  visitorHash String
+  deviceType  String   @default("DESKTOP") // MOBILE, TABLET, DESKTOP
+  userId      String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([path, createdAt])
+  @@index([visitorHash, createdAt])
+  @@map("page_views")
+}

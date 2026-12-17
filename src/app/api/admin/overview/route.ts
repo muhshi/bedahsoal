@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { requireAdmin } from '@/lib/admin-auth';
+import { fetchAdminAnalytics } from '@/lib/admin-analytics';
 
 function avg(nums: number[]): number {
   if (nums.length === 0) return 0;
@@ -21,6 +22,7 @@ export async function GET() {
       feedbacks,
       packages,
       recentTransactions,
+      analytics,
     ] = await Promise.all([
       db.user.count(),
       db.examSession.count({ where: { status: 'COMPLETED' } }),
@@ -55,6 +57,7 @@ export async function GET() {
           package: { select: { title: true } },
         },
       }),
+      fetchAdminAnalytics(),
     ]);
 
     const uiRatings = feedbacks
@@ -114,6 +117,7 @@ export async function GET() {
         user: tx.user,
         packageTitle: tx.package?.title ?? '-',
       })),
+      analytics,
     });
   } catch (error) {
     console.error('Error loading admin overview:', error);

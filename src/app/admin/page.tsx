@@ -6,6 +6,7 @@ import { auth } from '@/auth';
 import { db } from '@/lib/db';
 import { UserNav } from '@/components/auth/UserNav';
 import { AdminDashboardClient } from '@/components/admin/AdminDashboardClient';
+import { fetchAdminAnalytics } from '@/lib/admin-analytics';
 
 export const metadata: Metadata = {
   title: 'Panel Admin - BedahSoal',
@@ -66,6 +67,7 @@ async function AdminContent() {
     reports,
     packages,
     recentTransactions,
+    analytics,
   ] = await Promise.all([
     db.user.count(),
     db.examSession.count({ where: { status: 'COMPLETED' } }),
@@ -126,6 +128,7 @@ async function AdminContent() {
         package: { select: { title: true } },
       },
     }),
+    fetchAdminAnalytics(),
   ]);
 
   const uiRatings = feedbacks
@@ -214,6 +217,7 @@ async function AdminContent() {
         user: tx.user,
         packageTitle: tx.package?.title ?? '-',
       }))}
+      analytics={analytics}
     />
   );
 }

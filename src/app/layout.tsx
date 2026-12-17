@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "@/components/auth/SessionProvider";
+import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -40,7 +42,12 @@ export default function RootLayout({
       <body
         className={`${manrope.className} min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)] antialiased`}
       >
-        <SessionProvider>{children}</SessionProvider>
+        <SessionProvider>
+          <Suspense fallback={null}>
+            <PageViewTracker />
+          </Suspense>
+          {children}
+        </SessionProvider>
       </body>
     </html>
   );

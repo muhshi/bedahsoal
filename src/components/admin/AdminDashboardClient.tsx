@@ -11,9 +11,16 @@ import {
   CreditCard,
   ShieldCheck,
   RefreshCw,
+  Eye,
+  TrendingUp,
+  Smartphone,
+  Globe,
+  BarChart3,
+  AlertTriangle,
 } from 'lucide-react';
 import { UserNav } from '@/components/auth/UserNav';
 import { StampBadge } from '@/components/ui/StampBadge';
+import type { AdminAnalyticsSummary } from '@/lib/admin-analytics';
 
 export interface AdminMetrics {
   totalUsers: number;
@@ -94,6 +101,7 @@ interface AdminDashboardClientProps {
   reports: AdminReportItem[];
   packages: AdminPackageStat[];
   recentTransactions: AdminTransactionItem[];
+  analytics: AdminAnalyticsSummary;
 }
 
 const REPORT_CATEGORY_LABEL: Record<string, string> = {
@@ -110,15 +118,17 @@ export function AdminDashboardClient({
   reports: initialReports,
   packages: initialPackages,
   recentTransactions: initialTransactions,
+  analytics: initialAnalytics,
 }: AdminDashboardClientProps) {
-  const [activeTab, setActiveTab] = useState<'overview' | 'feedback' | 'reports' | 'packages'>(
-    'overview'
-  );
+  const [activeTab, setActiveTab] = useState<
+    'analytics' | 'overview' | 'feedback' | 'reports' | 'packages'
+  >('analytics');
   const [metrics, setMetrics] = useState(initialMetrics);
   const [feedbacks, setFeedbacks] = useState(initialFeedbacks);
   const [reports, setReports] = useState(initialReports);
   const [packages, setPackages] = useState(initialPackages);
   const [transactions, setTransactions] = useState(initialTransactions);
+  const [analytics, setAnalytics] = useState(initialAnalytics);
   const [reportFilter, setReportFilter] = useState<'ALL' | 'OPEN' | 'RESOLVED' | 'DISMISSED'>('ALL');
   const [busyReportId, setBusyReportId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -150,6 +160,7 @@ export function AdminDashboardClient({
         setMetrics(ov.metrics);
         setPackages(ov.packages);
         setTransactions(ov.recentTransactions);
+        if (ov.analytics) setAnalytics(ov.analytics);
       }
       if (fbRes.ok) {
         const fb = await fbRes.json();
@@ -238,7 +249,20 @@ export function AdminDashboardClient({
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8 flex-1">
         {/* KPI Metric Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
+          <div className="editorial-card p-5">
+            <div className="flex items-center justify-between text-ink-3 text-xs font-medium">
+              <span>Trafik Hari Ini</span>
+              <Eye className="w-4 h-4 text-red-stamp" />
+            </div>
+            <div className="font-serif text-3xl font-bold text-ink mt-2 tabular-nums">
+              {analytics.traffic.visitorsToday}
+            </div>
+            <div className="font-mono text-[11px] text-ink-3 mt-1 tabular-nums">
+              {analytics.traffic.viewsToday} views · {analytics.traffic.visitors7d} unik (7h)
+            </div>
+          </div>
+
           <div className="editorial-card p-5">
             <div className="flex items-center justify-between text-ink-3 text-xs font-medium">
               <span>Total Peserta</span>
@@ -289,7 +313,7 @@ export function AdminDashboardClient({
             <div className="font-mono text-[11px] text-ink-3 mt-1">3.0 = Pas standar BKN</div>
           </div>
 
-          <div className="editorial-card p-5 col-span-2 lg:col-span-1">
+          <div className="editorial-card p-5">
             <div className="flex items-center justify-between text-ink-3 text-xs font-medium">
               <span>Laporan Soal</span>
               <Flag className="w-4 h-4 text-red-stamp" />
@@ -308,6 +332,7 @@ export function AdminDashboardClient({
           aria-label="Navigasi panel admin"
         >
           {[
+            { key: 'analytics', label: 'Trafik & Analitik', count: analytics.traffic.views30d },
             { key: 'overview', label: 'Ringkasan Paket', count: packages.length },
             { key: 'feedback', label: 'Feedback Peserta', count: feedbacks.length },
             { key: 'reports', label: 'Laporan Soal', count: metrics.openReports },
@@ -341,6 +366,352 @@ export function AdminDashboardClient({
             );
           })}
         </div>
+
+        {/* TAB 0: Trafik Pengunjung, Conversion Funnel & Analisis CBT */}
+        {activeTab === 'analytics' && (
+          <div className="space-y-6">
+            {/* Row 1: 14-Day Traffic Trend + Traffic Summary */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-8 editorial-card p-6 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
+                  <div>
+                    <h2 className="font-serif text-xl font-bold text-ink flex items-center gap-2">
+                      <TrendingUp className="w-5 h-5 text-red-stamp" aria-hidden="true" />
+                      <span>Tren Trafik 14 Hari Terakhir</span>
+                    </h2>
+                    <p className="font-sans text-xs text-ink-2 mt-0.5">
+                      Kunjungan halaman (bar terang) dan pengunjung unik harian (bar gelap) dalam WIB.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
+                    <div>
+                      <span className="text-ink-3 block text-[10px] uppercase">7 Hari</span>
+                      <strong className="text-ink">{analytics.traffic.views7d}</strong>{' '}
+                      <span className="text-ink-3">({analytics.traffic.visitors7d} unik)</span>
+                    </div>
+                    <div className="border-l border-line pl-4">
+                      <span className="text-ink-3 block text-[10px] uppercase">30 Hari</span>
+                      <strong className="text-ink">{analytics.traffic.views30d}</strong>{' '}
+                      <span className="text-ink-3">({analytics.traffic.visitors30d} unik)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Editorial 14-day Bar Chart */}
+                {(() => {
+                  const maxViews = Math.max(
+                    1,
+                    ...analytics.traffic.daily14d.map((d) => d.views)
+                  );
+                  return (
+                    <div className="pt-2">
+                      <div className="grid grid-cols-14 gap-1.5 sm:gap-2 items-end h-44 border-b border-line pb-2">
+                        {analytics.traffic.daily14d.map((day) => {
+                          const viewPct = Math.round((day.views / maxViews) * 100);
+                          const visitorPct = Math.round((day.visitors / maxViews) * 100);
+                          return (
+                            <div
+                              key={day.isoDate}
+                              className="flex flex-col items-center justify-end h-full group relative"
+                              title={`${day.date}: ${day.views} views, ${day.visitors} pengunjung unik`}
+                            >
+                              <div className="w-full flex items-end justify-center gap-0.5 h-36">
+                                <div
+                                  className="w-1/2 bg-line-strong transition-all group-hover:bg-red-stamp/60"
+                                  style={{ height: `${Math.max(day.views > 0 ? 6 : 2, viewPct)}%` }}
+                                />
+                                <div
+                                  className="w-1/2 bg-ink transition-all group-hover:bg-red-stamp"
+                                  style={{
+                                    height: `${Math.max(day.visitors > 0 ? 6 : 0, visitorPct)}%`,
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="grid grid-cols-7 gap-1 pt-2 font-mono text-[10px] text-ink-3">
+                        {analytics.traffic.daily14d
+                          .filter((_, idx) => idx % 2 === 0)
+                          .map((day) => (
+                            <span key={day.isoDate} className="truncate">
+                              {day.date}
+                            </span>
+                          ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+
+              {/* Conversion Funnel */}
+              <div className="lg:col-span-4 editorial-card p-6 space-y-4">
+                <div className="border-b border-line pb-3">
+                  <h2 className="font-serif text-xl font-bold text-ink flex items-center gap-2">
+                    <BarChart3 className="w-5 h-5 text-blue-ink" aria-hidden="true" />
+                    <span>Corong Konversi</span>
+                  </h2>
+                  <p className="font-sans text-xs text-ink-2 mt-0.5">
+                    Perjalanan pengunjung sampai menyelesaikan tryout &amp; mengisi feedback.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  {analytics.funnel.steps.map((step, idx) => {
+                    const maxCount = Math.max(
+                      1,
+                      ...analytics.funnel.steps.map((s) => s.count)
+                    );
+                    const widthPct = Math.max(
+                      step.count > 0 ? 8 : 0,
+                      Math.round((step.count / maxCount) * 100)
+                    );
+                    return (
+                      <div key={step.label} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-sans font-medium text-ink">
+                            {idx + 1}. {step.label}
+                          </span>
+                          <span className="font-mono tabular-nums font-bold text-ink">
+                            {step.count}
+                            {step.conversionPct !== null && (
+                              <span className="ml-1.5 font-normal text-ink-3">
+                                ({step.conversionPct}%)
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                        <div className="h-2 w-full bg-paper-2 border border-line overflow-hidden">
+                          <div
+                            className={`h-full ${
+                              idx === 0
+                                ? 'bg-blue-ink'
+                                : idx === 3
+                                ? 'bg-green-stamp'
+                                : 'bg-ink'
+                            }`}
+                            style={{ width: `${widthPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-3 border-t border-line grid grid-cols-2 gap-3 font-mono text-xs tabular-nums">
+                  <div className="bg-paper border border-line p-2.5">
+                    <span className="block text-[10px] uppercase text-ink-3">Completion Rate</span>
+                    <strong className="text-base text-green-stamp">
+                      {analytics.funnel.completionRatePct}%
+                    </strong>
+                    <span className="block text-[10px] text-ink-3">
+                      {analytics.funnel.abandonedSessions} sesi hangus
+                    </span>
+                  </div>
+                  <div className="bg-paper border border-line p-2.5">
+                    <span className="block text-[10px] uppercase text-ink-3">Mode Dipilih</span>
+                    <strong className="text-sm text-ink">
+                      {analytics.funnel.simulasiSessions} Sim · {analytics.funnel.latihanSessions} Lat
+                    </strong>
+                    <span className="block text-[10px] text-ink-3">
+                      Total {analytics.funnel.totalStartedSessions} sesi
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Row 2: Sources, Pages, Devices */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Top Referrers / Sources */}
+              <div className="editorial-card p-5 space-y-3.5">
+                <h3 className="font-serif text-lg font-bold text-ink flex items-center gap-2 border-b border-line pb-2.5">
+                  <Globe className="w-4 h-4 text-red-stamp" aria-hidden="true" />
+                  <span>Sumber Trafik (30h)</span>
+                </h3>
+                {analytics.traffic.topSources.length === 0 ? (
+                  <p className="font-sans text-xs text-ink-3">
+                    Belum ada data kunjungan tercatat. Kunjungan mulai direkam otomatis setelah deploy.
+                  </p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {analytics.traffic.topSources.map((src) => (
+                      <div key={src.label} className="space-y-1">
+                        <div className="flex justify-between text-xs">
+                          <span className="font-sans font-medium text-ink truncate">{src.label}</span>
+                          <span className="font-mono tabular-nums text-ink-2">
+                            {src.count} ({src.percentage}%)
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-paper-2 overflow-hidden">
+                          <div className="h-full bg-red-stamp" style={{ width: `${src.percentage}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Top Pages */}
+              <div className="editorial-card p-5 space-y-3.5">
+                <h3 className="font-serif text-lg font-bold text-ink flex items-center gap-2 border-b border-line pb-2.5">
+                  <Eye className="w-4 h-4 text-blue-ink" aria-hidden="true" />
+                  <span>Halaman Terpopuler (30h)</span>
+                </h3>
+                {analytics.traffic.topPages.length === 0 ? (
+                  <p className="font-sans text-xs text-ink-3">Belum ada kunjungan halaman tercatat.</p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {analytics.traffic.topPages.map((pg) => (
+                      <div key={pg.label} className="space-y-1">
+                        <div className="flex justify-between text-xs">
+                          <span className="font-mono text-ink truncate">{pg.label}</span>
+                          <span className="font-mono tabular-nums text-ink-2">
+                            {pg.count} ({pg.percentage}%)
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-paper-2 overflow-hidden">
+                          <div className="h-full bg-blue-ink" style={{ width: `${pg.percentage}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Device Split */}
+              <div className="editorial-card p-5 space-y-3.5">
+                <h3 className="font-serif text-lg font-bold text-ink flex items-center gap-2 border-b border-line pb-2.5">
+                  <Smartphone className="w-4 h-4 text-green-stamp" aria-hidden="true" />
+                  <span>Perangkat Pengunjung</span>
+                </h3>
+                {analytics.traffic.devices.length === 0 ? (
+                  <p className="font-sans text-xs text-ink-3">Belum ada data perangkat tercatat.</p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {analytics.traffic.devices.map((dev) => (
+                      <div key={dev.label} className="space-y-1">
+                        <div className="flex justify-between text-xs">
+                          <span className="font-mono font-semibold text-ink">{dev.label}</span>
+                          <span className="font-mono tabular-nums text-ink-2">
+                            {dev.count} ({dev.percentage}%)
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-paper-2 overflow-hidden">
+                          <div className="h-full bg-green-stamp" style={{ width: `${dev.percentage}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Row 3: CBT Subtest Averages & Hardest Sub-Topics */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-5 editorial-card p-6 space-y-4">
+                <div className="border-b border-line pb-3">
+                  <h3 className="font-serif text-lg font-bold text-ink">
+                    Rata-Rata Skor Subtes vs Passing Grade
+                  </h3>
+                  <p className="font-sans text-xs text-ink-2 mt-0.5">
+                    Kalibrasi empiris dari seluruh sesi SKD selesai (PG: TWK 65 · TIU 80 · TKP 166).
+                  </p>
+                </div>
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  {[
+                    { label: 'TWK', val: analytics.cbt.avgTwkScore, pg: 65, max: 150 },
+                    { label: 'TIU', val: analytics.cbt.avgTiuScore, pg: 80, max: 175 },
+                    { label: 'TKP', val: analytics.cbt.avgTkpScore, pg: 166, max: 225 },
+                  ].map((s) => {
+                    const meets = s.val >= s.pg;
+                    return (
+                      <div key={s.label} className="border border-line bg-paper p-3.5">
+                        <span className="font-mono text-[11px] font-bold text-ink-3 block">
+                          {s.label}
+                        </span>
+                        <strong
+                          className={`font-serif text-2xl font-bold block mt-1 tabular-nums ${
+                            s.val === 0
+                              ? 'text-ink-3'
+                              : meets
+                              ? 'text-green-stamp'
+                              : 'text-red-stamp'
+                          }`}
+                        >
+                          {s.val || '—'}
+                        </strong>
+                        <span className="font-mono text-[10px] text-ink-3 block mt-1 tabular-nums">
+                          PG {s.pg} / {s.max}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 editorial-card p-6 space-y-4">
+                <div className="border-b border-line pb-3">
+                  <h3 className="font-serif text-lg font-bold text-ink flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-flag" aria-hidden="true" />
+                    <span>Top Sub-Topik Tersulit (Akurasi Terendah)</span>
+                  </h3>
+                  <p className="font-sans text-xs text-ink-2 mt-0.5">
+                    Materi yang paling sering menjatuhkan peserta berdasarkan jawaban riil (minimal 3 percobaan).
+                  </p>
+                </div>
+
+                {analytics.cbt.hardestTopics.length === 0 ? (
+                  <p className="font-sans text-xs text-ink-3">
+                    Belum cukup data jawaban sesi selesai untuk memetakan sub-topik tersulit.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {analytics.cbt.hardestTopics.map((topic) => (
+                      <div key={`${topic.category}-${topic.subTopic}`} className="border border-line bg-paper p-3 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[10px] uppercase text-ink-3">
+                            {topic.category}
+                          </span>
+                          <span
+                            className={`font-mono text-xs font-bold tabular-nums ${
+                              topic.avgAccuracyPct < 50
+                                ? 'text-red-stamp'
+                                : topic.avgAccuracyPct < 70
+                                ? 'text-amber-flag'
+                                : 'text-green-stamp'
+                            }`}
+                          >
+                            {topic.avgAccuracyPct}%
+                          </span>
+                        </div>
+                        <div className="font-sans text-xs font-semibold text-ink truncate" title={topic.subTopic}>
+                          {topic.subTopic}
+                        </div>
+                        <div className="h-1.5 bg-paper-2 overflow-hidden">
+                          <div
+                            className={`h-full ${
+                              topic.avgAccuracyPct < 50
+                                ? 'bg-red-stamp'
+                                : topic.avgAccuracyPct < 70
+                                ? 'bg-amber-flag'
+                                : 'bg-green-stamp'
+                            }`}
+                            style={{ width: `${topic.avgAccuracyPct}%` }}
+                          />
+                        </div>
+                        <div className="font-mono text-[10px] text-ink-3 tabular-nums">
+                          {topic.attempts} jawaban tercatat
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* TAB 1: Ringkasan Paket & Kalibrasi Kesulitan */}
         {activeTab === 'overview' && (
