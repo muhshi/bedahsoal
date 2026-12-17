@@ -4,7 +4,7 @@
 # Karakteristik: "Hanya Build Saat Dibutuhkan" (Zero-Waste Rebuild)
 # ==============================================================================
 
-set -e
+set -euo pipefail
 
 # Warna terminal
 GREEN='\033[0;32m'
@@ -22,6 +22,7 @@ cd "$DIR"
 # Muat variabel dari .env jika ada agar konfigurasi port dan environment selaras
 if [ -f .env ]; then
     set -a
+    # shellcheck disable=SC1091
     source .env 2>/dev/null || true
     set +a
 fi
@@ -34,7 +35,7 @@ echo -e "${CYAN} | |_) | |___| |_| / ___ \|  _  |  ___) | |_| / ___ \| |___ ${NC
 echo -e "${CYAN} |____/|_____|____/_/   \_\_| |_| |____/ \___/_/   \_\_____|${NC}"
 echo -e "${CYAN}                                                         ${NC}"
 echo -e "${BOLD}${CYAN}🎯 BEDAHSOAL CBT PLATFORM - SMART DEPLOYMENT${NC}"
-echo -e "${CYAN}   Zero-Waste Rebuild & Intelligent Change Detection${NC}"
+echo -e "${CYAN}   Zero-Waste Rebuild, Safe Git Sync & Prisma Schema Sync${NC}"
 echo -e "${CYAN}========================================================================${NC}"
 
 # ------------------------------------------------------------------------------
@@ -42,15 +43,27 @@ echo -e "${CYAN}================================================================
 # ------------------------------------------------------------------------------
 CHECK_ONLY=false
 FORCE_MODE="AUTO" # AUTO | TOTAL
+NO_CACHE=false
+NO_GIT=false
+FORCE_GIT_SYNC=false
+FORCE_DB_PUSH=false
+SKIP_DB_PUSH=false
+RUN_SEED=false
 
 print_help() {
     echo -e "${BOLD}Penggunaan:${NC} ./deploy.sh [OPSI]"
     echo ""
     echo -e "${BOLD}Opsi:${NC}"
-    echo -e "  ${GREEN}(tanpa opsi)${NC}                  Auto-detect cerdas: otomatis mendeteksi apakah butuh"
-    echo -e "                                Build Image Baru atau Skip Build (Zero-Waste Rebuild)."
-    echo -e "  ${YELLOW}--check, -c, --status${NC}         Mode cek (dry-run): hanya analisa perubahan tanpa build/deploy."
-    echo -e "  ${YELLOW}--total, --full, -t, --build${NC}  Paksa BUILD TOTAL (rebuild seluruh Docker multi-stage image)."
+    echo -e "  ${GREEN}(tanpa opsi)${NC}                  Auto-detect cerdas: sync git aman, auto prisma db push saat"
+    echo -e "                                schema berubah, dan Zero-Waste Docker build."
+    echo -e "  ${YELLOW}--check, -c, --status${NC}         Mode cek (dry-run): analisa perubahan tanpa build/deploy."
+    echo -e "  ${YELLOW}--total, --full, -t, --build${NC}  Paksa BUILD TOTAL (rebuild Docker multi-stage image)."
+    echo -e "  ${YELLOW}--no-cache${NC}                    Gunakan --no-cache saat Docker build."
+    echo -e "  ${YELLOW}--db-push${NC}                     Paksa sinkronisasi Prisma schema (prisma db push)."
+    echo -e "  ${YELLOW}--seed${NC}                        Jalankan seeding bank soal (prisma db seed) setelah db push."
+    echo -e "  ${YELLOW}--skip-db${NC}                     Lewati prisma db push otomatis."
+    echo -e "  ${YELLOW}--no-git${NC}                      Lewati git fetch/pull otomatis."
+    echo -e "  ${YELLOW}--force-sync${NC}                  Izinkan git reset --hard origin/<branch> walau ada edit lokal."
     echo -e "  ${YELLOW}--help, -h${NC}                    Tampilkan panduan bantuan ini."
     exit 0
 }
@@ -66,6 +79,31 @@ while [[ $# -gt 0 ]]; do
             ;;
         --total|--full|-t|--build|-b|rebuild)
             FORCE_MODE="TOTAL"
+            shift
+            ;;
+        --no-cache)
+            NO_CACHE=true
+            FORCE_MODE="TOTAL"
+            shift
+            ;;
+        --db-push)
+            FORCE_DB_PUSH=true
+            shift
+            ;;
+        --seed)
+            RUN_SEED=true
+            shift
+            ;;
+        --skip-db)
+            SKIP_DB_PUSH=true
+            shift
+            ;;
+        --no-git)
+            NO_GIT=true
+            shift
+            ;;
+        --force-sync)
+            FORCE_GIT_SYNC=true
             shift
             ;;
         *)
@@ -96,23 +134,39 @@ elif [ -n "$DOCKER_COMPOSE" ]; then
 fi
 
 # ------------------------------------------------------------------------------
-# 2. Update dari Git (jika berada di git repository dan bukan mode check)
+# 2. Update Aman dari Git (jika berada di git repository dan bukan mode check)
 # ------------------------------------------------------------------------------
-if [ -d ".git" ] && [ "$CHECK_ONLY" = false ]; then
-    echo -e "\n${BLUE}🔄 Memeriksa pembaruan dari repository Git (origin/main)...${NC}"
+if [ -d ".git" ] && [ "$CHECK_ONLY" = false ] && [ "$NO_GIT" = false ]; then
     CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main")
+    echo -e "\n${BLUE}🔄 Memeriksa pembaruan dari repository Git (origin/${CURRENT_BRANCH})...${NC}"
     if git remote get-url origin >/dev/null 2>&1; then
         git fetch origin "$CURRENT_BRANCH" --quiet || true
         LOCAL_HASH=$(git rev-parse HEAD 2>/dev/null || echo "")
         REMOTE_HASH=$(git rev-parse "origin/$CURRENT_BRANCH" 2>/dev/null || echo "")
 
         if [ -n "$REMOTE_HASH" ] && [ "$LOCAL_HASH" != "$REMOTE_HASH" ]; then
-            echo -e "${YELLOW}📥 Ditemukan commit baru di remote. Melakukan sinkronisasi bersih bebas konflik...${NC}"
-            git merge --abort 2>/dev/null || true
-            git rebase --abort 2>/dev/null || true
-            git reset --hard "origin/$CURRENT_BRANCH"
-            git stash clear 2>/dev/null || true
-            echo -e "${GREEN}✓ Sinkronisasi Git selesai tanpa konflik (${REMOTE_HASH:0:7}).${NC}"
+            DIRTY_TRACKED=$(git status --porcelain --untracked-files=no 2>/dev/null || echo "")
+            if [ -n "$DIRTY_TRACKED" ] && [ "$FORCE_GIT_SYNC" = false ]; then
+                echo -e "${RED}❌ Terdeteksi perubahan lokal yang belum di-commit!${NC}"
+                echo -e "${YELLOW}   Demi keamanan, deploy dibatalkan agar pekerjaan lokal tidak terhapus.${NC}"
+                echo -e "${YELLOW}   Commit/stash dulu, atau jalankan ulang dengan --no-git / --force-sync.${NC}"
+                exit 1
+            fi
+
+            if [ "$FORCE_GIT_SYNC" = true ]; then
+                echo -e "${YELLOW}📥 Sinkronisasi paksa (--force-sync) ke origin/${CURRENT_BRANCH}...${NC}"
+                git merge --abort 2>/dev/null || true
+                git rebase --abort 2>/dev/null || true
+                git reset --hard "origin/$CURRENT_BRANCH"
+            else
+                echo -e "${YELLOW}📥 Menarik commit terbaru (fast-forward) dari origin/${CURRENT_BRANCH}...${NC}"
+                if ! git pull --ff-only origin "$CURRENT_BRANCH"; then
+                    echo -e "${RED}❌ Fast-forward pull gagal (branch lokal diverged dari origin/${CURRENT_BRANCH}).${NC}"
+                    echo -e "${YELLOW}   Gunakan --force-sync di server produksi jika ingin menyelaraskan persis dengan remote.${NC}"
+                    exit 1
+                fi
+            fi
+            echo -e "${GREEN}✓ Sinkronisasi Git selesai (${REMOTE_HASH:0:7}).${NC}"
         else
             echo -e "${GREEN}✓ Kode lokal sudah up-to-date dengan remote.${NC}"
         fi
@@ -122,7 +176,7 @@ if [ -d ".git" ] && [ "$CHECK_ONLY" = false ]; then
 fi
 
 # ------------------------------------------------------------------------------
-# 3. Logika Analisis Perubahan: Granular Component Hash Calculation
+# 3. Logika Analisis Perubahan: Content-Accurate Component Hash Calculation
 # ------------------------------------------------------------------------------
 hash_string() {
     if command -v shasum >/dev/null 2>&1; then
@@ -148,11 +202,24 @@ calc_component_hash() {
                 tree_hashes="${tree_hashes}:${p}=${h}"
             fi
         done
-        local status_diff
-        status_diff=$(git status --porcelain -- "${paths[@]}" 2>/dev/null || echo "")
-        echo "${tree_hashes}_${status_diff}" | hash_string
+        # Sertakan diff isi file tracked & hash isi file untracked agar perubahan berulang tetap terdeteksi
+        local tracked_diff
+        tracked_diff=$(git diff HEAD -- "${paths[@]}" 2>/dev/null | hash_string)
+        local untracked_hash=""
+        local untracked_files
+        untracked_files=$(git ls-files --others --exclude-standard -- "${paths[@]}" 2>/dev/null | sort || echo "")
+        if [ -n "$untracked_files" ]; then
+            untracked_hash=$(echo "$untracked_files" | while IFS= read -r uf; do
+                if [ -f "$uf" ]; then
+                    echo "${uf}:$(hash_string < "$uf")"
+                fi
+            done | hash_string)
+        fi
+        echo "${tree_hashes}|diff=${tracked_diff}|untracked=${untracked_hash}" | hash_string
     else
-        find "${paths[@]}" -type f 2>/dev/null | sort | xargs shasum 2>/dev/null | hash_string
+        find "${paths[@]}" -type f 2>/dev/null | sort | while IFS= read -r f; do
+            echo "${f}:$(hash_string < "$f")"
+        done | hash_string
     fi
 }
 
@@ -173,21 +240,32 @@ APP_PATHS=(
     "tsconfig.json"
 )
 
+SCHEMA_PATHS=(
+    "prisma/schema.prisma"
+)
+
+SEED_PATHS=(
+    "prisma/seed.ts"
+    "prisma/seed-packages.ts"
+    "prisma/seeds/"
+    "data/bank_soal/"
+)
+
 STATE_FILE=".last_docker_build_state"
 LEGACY_HASH_FILE=".last_docker_build_hash"
 
 LAST_DEPS_HASH=""
 LAST_APP_HASH=""
+LAST_SCHEMA_HASH=""
+LAST_SEED_HASH=""
 LAST_COMPOSITE_HASH=""
-LAST_BUILD_DATE=""
-LAST_BUILD_TYPE=""
 
 if [ -f "$STATE_FILE" ]; then
     LAST_DEPS_HASH=$(grep "^LAST_DEPS_HASH=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
     LAST_APP_HASH=$(grep "^LAST_APP_HASH=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
+    LAST_SCHEMA_HASH=$(grep "^LAST_SCHEMA_HASH=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
+    LAST_SEED_HASH=$(grep "^LAST_SEED_HASH=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
     LAST_COMPOSITE_HASH=$(grep "^LAST_COMPOSITE_HASH=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
-    LAST_BUILD_DATE=$(grep "^LAST_BUILD_TIMESTAMP=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
-    LAST_BUILD_TYPE=$(grep "^LAST_BUILD_TYPE=" "$STATE_FILE" 2>/dev/null | cut -d'=' -f2- || echo "")
 elif [ -f "$LEGACY_HASH_FILE" ]; then
     LAST_COMPOSITE_HASH=$(cat "$LEGACY_HASH_FILE" 2>/dev/null || echo "")
 fi
@@ -195,6 +273,8 @@ fi
 # Hitung hash terkini
 CUR_DEPS_HASH=$(calc_component_hash "${DEPS_PATHS[@]}")
 CUR_APP_HASH=$(calc_component_hash "${APP_PATHS[@]}")
+CUR_SCHEMA_HASH=$(calc_component_hash "${SCHEMA_PATHS[@]}")
+CUR_SEED_HASH=$(calc_component_hash "${SEED_PATHS[@]}")
 CUR_COMPOSITE_HASH=$(echo "${CUR_DEPS_HASH}:${CUR_APP_HASH}" | hash_string)
 
 # Cek keberadaan Image Docker di lokal
@@ -212,6 +292,8 @@ fi
 # Evaluasi status perubahan per komponen
 DEPS_CHANGED=false
 APP_CHANGED=false
+SCHEMA_CHANGED=false
+SEED_CHANGED=false
 
 if [ -z "$LAST_DEPS_HASH" ] || [ "$CUR_DEPS_HASH" != "$LAST_DEPS_HASH" ]; then
     DEPS_CHANGED=true
@@ -219,6 +301,14 @@ fi
 
 if [ -z "$LAST_APP_HASH" ] || [ "$CUR_APP_HASH" != "$LAST_APP_HASH" ]; then
     APP_CHANGED=true
+fi
+
+if [ -z "$LAST_SCHEMA_HASH" ] || [ "$CUR_SCHEMA_HASH" != "$LAST_SCHEMA_HASH" ]; then
+    SCHEMA_CHANGED=true
+fi
+
+if [ -z "$LAST_SEED_HASH" ] || [ "$CUR_SEED_HASH" != "$LAST_SEED_HASH" ]; then
+    SEED_CHANGED=true
 fi
 
 # Jika hanya ada legacy composite hash file
@@ -233,16 +323,15 @@ if [ -n "$LAST_COMPOSITE_HASH" ] && [ -z "$LAST_DEPS_HASH" ]; then
 fi
 
 # ------------------------------------------------------------------------------
-# 4. Matriks Keputusan Build Cerdas (Zero-Waste)
+# 4. Matriks Keputusan Build & Database Sync
 # ------------------------------------------------------------------------------
 DECIDED_BUILD="NONE" # NONE | TOTAL
 BUILD_REASON=""
 
 if [ "$FORCE_MODE" = "TOTAL" ]; then
     DECIDED_BUILD="TOTAL"
-    BUILD_REASON="Permintaan eksplisit pengguna (--total / --full / -t / --build)"
+    BUILD_REASON="Permintaan eksplisit pengguna (--total / --full / --build / --no-cache)"
 else
-    # Mode AUTO DETECT
     if [ "$IMAGE_EXISTS" = false ]; then
         DECIDED_BUILD="TOTAL"
         BUILD_REASON="Image Docker (bedahsoal-cbt:latest) belum tersedia di host"
@@ -264,6 +353,13 @@ else
     fi
 fi
 
+NEED_DB_PUSH=false
+if [ "$SKIP_DB_PUSH" = false ]; then
+    if [ "$FORCE_DB_PUSH" = true ] || [ "$SCHEMA_CHANGED" = true ]; then
+        NEED_DB_PUSH=true
+    fi
+fi
+
 # ------------------------------------------------------------------------------
 # 5. Dashboard Visualisasi Hasil Deteksi
 # ------------------------------------------------------------------------------
@@ -271,35 +367,30 @@ echo -e "\n${BOLD}${CYAN}=======================================================
 echo -e "${BOLD}${CYAN}🔍 ANALISIS PERUBAHAN & DETEKSI KEBUTUHAN BUILD${NC}"
 echo -e "${BOLD}${CYAN}========================================================================${NC}"
 
-# Status Dependensi
 if [ "$DEPS_CHANGED" = true ]; then
     echo -e "  • ${YELLOW}[! BERUBAH]${NC}   ${BOLD}Dependensi Core${NC}  (Dockerfile, docker-compose.yml, package.json, prisma)"
-    if [ -n "$LAST_DEPS_HASH" ]; then
-        echo -e "    ${CYAN}Hash Sebelumnya :${NC} ${LAST_DEPS_HASH:0:16}..."
-    fi
-    echo -e "    ${CYAN}Hash Terkini    :${NC} ${CUR_DEPS_HASH:0:16}..."
 else
     echo -e "  • ${GREEN}[✓ UP-TO-DATE]${NC} ${BOLD}Dependensi Core${NC}  (Dockerfile, docker-compose.yml, package.json, prisma)"
-    echo -e "    ${CYAN}Hash Saat Ini   :${NC} ${CUR_DEPS_HASH:0:16}..."
 fi
 
-echo ""
-
-# Status Aplikasi
 if [ "$APP_CHANGED" = true ]; then
     echo -e "  • ${YELLOW}[! BERUBAH]${NC}   ${BOLD}Kode Aplikasi${NC}    (src/, public/, next.config.ts, tsconfig.json)"
-    if [ -n "$LAST_APP_HASH" ]; then
-        echo -e "    ${CYAN}Hash Sebelumnya :${NC} ${LAST_APP_HASH:0:16}..."
-    fi
-    echo -e "    ${CYAN}Hash Terkini    :${NC} ${CUR_APP_HASH:0:16}..."
 else
     echo -e "  • ${GREEN}[✓ UP-TO-DATE]${NC} ${BOLD}Kode Aplikasi${NC}    (src/, public/, next.config.ts, tsconfig.json)"
-    echo -e "    ${CYAN}Hash Saat Ini   :${NC} ${CUR_APP_HASH:0:16}..."
 fi
 
-echo ""
+if [ "$SCHEMA_CHANGED" = true ]; then
+    echo -e "  • ${YELLOW}[! BERUBAH]${NC}   ${BOLD}Prisma Schema${NC}    (prisma/schema.prisma -> akan menjalankan db push)"
+else
+    echo -e "  • ${GREEN}[✓ UP-TO-DATE]${NC} ${BOLD}Prisma Schema${NC}    (prisma/schema.prisma)"
+fi
 
-# Status Image Docker
+if [ "$SEED_CHANGED" = true ]; then
+    echo -e "  • ${YELLOW}[! BERUBAH]${NC}   ${BOLD}Bank Soal Seeds${NC}  (prisma/seeds/ -> jalankan dengan --seed jika perlu update soal)"
+else
+    echo -e "  • ${GREEN}[✓ UP-TO-DATE]${NC} ${BOLD}Bank Soal Seeds${NC}  (prisma/seeds/)"
+fi
+
 if [ "$IMAGE_EXISTS" = true ]; then
     echo -e "  • ${GREEN}[✓ DITEMUKAN]${NC}  ${BOLD}Docker Image${NC}     (bedahsoal-cbt:latest tersedia di host)"
 else
@@ -307,47 +398,93 @@ else
 fi
 
 echo -e "${CYAN}------------------------------------------------------------------------${NC}"
-
-# Tampilkan Keputusan Build
 case "$DECIDED_BUILD" in
     TOTAL)
         echo -e "  🎯 ${BOLD}KEPUTUSAN BUILD:${NC} ${MAGENTA}${BOLD}[BUILD TOTAL / FULL REBUILD]${NC}"
         echo -e "  💡 ${BOLD}Alasan         :${NC} ${BUILD_REASON}"
-        echo -e "  ⚡ ${BOLD}Dampak         :${NC} Menjalankan Docker multi-stage build untuk container cbt-app."
         ;;
     NONE)
         echo -e "  🎯 ${BOLD}KEPUTUSAN BUILD:${NC} ${GREEN}${BOLD}[SKIP BUILD / ZERO-WASTE]${NC}"
         echo -e "  💡 ${BOLD}Alasan         :${NC} ${BUILD_REASON}"
-        echo -e "  ⚡ ${BOLD}Dampak         :${NC} Menggunakan image Docker yang sudah ada. Start instan (~1-2 detik)!"
         ;;
 esac
+echo -e "  🗄️  ${BOLD}PRISMA DB PUSH :${NC} $([ "$NEED_DB_PUSH" = true ] && echo -e "${YELLOW}YA${NC}" || echo -e "${GREEN}SKIP${NC}")"
+echo -e "  🌱 ${BOLD}PRISMA DB SEED :${NC} $([ "$RUN_SEED" = true ] && echo -e "${YELLOW}YA (--seed)${NC}" || echo -e "${CYAN}SKIP (gunakan --seed untuk seeding)${NC}")"
 echo -e "${BOLD}${CYAN}========================================================================${NC}"
 
-# Jika hanya mode check (dry-run), selesai di sini
 if [ "$CHECK_ONLY" = true ]; then
     echo -e "\n${GREEN}✓ Mode cek (--check) selesai. Tidak ada proses build atau deploy yang dieksekusi.${NC}"
     exit 0
 fi
 
 # ------------------------------------------------------------------------------
-# 6. Fungsi Menyimpan State Build Sukses
+# 6. Sinkronisasi Database (Prisma DB Push & Optional Seed)
+# ------------------------------------------------------------------------------
+run_prisma_db_push() {
+    echo -e "\n${BLUE}🗄️  Menjalankan sinkronisasi schema database (prisma db push)...${NC}"
+    if [ -x "./node_modules/.bin/prisma" ]; then
+        ./node_modules/.bin/prisma db push --skip-generate
+    elif command -v npx >/dev/null 2>&1; then
+        npx --yes prisma@6.19.3 db push --skip-generate
+    else
+        echo -e "${CYAN}ℹ️  Node/npx tidak tersedia di host. Menjalankan prisma db push via container sementara...${NC}"
+        local env_args=()
+        [ -f .env ] && env_args+=(--env-file .env)
+        docker run --rm --network host "${env_args[@]}" -v "$DIR:/app" -w /app node:22-alpine \
+            sh -c "npx --yes prisma@6.19.3 db push --skip-generate"
+    fi
+    echo -e "${GREEN}✓ Sinkronisasi Prisma schema selesai.${NC}"
+}
+
+run_prisma_seed() {
+    echo -e "\n${BLUE}🌱 Menjalankan seeding bank soal (prisma db seed)...${NC}"
+    if [ -x "./node_modules/.bin/tsx" ]; then
+        ./node_modules/.bin/tsx prisma/seed.ts
+    elif command -v npx >/dev/null 2>&1 && [ -d "./node_modules" ]; then
+        npx prisma db seed
+    else
+        echo -e "${CYAN}ℹ️  Node/node_modules tidak tersedia di host. Menjalankan seeding via container sementara...${NC}"
+        local env_args=()
+        [ -f .env ] && env_args+=(--env-file .env)
+        docker run --rm --network host "${env_args[@]}" -v "$DIR:/app" -w /app node:22-alpine \
+            sh -c "npm ci --legacy-peer-deps --ignore-scripts && npm rebuild @prisma/engines prisma @prisma/client && npx prisma generate && npx tsx prisma/seed.ts"
+    fi
+    echo -e "${GREEN}✓ Seeding bank soal selesai.${NC}"
+}
+
+if [ "$NEED_DB_PUSH" = true ]; then
+    run_prisma_db_push
+fi
+
+if [ "$RUN_SEED" = true ]; then
+    run_prisma_seed
+fi
+
+# ------------------------------------------------------------------------------
+# 7. Fungsi Menyimpan State Build Sukses (hanya setelah Healthcheck 200 OK)
 # ------------------------------------------------------------------------------
 save_build_state() {
     local b_type="$1"
     local timestamp
     timestamp=$(date "+%Y-%m-%dT%H:%M:%S%z" 2>/dev/null || date)
+    local saved_seed_hash="${LAST_SEED_HASH}"
+    if [ "$RUN_SEED" = true ]; then
+        saved_seed_hash="${CUR_SEED_HASH}"
+    fi
     cat <<EOF > "$STATE_FILE"
 LAST_BUILD_TIMESTAMP=${timestamp}
 LAST_BUILD_TYPE=${b_type}
 LAST_DEPS_HASH=${CUR_DEPS_HASH}
 LAST_APP_HASH=${CUR_APP_HASH}
+LAST_SCHEMA_HASH=${CUR_SCHEMA_HASH}
+LAST_SEED_HASH=${saved_seed_hash}
 LAST_COMPOSITE_HASH=${CUR_COMPOSITE_HASH}
 EOF
     echo "$CUR_COMPOSITE_HASH" > "$LEGACY_HASH_FILE"
 }
 
 # ------------------------------------------------------------------------------
-# 7. Eksekusi Build Sesuai Keputusan
+# 8. Eksekusi Build Sesuai Keputusan
 # ------------------------------------------------------------------------------
 export DOCKER_BUILDKIT=1
 export COMPOSE_DOCKER_CLI_BUILD=1
@@ -355,8 +492,11 @@ export COMPOSE_DOCKER_CLI_BUILD=1
 case "$DECIDED_BUILD" in
     TOTAL)
         echo -e "\n${MAGENTA}🔨 [MENJALANKAN BUILD DOCKER]${NC} Membangun image multi-stage cbt-app..."
-        $DOCKER_COMPOSE build cbt-app
-        save_build_state "TOTAL"
+        if [ "$NO_CACHE" = true ]; then
+            $DOCKER_COMPOSE build --no-cache cbt-app
+        else
+            $DOCKER_COMPOSE build cbt-app
+        fi
         echo -e "${GREEN}✓ Build Docker cbt-app berhasil diselesaikan.${NC}"
         ;;
     NONE)
@@ -365,13 +505,13 @@ case "$DECIDED_BUILD" in
 esac
 
 # ------------------------------------------------------------------------------
-# 8. Jalankan Container di Background
+# 9. Jalankan Container di Background
 # ------------------------------------------------------------------------------
 echo -e "\n${BLUE}🚀 Menjalankan container layanan cbt-app di latar belakang...${NC}"
 $DOCKER_COMPOSE up -d cbt-app
 
 # ------------------------------------------------------------------------------
-# 9. Verifikasi Healthcheck Endpoint
+# 10. Verifikasi Healthcheck Endpoint
 # ------------------------------------------------------------------------------
 HOST_PORT="${APP_PORT:-3000}"
 MAX_RETRIES=25
@@ -396,6 +536,7 @@ done
 echo ""
 
 if [ "$HEALTHY" = true ]; then
+    save_build_state "$DECIDED_BUILD"
     echo -e "${GREEN}========================================================================${NC}"
     echo -e "${GREEN}🎉 DEPLOYMENT BERHASIL & CBT PLATFORM AKTIF BERJALAN!${NC}"
     echo -e "${GREEN}========================================================================${NC}"

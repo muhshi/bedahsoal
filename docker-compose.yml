@@ -23,5 +23,5 @@ services:
       - DUITKU_MERCHANT_CODE=${DUITKU_MERCHANT_CODE:-}
       - DUITKU_API_KEY=${DUITKU_API_KEY:-}
       - DUITKU_ENV=${DUITKU_ENV:-sandbox}
-      - DUITKU_CALLBACK_URL=${DUITKU_CALLBACK_URL:-https://bedahsoal.muhshi.my.id/api/duitku/callback}
+      - DUITKU_CALLBACK_URL=${DUITKU_CALLBACK_URL:-https://bedahsoal.muhshi.my.id/api/payment/callback}
       - DUITKU_RETURN_URL=${DUITKU_RETURN_URL:-https://bedahsoal.muhshi.my.id/dashboard}
