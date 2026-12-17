@@ -438,16 +438,17 @@ run_prisma_db_push() {
 
 run_prisma_seed() {
     echo -e "\n${BLUE}🌱 Menjalankan seeding bank soal (prisma db seed)...${NC}"
-    if [ -x "./node_modules/.bin/tsx" ]; then
+    if [ -x "./node_modules/.bin/tsx" ] && [ -d "./node_modules/csv-parse" ]; then
         ./node_modules/.bin/tsx prisma/seed.ts
-    elif command -v npx >/dev/null 2>&1 && [ -d "./node_modules" ]; then
+    elif command -v npx >/dev/null 2>&1 && [ -d "./node_modules/csv-parse" ]; then
         npx prisma db seed
     else
-        echo -e "${CYAN}ℹ️  Node/node_modules tidak tersedia di host. Menjalankan seeding via container sementara...${NC}"
+        echo -e "${CYAN}ℹ️  Node/devDependencies lengkap tidak tersedia di host. Menjalankan seeding via container terisolasi...${NC}"
         local env_args=()
         [ -f .env ] && env_args+=(--env-file .env)
-        docker run --rm --network host "${env_args[@]}" -v "$DIR:/app" -w /app node:22-alpine \
-            sh -c "npm ci --legacy-peer-deps --ignore-scripts && npm rebuild @prisma/engines prisma @prisma/client && npx prisma generate && npx tsx prisma/seed.ts"
+        docker run --rm --network host "${env_args[@]}" -e NODE_ENV=development \
+            -v "$DIR:/app" -v /app/node_modules -w /app node:22-alpine \
+            sh -c "npm ci --include=dev --legacy-peer-deps --ignore-scripts && npm rebuild @prisma/engines prisma @prisma/client && npx prisma generate && ./node_modules/.bin/tsx prisma/seed.ts"
     fi
     echo -e "${GREEN}✓ Seeding bank soal selesai.${NC}"
 }
